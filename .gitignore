@@ -1,0 +1,30 @@
+# Rust / Tauri build artifacts
+/target/
+/gen/
+/dist/
+
+# Logs and local scratch files
+*.log
+/.dsh/
+/e.txt
+/k.txt
+/o.txt
+/_fchk.js
+
+# Local screenshot captures and promo renders
+/cap.png
+/desk.png
+/final.png
+/screen.png
+/ui-*.png
+/wnd-blt.png
+/shots/
+/final/
+/promo/
+
+# Web scratch verification files
+/web/_*
+
+# Python cache
+**/__pycache__/
+*.pyc

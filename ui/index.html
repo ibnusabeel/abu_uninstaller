@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Abu Uninstaller</title>
+<link rel="stylesheet" href="app.css" />
+<link rel="stylesheet" href="appearance.css" />
+<link rel="stylesheet" href="services.css" />
+<link rel="stylesheet" href="updates.css" />
+</head>
+<body>
+<div class="scanlines"></div>
+<div class="vignette"></div>
+
+<header class="titlebar" data-tauri-drag-region>
+  <div class="brand" data-tauri-drag-region>
+    <img class="brand-logo" src="logo.png" alt="Abu Uninstaller" width="26" height="26" draggable="false" />
+    <span class="brand-name">ABU</span>
+    <span class="brand-sub">uninstaller</span>
+  </div>
+  <div class="titlebar-spacer" data-tauri-drag-region></div>
+  <button class="link update-trigger" id="updateOpen" type="button">UPDATES <span id="updateBadge" class="hidden">●</span></button>
+  <div class="appearance-controls">
+    <label>THEME <select id="themeSelect" aria-label="Color theme"><option value="dark">DARK</option><option value="light">LIGHT</option></select></label>
+    <label>TEXT <select id="fontSelect" aria-label="Text size"><option value="1">SMALL</option><option value="1.2" selected>DEFAULT</option><option value="1.4">LARGE</option></select></label>
+  </div>
+  <div class="elev-badge" id="elevBadge" title="Elevation status">
+    <span class="dot"></span><span id="elevText">USER</span>
+  </div>
+  <div class="wincontrols">
+    <button class="wc" id="wcMin" title="Minimize">&#x2013;</button>
+    <button class="wc" id="wcMax" title="Maximize">&#x25A1;</button>
+    <button class="wc wc-close" id="wcClose" title="Close">&#x2715;</button>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button class="tab active" data-tab="apps"><span class="tab-dot"></span>UNINSTALL</button>
+  <button class="tab" data-tab="startup"><span class="tab-dot"></span>STARTUP <span class="tab-count" id="startupTabCount">—</span></button>
+  <button class="tab" data-tab="procs"><span class="tab-dot"></span>PROCESSES <span class="tab-count" id="procCount">—</span></button>
+  <button class="tab" data-tab="services"><span class="tab-dot"></span>SERVICES <span class="tab-count" id="svcTabCount">—</span></button>
+  <button class="tab" data-tab="utility"><span class="tab-dot"></span>UTILITY</button>
+</nav>
+
+<main class="shell view" id="viewApps">
+  <aside class="rail">
+    <div class="search-wrap">
+      <svg class="search-ico" viewBox="0 0 24 24" width="16" height="16"><circle cx="11" cy="11" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16 L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="search" type="text" placeholder="search installed programs" spellcheck="false" autocomplete="off" />
+      <kbd>/</kbd>
+    </div>
+
+    <div class="rail-meta">
+      <span id="appCount">0 targets</span>
+      <div class="rail-tools">
+        <select id="sortSel" class="mini-select" title="Sort list">
+          <option value="name">NAME A–Z</option>
+          <option value="name-desc">NAME Z–A</option>
+          <option value="publisher">PUBLISHER A–Z</option>
+          <option value="size">SIZE: LARGEST</option>
+          <option value="size-asc">SIZE: SMALLEST</option>
+          <option value="date">DATE: NEWEST</option>
+          <option value="date-asc">DATE: OLDEST</option>
+        </select>
+        <button id="batchBtn" class="link" title="Select multiple programs for batch uninstall">BATCH</button>
+        <button id="exportAppsBtn" class="link" title="Export installed programs list as CSV to Desktop">CSV</button>
+        <button id="ghostBtn" class="link" title="Registry entries whose program is already gone">GHOSTS</button>
+        <button id="refreshBtn" class="link" title="Re-enumerate installed programs (F5)">RESCAN</button>
+      </div>
+    </div>
+
+    <div class="proc-filters app-filters" id="appFilters">
+      <button class="pill active" data-filter="all">ALL</button>
+      <button class="pill" data-filter="machine">MACHINE</button>
+      <button class="pill" data-filter="user">USER</button>
+      <button class="pill" data-filter="msi">MSI</button>
+      <button class="pill" data-filter="large">LARGE</button>
+    </div>
+
+    <div class="applist" id="appList"></div>
+
+    <div class="batch-bar hidden" id="batchBar">
+      <div class="batch-bar-top">
+        <span id="batchCount">0 selected</span>
+        <button id="batchClear" class="link" type="button">CLEAR</button>
+      </div>
+      <button id="batchRun" class="danger" type="button" disabled>UNINSTALL SELECTED</button>
+    </div>
+
+    <div class="rail-foot">
+      <div class="sysline"><span>HOST</span><b id="sysHost">—</b></div>
+      <div class="sysline"><span>USER</span><b id="sysUser">—</b></div>
+      <div class="sysline"><span>DISK FREE</span><b id="sysFree">—</b></div>
+      <div class="sysline"><span>ENGINE</span><b>v2.0.1 / rust</b></div>
+    </div>
+  </aside>
+
+  <section class="stage">
+    <div class="stage-empty" id="stageEmpty">
+      <div class="sigil">
+        <svg viewBox="0 0 120 120" width="120" height="120">
+          <circle cx="60" cy="60" r="48" fill="none" stroke="currentColor" stroke-width="1" opacity="0.35"/>
+          <circle cx="60" cy="60" r="34" fill="none" stroke="currentColor" stroke-width="1" opacity="0.6" stroke-dasharray="4 6"/>
+          <path d="M40 40 L80 80 M80 40 L40 80" stroke="currentColor" stroke-width="3" stroke-linecap="square"/>
+        </svg>
+      </div>
+      <h1>SELECT A TARGET</h1>
+      <p>Pick an installed program on the left. Abu maps every file, folder, registry key, service and scheduled task it ever touched — then erases all of it.</p>
+      <div class="empty-hints">
+        <span>filesystem</span><span>registry</span><span>services</span><span>tasks</span><span>processes</span>
+      </div>
+    </div>
+
+    <div class="stage-app hidden" id="stageApp">
+      <div class="app-head">
+        <div class="app-head-text">
+          <div class="app-kicker" id="appScope">—</div>
+          <h1 id="appName">—</h1>
+          <div class="app-sub" id="appSub">—</div>
+        </div>
+        <div class="app-head-actions">
+          <button id="revealBtn" class="ghost" title="Open install folder">OPEN FOLDER</button>
+          <button id="regeditBtn" class="ghost" title="Open uninstall key in Registry Editor">REGEDIT</button>
+          <button id="forceBtn" class="ghost force" title="Bypass the vendor uninstaller, kill every process, delete all traces even without admin, queue locked files for the next reboot">FORCED UNINSTALL</button>
+          <button id="scanBtn" class="primary">SCAN TRACES</button>
+        </div>
+      </div>
+
+      <div class="stats" id="stats">
+        <div class="stat"><span class="k">TRACES</span><b id="statTraces">0</b></div>
+        <div class="stat"><span class="k">FOOTPRINT</span><b id="statBytes">0 B</b></div>
+        <div class="stat"><span class="k">FILES</span><b id="statFiles">0</b></div>
+        <div class="stat"><span class="k">PROCESSES</span><b id="statProcs">0</b></div>
+        <div class="stat"><span class="k">SCAN</span><b id="statTime">—</b></div>
+      </div>
+
+      <div class="verify hidden" id="verify"></div>
+
+      <div class="panel-head">
+        <div class="panel-title-wrap">
+          <span>DISCOVERED TRACES</span>
+          <div class="trace-filters" id="traceFilters">
+            <button class="pill active" data-kind="all" type="button">ALL</button>
+            <button class="pill" data-kind="files" type="button">FILES</button>
+            <button class="pill" data-kind="registry" type="button">REGISTRY</button>
+            <button class="pill" data-kind="system" type="button">SYSTEM</button>
+          </div>
+        </div>
+        <div class="panel-tools">
+          <button class="link" id="selectAll">ALL</button>
+          <button class="link" id="selectNone">NONE</button>
+        </div>
+      </div>
+      <div class="targets" id="targets">
+        <div class="targets-empty">Run a scan to map this application's footprint.</div>
+      </div>
+
+      <div class="opts" id="opts">
+        <label class="chk"><input type="checkbox" id="optUninstaller" checked /><i></i><span>Run vendor uninstaller first</span></label>
+        <label class="chk"><input type="checkbox" id="optKill" checked /><i></i><span>Terminate blocking processes</span></label>
+        <label class="chk"><input type="checkbox" id="optSecure" checked /><i></i><span>Secure overwrite (shred)</span></label>
+        <label class="chk"><input type="checkbox" id="optRegistry" checked /><i></i><span>Wipe registry keys</span></label>
+        <label class="chk"><input type="checkbox" id="optRecycle" /><i></i><span>Recycle bin instead of delete</span></label>
+        <label class="chk"><input type="checkbox" id="optRestore" /><i></i><span>System restore point first</span></label>
+        <label class="chk"><input type="checkbox" id="optDry" /><i></i><span>Dry run (simulate)</span></label>
+      </div>
+
+      <div class="actionbar">
+        <div class="actionbar-info">
+          <span id="selInfo">0 traces selected</span>
+          <span class="sep">/</span>
+          <span id="selBytes">0 B</span>
+        </div>
+        <button id="removeBtn" class="danger" disabled>
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          REMOVE
+        </button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ STARTUP MANAGER ============ -->
+<main class="shell view hidden" id="viewStartup">
+  <aside class="rail">
+    <div class="search-wrap">
+      <svg class="search-ico" viewBox="0 0 24 24" width="16" height="16"><circle cx="11" cy="11" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16 L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="startupSearch" type="text" placeholder="filter startup name / command" spellcheck="false" autocomplete="off" />
+      <kbd>/</kbd>
+    </div>
+
+    <div class="rail-meta">
+      <span id="startupStats">0 entries</span>
+      <div class="rail-tools">
+        <select id="startupSort" class="mini-select" title="Sort startup items">
+          <option value="name">NAME</option>
+          <option value="status">STATUS</option>
+          <option value="scope">SCOPE</option>
+        </select>
+        <button id="startupRefresh" class="link">REFRESH</button>
+      </div>
+    </div>
+
+    <div class="proc-filters" id="startupFilters">
+      <button class="pill active" data-filter="all">ALL</button>
+      <button class="pill" data-filter="enabled">ENABLED</button>
+      <button class="pill" data-filter="disabled">DISABLED</button>
+      <button class="pill" data-filter="user">USER</button>
+      <button class="pill" data-filter="machine">MACHINE</button>
+      <button class="pill" data-filter="missing">MISSING</button>
+    </div>
+
+    <div class="rail-foot">
+      <div class="sysline"><span>TOTAL</span><b id="stTotal">0</b></div>
+      <div class="sysline"><span>ENABLED</span><b id="stEnabled">0</b></div>
+      <div class="sysline"><span>DISABLED</span><b id="stDisabled">0</b></div>
+      <div class="sysline"><span>BROKEN</span><b id="stMissing">0</b></div>
+    </div>
+  </aside>
+
+  <section class="stage svc-stage">
+    <div class="app-head">
+      <div class="app-head-text">
+        <div class="app-kicker">windows logon · run keys &amp; startup folders</div>
+        <h1>STARTUP MANAGER</h1>
+        <div class="app-sub">Programs launched automatically at sign-in. Disable via Windows StartupApproved, open the target folder, or delete broken entries.</div>
+      </div>
+      <div class="app-head-actions">
+        <button id="startupReload" class="ghost">RELOAD</button>
+      </div>
+    </div>
+
+    <div class="svc-table">
+      <div class="svc-row head st-row"><span>STATUS</span><span>ENTRY</span><span>SCOPE</span><span>COMMAND</span></div>
+      <div class="svc-body" id="startupRows"><div class="targets-empty">reading startup entries…</div></div>
+    </div>
+
+    <div class="svc-note" id="startupNote">Machine-wide (HKLM) entries require administrator rights to change or delete.</div>
+
+    <div class="actionbar">
+      <div class="actionbar-info">
+        <span id="startupSel">no startup entry selected</span>
+      </div>
+      <div class="actionbar-actions">
+        <button id="stReveal" class="ghost" disabled>OPEN FOLDER</button>
+        <button id="stEnable" class="ghost" disabled>ENABLE</button>
+        <button id="stDisable" class="ghost" disabled>DISABLE</button>
+        <button id="stDelete" class="danger ghost" disabled>DELETE</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<main class="shell view procs hidden" id="viewProcs">
+  <aside class="rail">
+    <div class="search-wrap">
+      <svg class="search-ico" viewBox="0 0 24 24" width="16" height="16"><circle cx="11" cy="11" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16 L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="procSearch" type="text" placeholder="filter name / pid / path" spellcheck="false" autocomplete="off" />
+      <kbd>/</kbd>
+    </div>
+
+    <div class="rail-meta">
+      <span id="procStats">0 processes</span>
+      <div class="rail-tools">
+        <select id="procSort" class="mini-select" title="Sort processes">
+          <option value="mem">MEMORY</option>
+          <option value="cpu">CPU</option>
+          <option value="name">NAME</option>
+          <option value="pid">PID</option>
+        </select>
+        <button id="procRefresh" class="link">REFRESH</button>
+      </div>
+    </div>
+
+    <div class="proc-filters" id="procFilters">
+      <button class="pill active" data-filter="all">ALL</button>
+      <button class="pill" data-filter="apps">APPS</button>
+      <button class="pill" data-filter="system">SYSTEM</button>
+      <button class="pill" data-filter="frozen">FROZEN</button>
+    </div>
+
+    <div class="rail-foot">
+      <div class="sysline"><span>PROCESSES</span><b id="pfCount">0</b></div>
+      <div class="sysline"><span>WORKING SET</span><b id="pfMem">0 B</b></div>
+      <div class="sysline" title="Sum for processes with two valid samples; 1 core = 100% on one logical processor"><span>SAMPLED CPU</span><b id="pfCpu">—</b></div>
+      <div class="sysline"><span>SAMPLE</span><b id="pfAuto">2.5 s</b></div>
+    </div>
+  </aside>
+
+  <section class="stage proc-stage">
+    <div class="app-head">
+      <div class="app-head-text">
+        <div class="app-kicker" id="procScope">live snapshot · win32</div>
+        <h1>PROCESS MANAGER</h1>
+        <div class="app-sub" id="procSub">Every running image, its resources and file path — end it, freeze it, or open where it lives.</div>
+      </div>
+      <div class="app-head-actions">
+        <button id="autoBtn" class="ghost" title="Freeze the live refresh">PAUSE LIVE</button>
+        <button id="doKillBtn" class="danger" disabled>END TASK</button>
+      </div>
+    </div>
+
+    <div class="proc-table">
+      <div class="pt-row pt-head">
+        <span>PID</span><span>PROCESS</span><span title="100% = one logical core">CPU</span><span>MEMORY</span><span>THR</span><span>PATH</span><span></span>
+      </div>
+      <div class="pt-body" id="procRows">
+        <div class="targets-empty">reading process table…</div>
+      </div>
+    </div>
+
+    <div class="actionbar">
+      <div class="actionbar-info">
+        <span id="procSel">no process selected</span>
+      </div>
+      <div class="actionbar-actions">
+        <button id="btnReveal" class="ghost" disabled>OPEN FOLDER</button>
+        <button id="btnSuspend" class="ghost" disabled>FREEZE</button>
+        <button id="btnResume" class="ghost" disabled>THAW</button>
+        <button id="btnTree" class="danger ghost" disabled>END TREE</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ SERVICE MANAGER ============ -->
+<main class="shell view hidden" id="viewServices">
+  <aside class="rail">
+    <div class="search-wrap">
+      <svg class="search-ico" viewBox="0 0 24 24" width="16" height="16"><circle cx="11" cy="11" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16 L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="svcSearch" type="text" placeholder="filter service / display / binary" spellcheck="false" autocomplete="off" />
+      <kbd>/</kbd>
+    </div>
+
+    <div class="rail-meta">
+      <span id="svcStats">0 services</span>
+      <div class="rail-tools">
+        <select id="svcSort" class="mini-select" title="Sort services">
+          <option value="name">NAME</option>
+          <option value="state">STATE</option>
+          <option value="startup">STARTUP</option>
+        </select>
+        <button id="svcRefresh" class="link">REFRESH</button>
+      </div>
+    </div>
+
+    <div class="proc-filters" id="svcFilters">
+      <button class="pill active" data-filter="all">ALL</button>
+      <button class="pill" data-filter="running">RUNNING</button>
+      <button class="pill" data-filter="stopped">STOPPED</button>
+      <button class="pill" data-filter="auto">AUTO</button>
+      <button class="pill" data-filter="disabled">DISABLED</button>
+    </div>
+
+    <div class="rail-foot">
+      <div class="sysline"><span>TOTAL</span><b id="svcTotal">0</b></div>
+      <div class="sysline"><span>RUNNING</span><b id="svcRunning">0</b></div>
+      <div class="sysline"><span>DISABLED</span><b id="svcDisabled">0</b></div>
+      <div class="sysline"><span>RIGHTS</span><b id="svcRights">—</b></div>
+    </div>
+  </aside>
+
+  <section class="stage svc-stage">
+    <div class="app-head">
+      <div class="app-head-text">
+        <div class="app-kicker">local service control manager · sc.exe</div>
+        <h1>SERVICE MANAGER</h1>
+        <div class="app-sub">Every service on this machine with its live state and startup type. Select a row, then start, stop or re-arm it.</div>
+      </div>
+      <div class="app-head-actions">
+        <button id="svcToUtility" class="ghost" title="Service startup presets for update, defender, telemetry and ghost prep">UTILITY PRESETS</button>
+        <button id="svcReload" class="ghost">RELOAD</button>
+      </div>
+    </div>
+
+    <div class="svc-table">
+      <div class="svc-row head"><span>STATE</span><span>SERVICE</span><span>STARTUP</span><span>BINARY</span></div>
+      <div class="svc-body" id="svcRows"><div class="targets-empty">reading the service table…</div></div>
+    </div>
+
+    <div class="svc-note" id="svcNote">Service changes may require administrator rights. Actions can fail or remain pending.</div>
+
+    <div class="actionbar">
+      <div class="actionbar-info">
+        <span id="svcSel">no service selected</span>
+      </div>
+      <div class="actionbar-actions">
+        <button id="svcStart" class="ghost" disabled>START</button>
+        <button id="svcStop" class="ghost" disabled>STOP</button>
+        <button id="svcRestart" class="ghost" disabled>RESTART</button>
+        <button id="svcAuto" class="ghost" disabled>AUTO</button>
+        <button id="svcManual" class="ghost" disabled>MANUAL</button>
+        <button id="svcDisable" class="danger ghost" disabled>DISABLE</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ UTILITY ============ -->
+<main class="shell view util-shell hidden" id="viewUtility">
+  <aside class="rail">
+    <div class="rail-meta" style="padding-top:14px">
+      <span>PRESETS</span>
+      <span id="utilCount">—</span>
+    </div>
+    <div class="util-list" id="utilList"></div>
+    <div class="rail-foot">
+      <div class="sysline"><span>RIGHTS</span><b id="utilRights">—</b></div>
+      <div class="sysline"><span>MODE</span><b id="utilMode">apply</b></div>
+      <div class="sysline"><span>LAST RUN</span><b id="utilLast">—</b></div>
+    </div>
+  </aside>
+
+  <section class="stage util-stage">
+    <div class="app-head">
+      <div class="app-head-text">
+        <div class="app-kicker">one-click hardening · ghost prep</div>
+        <h1 id="utilTitle">UTILITY</h1>
+        <div class="app-sub" id="utilBlurb">Pick a preset on the left. Presets attempt to change service startup settings. Review each action before applying.</div>
+      </div>
+      <div class="app-head-actions">
+        <button id="utilDry" class="ghost" title="Preview requested actions without checking service existence or permissions">DRY RUN: OFF</button>
+        <button id="utilApply" class="danger">APPLY PRESET</button>
+      </div>
+    </div>
+
+    <div class="admin-bar hidden" id="utilAdmin">
+      <span>NOT ELEVATED — Windows will refuse service startup changes.</span>
+      <button class="link" id="utilElevate">ELEVATE NOW</button>
+    </div>
+
+    <div class="util-meta" id="utilMeta"></div>
+    <div class="util-note" id="utilNote"></div>
+    <div class="util-items" id="utilItems"></div>
+    <div class="util-console" id="utilConsole"><div class="dim">ready — nothing applied yet</div></div>
+
+    <div class="actionbar">
+      <div class="actionbar-info">
+        <span id="utilStatus">idle</span>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<!-- Update checks never install or execute a download. -->
+<div class="modal hidden" id="updateModal" role="dialog" aria-modal="true" aria-labelledby="updateTitle">
+  <div class="modal-card">
+    <div class="modal-head"><h3 id="updateTitle">APP UPDATES</h3><button class="link" id="updateCloseX" type="button">CLOSE</button></div>
+    <div class="modal-body">
+      <p id="updateStatus" role="status" aria-live="polite">Check for a newer version of Abu Uninstaller.</p>
+      <div id="updateNotesWrap" class="hidden"><h4>CHANGELOG</h4><div id="updateNotes" class="update-notes"></div></div>
+      <p class="modal-note">Downloads open the official website. Updates are never installed automatically.</p>
+    </div>
+    <div class="modal-foot"><button class="ghost" id="updateCheck" type="button">CHECK FOR UPDATES</button><button class="primary hidden" id="updateDownload" type="button">OPEN OFFICIAL DOWNLOAD</button><button class="ghost" id="updateClose" type="button">CLOSE</button></div>
+  </div>
+</div>
+
+<!-- ============ APPLY PRESET CONFIRM ============ -->
+<div class="modal hidden" id="utilModal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3 id="utilModalTitle">APPLY PRESET</h3>
+      <button class="link" id="utilCancelX">CLOSE</button>
+    </div>
+    <div class="modal-body">
+      <div class="warn-box" id="utilWarn"></div>
+      <p class="modal-note" id="utilModalNote"></p>
+    </div>
+    <div class="modal-foot">
+      <button class="ghost" id="utilCancel">CANCEL</button>
+      <button class="danger" id="utilGo">APPLY</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ REMOVAL OVERLAY ============ -->
+<div class="overlay hidden" id="overlay">
+  <div class="ov-bg"></div>
+  <div class="ov-body">
+    <div class="ov-top">
+      <div class="ov-title">
+        <span class="ov-mark" id="ovMark">&#x2B22;</span>
+        <div>
+          <h2 id="ovHeading">REMOVING</h2>
+          <p id="ovTarget">—</p>
+        </div>
+      </div>
+      <div class="ov-pct" id="ovPct">0%</div>
+    </div>
+
+    <div class="ov-bar"><div class="ov-bar-fill" id="ovBar"></div></div>
+
+    <div class="ov-grid">
+      <div class="shred" id="shred">
+        <canvas id="shredCanvas" width="520" height="220"></canvas>
+        <div class="shred-label"><span id="shredLabel">IDLE</span></div>
+      </div>
+      <div class="console" id="console"></div>
+    </div>
+
+    <div class="ov-metrics">
+      <div class="m"><span>RECLAIMED</span><b id="ovBytes">0 B</b></div>
+      <div class="m"><span>TRACES</span><b id="ovCount">0 / 0</b></div>
+      <div class="m"><span>FAILED</span><b id="ovFailed">0</b></div>
+      <div class="m"><span>ELAPSED</span><b id="ovElapsed">0.0s</b></div>
+    </div>
+
+    <div class="ov-foot">
+      <button id="ovExport" class="ghost hidden">EXPORT LOG</button>
+      <button id="ovClose" class="ghost hidden">CLOSE</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ FORCED UNINSTALL CONFIRM ============ -->
+<div class="modal hidden" id="forceModal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3>FORCED UNINSTALL</h3>
+      <button class="link" id="forceCancelX">CLOSE</button>
+    </div>
+    <div class="modal-body">
+      <div class="warn-box">
+        This bypasses the vendor uninstaller entirely.<br />
+        — every process under <b id="forceName">this program</b> is killed without asking<br />
+        — install folder, caches, shortcuts and registry keys are deleted directly<br />
+        — files that are still locked are <b>queued for deletion at the next reboot</b><br />
+        — this cannot be undone
+      </div>
+      <p class="modal-note">Use it when the normal uninstaller is broken, hangs, or the program refuses to disappear from Apps &amp; Features.</p>
+    </div>
+    <div class="modal-foot">
+      <button class="ghost" id="forceCancel">CANCEL</button>
+      <button class="danger" id="forceGo">FORCE REMOVE</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ GHOST ENTRIES ============ -->
+<div class="modal hidden" id="ghostModal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3>GHOST ENTRIES <span id="ghostCount" class="modal-count"></span></h3>
+      <button class="link" id="ghostCloseX">CLOSE</button>
+    </div>
+    <div class="modal-body">
+      <p class="modal-note">Uninstall entries that point at a program which no longer exists on disk — the leftovers that keep an app visible in Windows' installed list. Removing the key is safe: there is nothing left to uninstall.</p>
+      <div class="ghost-list" id="ghostList"></div>
+    </div>
+    <div class="modal-foot">
+      <button class="danger ghost hidden" id="ghostDeleteAll" title="Remove every ghost registry entry listed above">DELETE ALL</button>
+      <button class="ghost" id="ghostShell" title="Restart Explorer so the Start Menu and Apps list refresh">REFRESH SHELL</button>
+      <button class="ghost" id="ghostClose">CLOSE</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ END TASK CONFIRM ============ -->
+<div class="modal hidden" id="killModal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3>END PROCESS</h3>
+      <button class="link" id="killCancelX">CLOSE</button>
+    </div>
+    <div class="modal-body">
+      <div class="warn-box">
+        <b id="killName">process</b> <span id="killPid"></span> will be terminated immediately.<br />
+        — unsaved work in that program is lost<br />
+        — a service may restart itself; a launcher may resurrect its child<br />
+        — system-critical images are refused by the engine
+      </div>
+      <label class="chk"><input type="checkbox" id="killTree" /><i></i><span>Also end every child process (tree kill)</span></label>
+    </div>
+    <div class="modal-foot">
+      <button class="ghost" id="killCancel">CANCEL</button>
+      <button class="danger" id="killGo">KILL</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ DELETE STARTUP CONFIRM ============ -->
+<div class="modal hidden" id="startupDelModal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3>DELETE STARTUP ENTRY</h3>
+      <button class="link" id="stDelCancelX">CLOSE</button>
+    </div>
+    <div class="modal-body">
+      <div class="warn-box">
+        <b id="stDelName">entry</b> will be permanently removed from Windows startup.<br />
+        — location: <span id="stDelLoc">—</span><br />
+        — the program itself stays installed, but will no longer launch automatically at sign-in
+      </div>
+      <p class="modal-note">If you only want to pause it temporarily, use DISABLE instead.</p>
+    </div>
+    <div class="modal-foot">
+      <button class="ghost" id="stDelCancel">CANCEL</button>
+      <button class="danger" id="stDelGo">DELETE</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+<script src="appearance.js"></script>
+<script src="tabs.js"></script>
+<script src="app.js"></script>
+<script src="startup.js"></script>
+<script src="procs.js"></script>
+<script src="services.js"></script>
+<script src="updates.js"></script>
+</body>
+</html>

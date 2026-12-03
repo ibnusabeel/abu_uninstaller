@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Abu Uninstaller Setup</title>
+<style>
+:root{
+  --bg:#05070b; --panel:#0a0f16; --panel2:#0c131c; --line:rgba(255,255,255,.07);
+  --ink:#e8f0f8; --dim:#6e7e8f; --dim2:#4d5b6a;
+  --green:#00e5a0; --red:#ff5438; --amber:#ffb020; --cyan:#46c8ff;
+  --mono:"Cascadia Mono","Consolas",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  background:var(--bg); color:var(--ink); font-family:var(--mono);
+  overflow:hidden; user-select:none; -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:2;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.016) 0 1px,transparent 1px 3px);
+}
+body::after{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:3;
+  background:radial-gradient(120% 90% at 50% -10%,rgba(0,229,160,.06),transparent 60%),
+             radial-gradient(80% 60% at 100% 110%,rgba(70,200,255,.05),transparent 60%);
+}
+.frame{position:relative;height:100%;display:flex;flex-direction:column;z-index:1}
+
+/* ---------- titlebar ---------- */
+.bar{
+  height:44px;flex:0 0 44px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 8px 0 16px;border-bottom:1px solid var(--line);
+  background:linear-gradient(180deg,#080d14,#060a10);
+}
+.brand{display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.18em;color:var(--dim)}
+.mark{width:9px;height:9px;background:var(--green);box-shadow:0 0 10px rgba(0,229,160,.8);transform:rotate(45deg)}
+.brand .bt{color:var(--ink);font-weight:700}
+.brand .ver{color:var(--dim2);letter-spacing:.1em}
+.right{display:flex;align-items:center;gap:10px}
+.elev{
+  display:flex;align-items:center;gap:6px;height:22px;padding:0 9px;border-radius:3px;
+  border:1px solid var(--line);font-size:9.5px;letter-spacing:.16em;color:var(--dim);
+  background:rgba(255,255,255,.02);
+}
+.elev i{width:5px;height:5px;border-radius:50%;background:var(--dim);display:block}
+.elev.on{color:var(--amber);border-color:rgba(255,176,32,.35);background:rgba(255,176,32,.07)}
+.elev.on i{background:var(--amber);box-shadow:0 0 8px var(--amber)}
+.xbtn{
+  width:30px;height:26px;border:1px solid transparent;border-radius:3px;background:transparent;
+  color:var(--dim);font-size:12px;cursor:pointer;font-family:var(--mono);
+}
+.xbtn:hover{background:rgba(255,84,56,.15);border-color:rgba(255,84,56,.4);color:var(--red)}
+
+/* ---------- hero ---------- */
+main{flex:1;display:flex;min-height:0}
+.hero{
+  width:296px;flex:0 0 296px;padding:30px 24px 22px;border-right:1px solid var(--line);
+  display:flex;flex-direction:column;gap:14px;
+  background:linear-gradient(160deg,rgba(0,229,160,.045),transparent 55%);
+}
+.kicker{font-size:9.5px;letter-spacing:.24em;color:var(--green);opacity:.85}
+h1{font-size:25px;line-height:1.18;letter-spacing:.02em;font-weight:700}
+h1 em{font-style:normal;color:var(--green)}
+.sub{font-size:11px;line-height:1.7;color:var(--dim)}
+.scopes{display:flex;flex-direction:column;gap:8px;margin-top:2px}
+.scope{
+  text-align:left;cursor:pointer;padding:11px 12px;border-radius:5px;
+  border:1px solid var(--line);background:rgba(255,255,255,.015);color:var(--ink);
+  font-family:var(--mono);transition:border-color .15s,background .15s,transform .1s;
+}
+.scope:hover{border-color:rgba(0,229,160,.35);background:rgba(0,229,160,.05)}
+.scope.sel{border-color:rgba(0,229,160,.6);background:rgba(0,229,160,.09);box-shadow:inset 0 0 0 1px rgba(0,229,160,.12)}
+.scope .t{display:flex;align-items:center;justify-content:space-between;font-size:10.5px;letter-spacing:.16em}
+.scope .t b{font-weight:700}
+.scope .d{font-size:10px;color:var(--dim);margin-top:5px;line-height:1.5}
+.scope .t span{font-size:9px;color:var(--dim2);letter-spacing:.1em}
+.scope.sel .t span{color:var(--green)}
+.hero .foot{margin-top:auto;font-size:9.5px;color:var(--dim2);line-height:1.7;letter-spacing:.06em}
+
+/* ---------- body ---------- */
+.body{flex:1;display:flex;flex-direction:column;min-width:0;padding:22px 24px 0;gap:14px}
+.plan{
+  display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);
+  border:1px solid var(--line);border-radius:6px;overflow:hidden;
+}
+.cell{background:var(--panel);padding:11px 13px;min-width:0}
+.cell .k{font-size:8.5px;letter-spacing:.2em;color:var(--dim2)}
+.cell .v{font-size:11px;color:var(--ink);margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cell.wide{grid-column:span 2}
+.cell .v.g{color:var(--green)}
+.cell .v.a{color:var(--amber)}
+.cell .v.r{color:var(--red)}
+
+.logwrap{flex:1;display:flex;flex-direction:column;min-height:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--panel2)}
+.loghead{
+  flex:0 0 26px;display:flex;align-items:center;gap:8px;padding:0 12px;
+  border-bottom:1px solid var(--line);font-size:8.5px;letter-spacing:.2em;color:var(--dim2);
+  background:rgba(255,255,255,.015);
+}
+.loghead .dot{width:5px;height:5px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green)}
+.log{flex:1;overflow:auto;padding:10px 12px;font-size:10.5px;line-height:1.85}
+.log::-webkit-scrollbar{width:8px}
+.log::-webkit-scrollbar-thumb{background:#1b2734;border-radius:4px}
+.row{display:flex;gap:9px;animation:in .18s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+.row .st{flex:0 0 46px;letter-spacing:.1em}
+.row.ok .st{color:var(--green)}
+.row.fail .st{color:var(--red)}
+.row.skip .st{color:var(--dim2)}
+.row .lb{flex:0 0 172px;color:var(--ink);letter-spacing:.04em}
+.row .dt{flex:1;color:var(--dim);min-width:0;word-break:break-word}
+.row.fail .dt{color:#ffb4a6}
+.idle{color:var(--dim2);font-size:10.5px;line-height:1.9}
+.caret{display:inline-block;width:7px;height:12px;background:var(--green);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* ---------- footer ---------- */
+footer{
+  flex:0 0 64px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 24px;border-top:1px solid var(--line);background:#070b11;
+}
+.hint{font-size:10px;color:var(--dim2);letter-spacing:.08em;max-width:52%;line-height:1.6}
+.hint b{color:var(--dim)}
+.actions{display:flex;gap:10px}
+button.ghost,button.primary{
+  height:36px;padding:0 20px;border-radius:4px;font-family:var(--mono);font-size:10.5px;
+  letter-spacing:.18em;cursor:pointer;transition:all .15s;
+}
+button.ghost{border:1px solid var(--line);background:transparent;color:var(--dim)}
+button.ghost:hover{color:var(--ink);border-color:rgba(255,255,255,.22)}
+button.primary{
+  border:1px solid rgba(0,229,160,.55);background:rgba(0,229,160,.12);color:var(--green);
+  font-weight:700;box-shadow:0 0 22px rgba(0,229,160,.12);
+}
+button.primary:hover{background:rgba(0,229,160,.2);box-shadow:0 0 28px rgba(0,229,160,.22)}
+button.primary:disabled{opacity:.45;cursor:default;box-shadow:none}
+button.primary.danger{border-color:rgba(255,84,56,.55);background:rgba(255,84,56,.12);color:var(--red);box-shadow:0 0 22px rgba(255,84,56,.12)}
+button.primary.danger:hover{background:rgba(255,84,56,.2)}
+button.primary.done{border-color:rgba(0,229,160,.5);color:var(--green)}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="frame">
+  <header class="bar" data-tauri-drag-region>
+    <div class="brand" data-tauri-drag-region>
+      <span class="mark"></span>
+      <span class="bt">ABU SETUP</span>
+      <span class="ver" id="ver">v2.0.1</span>
+    </div>
+    <div class="right">
+      <span class="elev" id="elev"><i></i><span id="elevTxt">USER</span></span>
+      <button class="xbtn" id="xBtn" title="Close">&#10005;</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="kicker" id="kicker">INSTALLER / WINDOWS</div>
+      <h1 id="headline">INSTALL<br><em>ABU UNINSTALLER</em></h1>
+      <p class="sub" id="sub">A deep-clean uninstaller for Windows. Installs a Start Menu entry, a desktop shortcut and an Apps &amp; Features record.</p>
+      <div class="scopes" id="scopes">
+        <button class="scope" data-scope="machine">
+          <div class="t"><b>ALL USERS</b><span>ADMIN</span></div>
+          <div class="d" id="dMachine">C:\Program Files</div>
+        </button>
+        <button class="scope" data-scope="user">
+          <div class="t"><b>THIS USER</b><span>NO ADMIN</span></div>
+          <div class="d" id="dUser">%LOCALAPPDATA%\Programs</div>
+        </button>
+      </div>
+      <div class="foot" id="foot">SHA-256 verified at build time<br>single binary / no dependencies</div>
+    </section>
+
+    <section class="body">
+      <div class="plan" id="plan"></div>
+      <div class="logwrap">
+        <div class="loghead"><span class="dot"></span><span id="logTitle">INSTALLER LOG</span><span style="margin-left:auto" id="logCount">READY</span></div>
+        <div class="log" id="log">
+          <div class="idle" id="idle">Review the plan above, then press <b style="color:#00e5a0">INSTALL</b>.<br><span class="caret"></span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="hint" id="hint">Installing writes to <b id="hintPath">%LOCALAPPDATA%</b> and registers the program in Apps &amp; Features.</div>
+    <div class="actions">
+      <button class="ghost" id="cancelBtn">CLOSE</button>
+      <button class="primary" id="goBtn">INSTALL</button>
+    </div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var T = window.__TAURI__ || {};
+  var invoke = T.core && T.core.invoke ? T.core.invoke : function(){ return Promise.reject(new Error("no ipc")); };
+
+  var state = { mode: "install", scope: "auto", plan: null, busy: false, done: false };
+  var $ = function(id){ return document.getElementById(id); };
+
+  function el(tag, cls, txt){
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (txt != null) n.textContent = txt;
+    return n;
+  }
+  function fmtBytes(n){
+    if (!n || n < 0) return "0 B";
+    var u = ["B","KB","MB","GB","TB"], i = 0, v = n;
+    while (v >= 1024 && i < u.length - 1) { v /= 1024; i++; }
+    return (i === 0 ? v.toFixed(0) : v.toFixed(1)) + " " + u[i];
+  }
+  function pad(n){ return (n < 10 ? "0" : "") + n; }
+  function stamp(){
+    var d = new Date();
+    return pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds());
+  }
+
+  // ---------------------------------------------------------------- render
+  function renderPlan(p){
+    state.plan = p;
+    var box = $("plan");
+    box.innerHTML = "";
+    var installed = p.installed;
+    var scopeName = p.scopeLabel;
+    var cells = [
+      { k: "INSTALL TARGET", v: p.installDir, cls: "wide", tone: "" },
+      { k: "SCOPE", v: scopeName, tone: "g" },
+      { k: "ELEVATION", v: p.elevated ? "ADMINISTRATOR" : "STANDARD USER", tone: p.elevated ? "a" : "" },
+      { k: "SHORTCUTS", v: p.shortcuts.length + " entries", tone: "" },
+      { k: "APPS & FEATURES", v: p.registryKey, tone: "" },
+      { k: "DISK FREE", v: fmtBytes(p.freeBytes), tone: "" },
+      { k: "STATE", v: installed ? "ALREADY INSTALLED" : "NOT INSTALLED", tone: installed ? "a" : "" }
+    ];
+    cells.forEach(function(c){
+      var cell = el("div", "cell" + (c.cls ? " " + c.cls : ""));
+      cell.appendChild(el("div", "k", c.k));
+      var v = el("div", "v" + (c.tone ? " " + c.tone : ""), c.v);
+      v.title = c.v;
+      cell.appendChild(v);
+      box.appendChild(cell);
+    });
+
+    $("dMachine").textContent = p.installDir.replace(/\\(Abu Uninstaller)$/, "") || "C:\\Program Files";
+    $("hintPath").textContent = p.installDir;
+
+    var sel = document.querySelector('.scope[data-scope="' + p.scope + '"]');
+    Array.prototype.forEach.call(document.querySelectorAll(".scope"), function(b){
+      b.classList.toggle("sel", b === sel);
+    });
+
+    $("elev").classList.toggle("on", !!p.elevated);
+    $("elevTxt").textContent = p.elevated ? "ADMIN" : "USER";
+    $("elev").title = p.elevated ? "Running elevated - machine-wide install available"
+                                : "Not elevated - per-user install only. Relaunch from an elevated shell for ALL USERS.";
+
+    if (state.mode === "uninstall") {
+      $("goBtn").textContent = "REMOVE";
+      $("goBtn").classList.add("danger");
+      $("hint").innerHTML = "Removing deletes the shortcuts, the Apps &amp; Features entry and <b>" + p.installDir + "</b>.";
+    } else {
+      $("goBtn").textContent = installed ? "REINSTALL" : "INSTALL";
+    }
+  }
+
+  function loadPlan(){
+    var scope = state.scope;
+    return invoke("install_plan", { scope: scope }).then(function(p){
+      renderPlan(p);
+    }).catch(function(e){
+      pushRow("fail", "PLAN", String(e));
+    });
+  }
+
+  // ---------------------------------------------------------------- log
+  function clearLog(){
+    var log = $("log");
+    log.innerHTML = "";
+    $("logCount").textContent = "0 STEPS";
+  }
+  function pushRow(status, label, detail){
+    var log = $("log");
+    var row = el("div", "row " + status);
+    row.appendChild(el("span", "st", status.toUpperCase()));
+    row.appendChild(el("span", "lb", label));
+    var d = el("span", "dt", detail || "");
+    d.title = detail || "";
+    row.appendChild(d);
+    log.appendChild(row);
+    log.scrollTop = log.scrollHeight;
+    var n = log.querySelectorAll(".row").length;
+    $("logCount").textContent = n + (n === 1 ? " STEP" : " STEPS");
+    return row;
+  }
+  function sleep(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+
+  // ---------------------------------------------------------------- run
+  function run(){
+    if (state.busy) return;
+    state.busy = true;
+    var btn = $("goBtn");
+    btn.disabled = true;
+    btn.textContent = state.mode === "uninstall" ? "REMOVING..." : "INSTALLING...";
+    clearLog();
+    $("logTitle").textContent = (state.mode === "uninstall" ? "REMOVAL LOG" : "INSTALLER LOG") + " / " + stamp();
+
+    invoke("install_run", { scope: state.scope }).then(function(rep){
+      var steps = rep.steps || [];
+      var chain = Promise.resolve();
+      steps.forEach(function(s){
+        chain = chain.then(function(){
+          pushRow(s.status, s.label, s.detail);
+          return sleep(140);
+        });
+      });
+      return chain.then(function(){ return rep; });
+    }).then(function(rep){
+      finish(rep);
+    }).catch(function(e){
+      pushRow("fail", "FATAL", String(e));
+      fail();
+    });
+  }
+
+  function finish(rep){
+    state.busy = false;
+    state.done = true;
+    var btn = $("goBtn");
+    var ok = rep && rep.ok;
+    if (ok) {
+      pushRow("ok", "DONE", state.mode === "uninstall"
+        ? "Abu Uninstaller has been removed from this system"
+        : "Abu Uninstaller " + (state.plan ? state.plan.version : "") + " is ready to use");
+      btn.disabled = false;
+      btn.classList.remove("danger");
+      btn.classList.add("done");
+      btn.textContent = state.mode === "uninstall" ? "CLOSE" : "LAUNCH";
+      btn.onclick = function(){
+        if (state.mode === "uninstall") { invoke("install_close"); return; }
+        invoke("install_launch", { scope: state.scope }).then(function(){ invoke("install_close"); });
+      };
+      $("headline").innerHTML = state.mode === "uninstall"
+        ? "UNINSTALL<br><em>COMPLETE</em>"
+        : "READY TO<br><em>USE</em>";
+      $("hint").innerHTML = state.mode === "uninstall"
+        ? "All files, shortcuts and registry entries have been removed."
+        : "Launch it now, or close this window and start it from the Start Menu.";
+      $("logCount").textContent = (rep.steps || []).length + " STEPS / OK";
+    } else {
+      var err = (rep && rep.error) || "installation failed";
+      pushRow("fail", "ABORTED", err);
+      fail(err);
+    }
+    if (rep && rep.ok) {
+      $("scopes").classList.add("hidden");
+      $("cancelBtn").textContent = "CLOSE";
+    }
+  }
+
+  function fail(err){
+    state.busy = false;
+    var btn = $("goBtn");
+    btn.disabled = false;
+    btn.textContent = state.mode === "uninstall" ? "RETRY" : "RETRY";
+    $("headline").innerHTML = "INSTALL<br><em style='color:#ff5438'>FAILED</em>";
+    $("logCount").textContent = "ERROR";
+    var msg = String(err || "");
+    if (msg.indexOf("Access is denied") >= 0 || msg.indexOf("os error 5") >= 0) {
+      $("hint").innerHTML = "<b style='color:#ffb020'>Administrator rights required.</b> Close this window and run the setup again as administrator, or choose THIS USER.";
+    } else {
+      $("hint").innerHTML = "Nothing was left half-done: rerun to retry, or check the log above.";
+    }
+  }
+
+  // ---------------------------------------------------------------- wire
+  Array.prototype.forEach.call(document.querySelectorAll(".scope"), function(b){
+    b.addEventListener("click", function(){
+      if (state.busy) return;
+      state.scope = b.getAttribute("data-scope");
+      loadPlan();
+    });
+  });
+  $("goBtn").addEventListener("click", run);
+  $("cancelBtn").addEventListener("click", function(){ invoke("install_close"); });
+  $("xBtn").addEventListener("click", function(){ invoke("install_close"); });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape") invoke("install_close");
+    if (e.key === "Enter" && !state.busy) run();
+  });
+
+  // ---------------------------------------------------------------- boot
+  function boot(){
+    invoke("app_mode").then(function(m){
+      state.mode = m === "uninstall" ? "uninstall" : "install";
+      if (state.mode === "uninstall") {
+        $("kicker").textContent = "UNINSTALLER / WINDOWS";
+        $("headline").innerHTML = "UNINSTALL<br><em>ABU UNINSTALLER</em>";
+        $("sub").textContent = "Removes the program folder, both shortcuts and the Apps & Features entry.";
+        $("logTitle").textContent = "REMOVAL LOG";
+        $("scopes").classList.add("hidden");
+        $("cancelBtn").textContent = "CANCEL";
+      }
+      return loadPlan();
+    }).then(function(){
+      if (state.mode === "uninstall") {
+        $("idle").innerHTML = "Press <b style='color:#ff5438'>REMOVE</b> to uninstall.<br><span class='caret'></span>";
+      }
+    }).catch(function(e){
+      $("log").textContent = "boot error: " + String(e);
+    });
+  }
+  boot();
+})();
+</script>
+</body>
+</html>

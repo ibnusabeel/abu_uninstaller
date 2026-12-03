@@ -1,0 +1,4 @@
+.update-trigger { white-space: nowrap; }
+#updateBadge { color: var(--amber); }
+.update-notes { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 38vh; overflow: auto; user-select: text; }
+#updateNotesWrap h4 { color: var(--green); font-family: var(--mono); margin-bottom: 8px; }

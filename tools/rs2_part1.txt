@@ -1,0 +1,80 @@
+# -*- coding: utf-8 -*-
+"""Promo cards 2-6: trace matrix, process manager, shred, purge shot, banner."""
+import os, sys
+sys.path.insert(0, r"C:\Users\ibnus\code\uninstaller\tools")
+from PIL import Image, ImageDraw, ImageFilter
+import promo_lib as P
+import ui_mock as M
+import promo_content as C
+import render_common as RC
+from thai_bake import ThaiBaker
+
+OUT = P.OUT
+R = chr(92)
+D = ImageDraw.Draw
+
+
+def trunc(d, s, f, maxw):
+    if d.textlength(s, font=f) <= maxw:
+        return s
+    out = s
+    while len(out) > 8 and d.textlength(out + "\u2026", font=f) > maxw:
+        out = out[:-2]
+    return out + "\u2026"
+
+
+def term(canvas, xy, w, h, lines, title="SHRED LOG", right="PASS 3 / 3", size=12, pitch=24):
+    box = (xy[0], xy[1], xy[0] + w, xy[1] + h)
+    lay = P.L(canvas)
+    d = ImageDraw.Draw(lay)
+    d.rounded_rectangle([box[0], box[1], box[2], box[3]], radius=5,
+                        fill=(4, 8, 12, 210), outline=(0, 229, 160, 52), width=1)
+    d.rectangle([box[0], box[1], box[2], box[1] + 32], fill=(0, 229, 160, 16))
+    d.line([(box[0], box[1] + 32), (box[2], box[1] + 32)], fill=(0, 229, 160, 62), width=1)
+    canvas.alpha_composite(lay)
+    dd = ImageDraw.Draw(canvas)
+    P.text(dd, (box[0] + 16, box[1] + 9), title, P.font(P.MONO_B, 12), (12, 178, 132, 255), 2.6)
+    f = P.font(P.MONO, 11)
+    tw = P.tw(dd, right, f, 1.8)
+    P.text(dd, (box[2] - 16 - tw, box[1] + 10), right, f, (86, 176, 146, 255), 1.8)
+    ft = P.font(P.MONO, size)
+    ly = box[1] + 32 + (pitch - size) / 2 + 4
+    for tag, col, txt in lines:
+        if ly + size > box[3] - 10:
+            break
+        P.text(dd, (box[0] + 16, ly), tag, P.font(P.MONO_B, size - 1), tuple(col) + (255,), 1.2)
+        P.text(dd, (box[0] + 16 + 82, ly), trunc(dd, txt, ft, w - 120), ft,
+               (152, 170, 184, 255), 0.8)
+        ly += pitch
+    return box
+
+
+def extra_thai():
+    b = ThaiBaker()
+    K = {}
+    K["p_title"] = b.add("\u0e08\u0e31\u0e14\u0e01\u0e32\u0e23\u0e42\u0e1b\u0e23\u0e40\u0e0b\u0e2a\u0e17\u0e35\u0e48\u0e04\u0e49\u0e32\u0e07\u0e2d\u0e22\u0e39\u0e48", size=40, bold=True)
+    K["p_sub"] = b.add("\u0e14\u0e39\u0e27\u0e48\u0e32\u0e15\u0e2d\u0e19\u0e19\u0e35\u0e49\u0e21\u0e35\u0e2d\u0e30\u0e44\u0e23\u0e23\u0e31\u0e19\u0e2d\u0e22\u0e39\u0e48 \u00b7 \u0e01\u0e14\u0e1b\u0e34\u0e14\u0e44\u0e14\u0e49\u0e17\u0e31\u0e19\u0e17\u0e35", size=26, color="#A9BDCC")
+    K["s_title"] = b.add("\u0e40\u0e02\u0e35\u0e22\u0e19\u0e17\u0e31\u0e1a\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25 3 \u0e23\u0e2d\u0e1a", size=40, bold=True)
+    K["s_sub"] = b.add("\u0e01\u0e39\u0e49\u0e04\u0e37\u0e19\u0e44\u0e21\u0e48\u0e44\u0e14\u0e49 \u0e41\u0e21\u0e49\u0e08\u0e30\u0e43\u0e0a\u0e49\u0e42\u0e1b\u0e23\u0e41\u0e01\u0e23\u0e21\u0e01\u0e39\u0e49\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25\u0e01\u0e47\u0e15\u0e32\u0e21", size=26, color="#A9BDCC")
+    K["t_title"] = b.add("\u0e23\u0e2d\u0e07\u0e23\u0e2d\u0e22\u0e17\u0e35\u0e48\u0e42\u0e1b\u0e23\u0e41\u0e01\u0e23\u0e21\u0e17\u0e34\u0e49\u0e07\u0e44\u0e27\u0e49", size=46, bold=True)
+    K["t_sub"] = b.add("\u0e40\u0e17\u0e35\u0e22\u0e1a\u0e01\u0e31\u0e1a\u0e15\u0e31\u0e27\u0e16\u0e2d\u0e19\u0e15\u0e34\u0e14\u0e15\u0e31\u0e49\u0e07\u0e1b\u0e01\u0e15\u0e34 \u2014 \u0e40\u0e2b\u0e25\u0e37\u0e2d 12 \u0e08\u0e38\u0e14\u0e17\u0e35\u0e48\u0e21\u0e31\u0e19\u0e25\u0e37\u0e21\u0e25\u0e1a", size=26, color="#A9BDCC")
+    K["o_title"] = b.add("\u0e01\u0e33\u0e25\u0e31\u0e07\u0e25\u0e1a \u2014 \u0e40\u0e02\u0e35\u0e22\u0e19\u0e17\u0e31\u0e1a\u0e17\u0e31\u0e19\u0e17\u0e35", size=40, bold=True)
+    K["foot"] = b.add("\u0e44\u0e21\u0e48\u0e15\u0e49\u0e2d\u0e07\u0e15\u0e34\u0e14\u0e15\u0e31\u0e49\u0e07 \u00b7 \u0e44\u0e1f\u0e25\u0e4c\u0e40\u0e14\u0e35\u0e22\u0e27 3.4 MB \u00b7 \u0e23\u0e2d\u0e07\u0e23\u0e31\u0e1a Windows 10 / 11", size=24, color="#7E93A4")
+    b.bake()
+    return b, K
+
+
+def head(img, T, K, key_title, key_sub, kicker, kcol=(0, 200, 142, 255), x=104, y=58):
+    d = D(img)
+    P.text(d, (x, y), kicker, P.font(P.MONO_B, 14), kcol, 3.2)
+    bx = K[key_title] if key_title in K else T[key_title]
+    b = (lambda bb: bb)(None)
+    src = K if key_title in K else T
+    b1 = src[key_title]
+    return b1
+
+
+def paste_th(img, src, key, xy):
+    im = src.get(key)
+    img.alpha_composite(im, (int(xy[0]), int(xy[1])))
+    return (int(xy[0]), int(xy[1]), int(xy[0]) + im.size[0], int(xy[1]) + im.size[1])

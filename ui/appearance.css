@@ -1,0 +1,37 @@
+/* Appearance controls are available in both application views. */
+.appearance-controls { display:flex; align-items:center; gap:8px; font: calc(10px * var(--font-scale, 1)) var(--mono); color:var(--fg-dim); }
+.appearance-controls label { display:flex; align-items:center; gap:4px; }
+.appearance-controls select { font:inherit; color:var(--fg); background:var(--bg-2); border:1px solid var(--line); border-radius:3px; padding:4px; }
+.appearance-controls select:focus-visible { outline:2px solid var(--green); outline-offset:2px; }
+/* Allow larger text to wrap instead of being clipped by fixed-height controls. */
+.rail-meta, .rail-tools, .app-head, .app-head-actions, .actionbar, .actionbar-actions { flex-wrap:wrap; }
+.stage-app { overflow-y:auto; }
+.stage-app .targets { flex:1 0 100px; }
+.pt-body { overflow:auto; }
+.pt-row { min-width:760px; }
+.ov-body { overflow:auto; }
+
+:root[data-theme="light"] { color-scheme:light; --bg:#eef4f1; --bg-2:#fff; --panel:#fff; --line:rgba(0,90,63,.3); --line-soft:rgba(25,55,45,.18); --fg:#172d28; --fg-dim:#4b625c; --green:#006c4d; --green-dim:#00694b; --red:#b32f21; --amber:#865000; --cyan:#00628d; }
+:root[data-theme="light"] body { background:#eef4f1; }
+:root[data-theme="light"] .scanlines, :root[data-theme="light"] .vignette { display:none; }
+:root[data-theme="light"] .titlebar, :root[data-theme="light"] .tabs, :root[data-theme="light"] .rail { background:#f7fbf9; }
+:root[data-theme="light"] .rail-foot, :root[data-theme="light"] .stat, :root[data-theme="light"] .ov-metrics .m, :root[data-theme="light"] .pt-head { background:#e6efea; }
+:root[data-theme="light"] .proc-table, :root[data-theme="light"] .modal-card, :root[data-theme="light"] .ov-body { background:#fff; }
+:root[data-theme="light"] .ov-bg { background:rgba(225,235,230,.96); }
+:root[data-theme="light"] .console { background:#f2f7f4; color:#314c42; }
+:root[data-theme="light"] .brand-name, :root[data-theme="light"] .app-item.active .ai-name, :root[data-theme="light"] .ai-name, :root[data-theme="light"] .app-head h1, :root[data-theme="light"] .stat b, :root[data-theme="light"] .ov-title h2, :root[data-theme="light"] .ov-metrics b, :root[data-theme="light"] .modal-head h3, :root[data-theme="light"] .ghost-row .gr-name, :root[data-theme="light"] .pname b { color:#172d28; text-shadow:none; }
+:root[data-theme="light"] .ai-ver, :root[data-theme="light"] .ai-pub, :root[data-theme="light"] .app-item.active .ai-pub, :root[data-theme="light"] .sysline span, :root[data-theme="light"] .sysline b, :root[data-theme="light"] .stage-empty h1, :root[data-theme="light"] .stage-empty p, :root[data-theme="light"] .empty-hints span, :root[data-theme="light"] .app-sub, :root[data-theme="light"] .stat .k, :root[data-theme="light"] .panel-head, :root[data-theme="light"] .targets-empty, :root[data-theme="light"] .trow-path, :root[data-theme="light"] .trow-detail, :root[data-theme="light"] .trow-size, :root[data-theme="light"] .trow-size small, :root[data-theme="light"] .chk, :root[data-theme="light"] .actionbar-info, :root[data-theme="light"] .ov-title p, :root[data-theme="light"] .ov-metrics span, :root[data-theme="light"] .modal-note, :root[data-theme="light"] .warn-box, :root[data-theme="light"] .ghost-row .gr-reason, :root[data-theme="light"] .ghost-row .gr-key, :root[data-theme="light"] .ghost-empty, :root[data-theme="light"] .tab, :root[data-theme="light"] .pill, :root[data-theme="light"] .pt-head, :root[data-theme="light"] .pt-row.proc, :root[data-theme="light"] .ppid, :root[data-theme="light"] .pcpu em, :root[data-theme="light"] .pmem, :root[data-theme="light"] .pthr, :root[data-theme="light"] .ppath, :root[data-theme="light"] .pbtn { color:#405a50; }
+:root[data-theme="light"] .tab.active, :root[data-theme="light"] .pill.active { color:var(--green); }
+:root[data-theme="light"] #search, :root[data-theme="light"] select.mini-select { background:#fff; color:var(--fg); }
+:root[data-theme="light"] #search::placeholder, :root[data-theme="light"] .search-wrap kbd { color:#536b61; }
+:root[data-theme="light"] .chk i { border-color:#718a7f; }
+:root[data-theme="light"] .verify.clean { color:#006c4d; }
+:root[data-theme="light"] .verify.dirty, :root[data-theme="light"] .verify li { color:#714900; }
+:root[data-theme="light"] button.danger { color:#a52d20; }
+:root[data-theme="light"] .console .ln .t, :root[data-theme="light"] .console .ln .tag, :root[data-theme="light"] .console .ln.ok .msg, :root[data-theme="light"] .console .ln.work .msg { color:#405a50; }
+:root[data-theme="light"] .console .ln.fail .msg { color:#a52d20; }
+:root[data-theme="light"] .tact { background:#eef4f1; color:#405a50; }
+:root[data-theme="light"] .toast { background:#fff; color:#172d28; box-shadow:0 12px 32px rgba(23,45,40,0.16); }
+:root[data-theme="light"] .toast.ok { color:#006c4d; }
+:root[data-theme="light"] .toast.bad { color:#a52d20; }
+:root[data-theme="light"] .batch-bar { background:rgba(179,47,33,0.06); }

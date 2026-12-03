@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ABU Uninstaller — ถอนโปรแกรมและตรวจหาร่องรอย</title>
+<meta name="description" content="ถอนโปรแกรมบน Windows 10/11 พร้อมค้นหาร่องรอย และจัดการบริการผ่านแท็บ Services และ Utility" />
+<meta name="theme-color" content="#05070B" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="ABU Uninstaller — ถอนโปรแกรมและตรวจหาร่องรอย" />
+<meta property="og:description" content="ถอนโปรแกรมบน Windows 10/11 พร้อมค้นหาร่องรอย และจัดการบริการผ่านแท็บ Services และ Utility" />
+<meta property="og:image" content="promo.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preload" href="vendor/fonts/prompt-thai-800.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="vendor/fonts/chakra-thai-400.woff2" as="font" type="font/woff2" crossorigin />
+<script src="js/theme.js"></script>
+<link rel="stylesheet" href="css/fonts.css" />
+<link rel="stylesheet" href="css/styles.css" />
+<script>document.documentElement.classList.add("js")</script>
+<noscript><style>.will{opacity:1!important;transform:none!important}.hero h1 span{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="ABU Uninstaller">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M4 7h16M9 7V4.8h6V7M6.5 7l.9 12.2a1.6 1.6 0 0 0 1.6 1.5h6a1.6 1.6 0 0 0 1.6-1.5L17.5 7" />
+          <path d="M10 11v6M14 11v6" />
+        </svg>
+      </span>
+      <span><b>ABU</b><small>UNINSTALLER</small></span>
+    </a>
+    <nav aria-label="เมนูหลัก">
+      <a href="#targets">เก็บอะไรบ้าง</a>
+      <a href="#how">ลำดับการทำงาน</a>
+      <a href="#tools" class="hide-s">Services &amp; Utility</a>
+      <a href="#shred" class="hide-s">เขียนทับข้อมูล</a>
+      <a href="#download" class="btn btn-primary btn-sm">ดาวน์โหลด</a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="โหมดสว่าง" aria-pressed="false" hidden>☀ <span>โหมดสว่าง</span></button>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-copy">
+      <p class="eyebrow will">WINDOWS 10 / 11 &nbsp;·&nbsp; RUST + TAURI 2</p>
+      <h1><span class="l1 split">ถอนรากถอนโคน</span><span class="l2 split">ตรวจหาร่องรอย</span></h1>
+      <p class="sub will">ถอนโปรแกรมพร้อมค้นหาไฟล์ โฟลเดอร์ รีจิสทรี บริการ งานตั้งเวลา และโปรเซสที่เกี่ยวข้อง พร้อมตัวเลือก<b>เขียนทับข้อมูล</b>ก่อนลบ</p>
+      <div class="cta will">
+        <a class="btn btn-primary" href="download/AbuUninstaller-Setup-2.0.1.exe" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>
+          ดาวน์โหลดฟรี · 3.70 MB
+        </a>
+        <a class="btn btn-ghost" href="#targets">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/></svg>
+          ดูว่ามันเก็บอะไร
+        </a>
+      </div>
+      <p class="meta will"><span><i></i>ไฟล์เดียวจบ ไม่ต้องติดตั้ง</span><span><i></i>ฟรี ไม่มีโฆษณา</span><span><i></i>v2.0.1</span></p>
+    </div>
+
+    <div class="term will" id="term" aria-label="ตัวอย่างหน้าจอตอนลบข้อมูล">
+      <div class="term-bar"><i></i><i></i><i></i><span>abu_uninstaller · purge</span><em>DEMO</em></div>
+      <div class="term-body">
+        <div class="term-name">Adobe Illustrator 2025</div>
+        <div class="term-step" id="termStep">wiping C:\Program Files\Adobe\Adobe Illustrator 2025\Plug-ins</div>
+        <div class="bar"><div class="fill" id="barFill"></div></div>
+        <div class="bar-row"><span id="barLabel">ERASING FILE 18 402 / 26 477</span><b id="barPct">0.0%</b></div>
+        <div class="cells">
+          <div class="cell"><s>TRACES</s><b id="mTraces">0</b></div>
+          <div class="cell"><s>FREED</s><b id="mFreed">0 B</b></div>
+          <div class="cell"><s>FILES</s><b id="mFiles">0</b></div>
+          <div class="cell hot"><s>LEFT</s><b id="mLeft">0</b></div>
+        </div>
+        <div class="log" id="log"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sect" id="targets">
+  <div class="wrap">
+    <div class="head will">
+      <span class="idx">01</span>
+      <div><h2>ค้นหาร่องรอยที่โปรแกรมอาจทิ้งไว้</h2>
+      <p>ตัวถอนของโปรแกรมส่วนใหญ่ลบแค่โฟลเดอร์หลัก ส่วนที่เหลือยังอยู่บนเครื่องคุณอีกเป็นปี ไม่ว่าจะเป็นคีย์รีจิสทรี บริการที่ยังรันอยู่ หรืองานตั้งเวลาที่ยังปลุกตัวเองขึ้นมา</p></div>
+    </div>
+    <div class="targets">
+      <article class="tcard will"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h5l2 2h8A1.5 1.5 0 0 1 21 9.5v8A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z"/></svg></span>
+        <h3>ไฟล์และโฟลเดอร์</h3><p>ค้นตาม Program Files, ProgramData, AppData และโฟลเดอร์ที่โปรแกรมสร้างเองทั้งก่อนและหลังถอน</p><span class="tag">FILE SYSTEM</span></article>
+      <article class="tcard will"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg></span>
+        <h3>รีจิสทรี</h3><p>HKLM และ HKCU ทั้ง 32/64-bit รวมถึง orphan keys ที่ตัวถอนของโปรแกรมทิ้งไว้โดยไม่มีโปรแกรมอยู่จริง</p><span class="tag">REGISTRY</span></article>
+      <article class="tcard will"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></span>
+        <h3>บริการของ Windows</h3><p>หยุดและลบบริการที่ผูกกับโปรแกรม — ตัวที่มักค้างอยู่เบื้องหลังและเปิดตัวเองใหม่ทุกครั้งที่บูต</p><span class="tag">SERVICES</span></article>
+      <article class="tcard will"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></svg></span>
+        <h3>งานตั้งเวลา</h3><p>Task Scheduler ที่โปรแกรมสร้างไว้สำหรับอัปเดตหรือตรวจสิทธิ์ ซึ่งยังทำงานอยู่แม้ถอนโปรแกรมไปแล้ว</p><span class="tag">TASKS</span></article>
+      <article class="tcard will"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/></svg></span>
+        <h3>โปรเซสที่ค้าง</h3><p>หาโปรเซสที่รันจากโฟลเดอร์ของโปรแกรมและปิดให้ก่อน เพื่อไม่ให้ไฟล์ถูกล็อกจนลบไม่หมด</p><span class="tag">PROCESSES</span></article>
+      <article class="tcard will"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10 13a4 4 0 0 0 5.7 0l2.6-2.6a4 4 0 0 0-5.7-5.7L11.3 6"/><path d="M14 11a4 4 0 0 0-5.7 0L5.7 13.6a4 4 0 0 0 5.7 5.7L12.7 18"/></svg></span>
+        <h3>Shortcut และรายการ Startup</h3><p>ไอคอนที่ค้างอยู่บน Desktop, Start Menu และรายการที่เปิดพร้อม Windows ซึ่งกดแล้วขึ้นว่าไฟล์หาย</p><span class="tag">SHORTCUTS</span></article>
+    </div>
+  </div>
+</section>
+
+<section class="sect" id="how">
+  <div class="wrap">
+    <div class="head will"><span class="idx">02</span>
+      <div><h2>สามขั้นตอน ไม่มีอะไรลบโดยที่คุณไม่เห็น</h2>
+      <p>เลือกโปรแกรมจากการ์ด แล้วดูรายการทั้งหมดก่อนตัดสินใจ ทุกอย่างที่จะถูกลบถูกแสดงเป็นรายการ พร้อมขนาดจริงบนดิสก์ ตัวแอปรองรับโหมดสว่างและมืด ปรับขนาดตัวอักษร และจัดเรียงรายการโปรแกรมได้</p></div>
+    </div>
+    <div class="steps">
+      <div class="rail" aria-hidden="true"><div class="ink" id="railInk"></div></div>
+      <div class="step will"><div class="dot"><b>01</b></div><h3>สแกนหาร่องรอย</h3><p>อ่านรายการติดตั้ง โปรเซสที่รันอยู่ รีจิสทรี บริการ และงานตั้งเวลา แล้วไล่หาโฟลเดอร์ที่มีชื่อตรงกัน</p><span class="out">/ SCAN → REPORT</span></div>
+      <div class="step will"><div class="dot"><b>02</b></div><h3>ตรวจรายการด้วยตัวเอง</h3><p>เห็นทุกเป้าหมาย ขนาดไฟล์ และที่อยู่เต็มก่อนลบ ติ๊กเลือกได้ว่าจะเอาอะไรออก</p><span class="out">/ REVIEW → APPROVE</span></div>
+      <div class="step will"><div class="dot"><b>03</b></div><h3>ถอนและเขียนทับ</h3><p>ปิดโปรเซส เขียนทับไฟล์ ลบรีจิสทรี บริการ งานตั้งเวลา แล้วสรุปผลว่าอะไรสำเร็จ อะไรต้องรีบูต</p><span class="out">/ PURGE → REPORT</span></div>
+    </div>
+  </div>
+</section>
+<section class="sect" id="tools">
+  <div class="wrap">
+    <div class="head will"><span class="idx">TOOLS</span>
+      <div><h2>จัดการ Services ได้มากกว่าการถอนโปรแกรม</h2><p>สองแท็บสำหรับตรวจสอบบริการและปรับค่าเริ่มต้นเป็นชุด — แยกจากการสแกนร่องรอยของโปรแกรม</p></div>
+    </div>
+    <div class="tool-grid">
+      <article class="tcard will"><span class="tag">SERVICES / รายบริการ</span><h3>ค้นหา ตรวจสอบ และสั่งงาน</h3><p>ค้นหาจากชื่อหรือพาธ กรองสถานะและชนิดการเริ่มต้น แล้วเลือก start, stop, restart หรือเปลี่ยน startup เป็น automatic, manual หรือ disabled</p><p>การตั้ง disabled ไม่ได้หยุดบริการที่กำลังรัน คำสั่งเริ่มหรือหยุดที่ได้รับการยอมรับยังต้องตรวจสถานะอีกครั้ง</p></article>
+      <article class="tcard will"><span class="tag">UTILITY / PRESETS</span><h3>ตรวจรายการก่อนปรับเป็นชุด</h3><p>เลือก preset สำหรับ Windows Update, Defender, Telemetry, Speed &amp; Memory, Xbox, Remote Access หรือ Ghost Prep ดูรายการและระดับความเสี่ยงก่อนยืนยัน พร้อมผลแยกรายบริการ</p><p>Dry run แสดงแผนเท่านั้น ไม่ตรวจว่าบริการมีอยู่หรือมีสิทธิ์เปลี่ยนจริง</p></article>
+    </div>
+    <div class="tool-warning will"><strong>ก่อนเปลี่ยนค่า</strong><p>จดค่า startup เดิมไว้ก่อน: Utility ไม่บันทึกค่าก่อนหน้าและไม่มี preset คืนค่า การเปลี่ยนจริงต้องใช้สิทธิ์ผู้ดูแล และอาจสำเร็จเพียงบางรายการ Windows อาจปฏิเสธบริการที่ได้รับการป้องกัน โดยเครื่องมือนี้ไม่ข้ามการป้องกัน การปิดบริการอัปเดตหรือความปลอดภัยอาจทำให้ไม่ได้รับแพตช์หรือเครื่องขาดการป้องกัน</p><p>Ghost Prep ไม่เปลี่ยน Defender แต่ไม่ได้ตรวจสอบว่า Defender เปิดอยู่ รายการบริการสำคัญบางตัวถูกป้องกันจากคำสั่งที่เสี่ยง ไม่ใช่หลักประกันว่าการเปลี่ยนอื่นปลอดภัย</p></div>
+  </div>
+</section>
+<section class="sect" id="shred">
+  <div class="wrap shred">
+    <div class="bytes will" id="bytesViz" aria-label="ภาพประกอบการเขียนทับข้อมูล 3 รอบ">
+      <div class="row"><span class="lab">PASS 1<b>ZERO</b></span><span class="grid" data-pass="0"></span></div>
+      <div class="row"><span class="lab">PASS 2<b>ONES</b></span><span class="grid" data-pass="1"></span></div>
+      <div class="row"><span class="lab">PASS 3<b>RANDOM</b></span><span class="grid" data-pass="2"></span></div>
+      <div class="legend"><span>0x00 · 0xFF · PSEUDORANDOM</span><span id="byteStat">0 / 768 BYTES</span></div>
+    </div>
+    <div class="txt will">
+      <p class="eyebrow">SECURE OVERWRITE</p>
+      <h2>เขียนทับ 3 รอบ ก่อนปล่อยไฟล์ให้กู้คืน</h2>
+      <p>ไฟล์ที่ "ลบ" ใน Windows จริง ๆ แค่ถูกถอดชื่อออกจากสารบัญ ข้อมูลยังนอนอยู่บนดิสก์และกู้กลับมาได้ด้วยเครื่องมือทั่วไป</p>
+      <p>ABU Uninstaller เขียนทับเนื้อไฟล์ทุกไบต์ด้วยเลขศูนย์ ทั้งหมดเป็น 0xFF แล้วปิดท้ายด้วยสตรีมสุ่ม ก่อนสั่งลบและ flush ลงดิสก์จริงในแต่ละรอบ</p>
+      <p class="note"><b>พูดตรง ๆ:</b> บน SSD ที่มี wear levelling เราไม่สามารถรับประกันได้ว่าบล็อกเดิมจะถูกเขียนทับจริง 100% เพราะตัวไดรฟ์ย้ายข้อมูลเอง ใช้ disk encryption ร่วมด้วยถ้าต้องการความมั่นใจระดับนั้น</p>
+    </div>
+  </div>
+</section>
+
+<section class="sect" id="safety">
+  <div class="wrap">
+    <div class="head will"><span class="idx">03</span>
+      <div><h2>ตัวเลือกกันพลาด ก่อนกดลบจริง</h2><p>ตรวจตัวเลือกและผลการทำงานก่อนตัดสินใจ</p></div></div>
+    <div class="safe">
+      <div class="scard will"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Dry run ก่อนลงมือ</h3><p>โหมดจำลองแสดงรายการเป้าหมายโดยไม่ลบจริง ใช้ตรวจสอบก่อนลงมือ</p></div>
+      <div class="scard will"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 12a8 8 0 1 1 2.5 5.8"/><path d="M4 5v5h5"/></svg>Restore point</h3><p>เลือกขอสร้างจุดคืนค่าระบบก่อนถอนโปรแกรมได้ แต่ Windows อาจปฏิเสธ ต้องตรวจผลและเปิด System Protection ก่อน ตัวเลือกนี้ไม่ใช่การบันทึกค่าบริการของ Utility</p></div>
+      <div class="scard will"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M5 7h14M9 7V5.4A1.4 1.4 0 0 1 10.4 4h3.2A1.4 1.4 0 0 1 15 5.4V7M7 7l.8 12.1A1.6 1.6 0 0 0 9.4 20.6h5.2a1.6 1.6 0 0 0 1.6-1.5L17 7"/></svg>ถังรีไซเคิล</h3><p>เลือกโหมดย้ายลงถังรีไซเคิลแทนการเขียนทับ เมื่อยังไม่แน่ใจว่าจะเอาคืนไหม</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sect" id="download">
+  <div class="wrap">
+    <div class="dl will">
+      <div class="grid2">
+        <div>
+          <p class="eyebrow">DOWNLOAD · v2.0.1</p>
+          <h2>โหลดไปใช้ได้เลย ไม่ต้องสมัครอะไร</h2>
+          <p class="lead">ไฟล์เดียวจบ — ดับเบิลคลิกแล้วรันได้ทันที เลือก Setup เพื่อติดตั้งและสร้างทางลัด หรือเลือก Portable เพื่อรันโดยไม่ติดตั้ง</p>
+          <div class="row">
+            <a class="btn btn-primary" href="download/AbuUninstaller-Setup-2.0.1.exe" download>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>
+              ดาวน์โหลดสำหรับ Windows
+            </a>
+          </div>
+          <div class="row" style="margin-top:10px">
+            <a class="btn btn-ghost btn-sm" href="download/AbuUninstaller-Portable.exe" download>แบบพกพา (ไม่สร้างทางลัด)</a>
+            <a class="btn btn-ghost btn-sm" href="#faq">คำถามที่พบบ่อย</a>
+          </div>
+          <p class="small">ไฟล์ไม่ได้เซ็นชื่อดิจิทัล — Windows อาจขึ้น SmartScreen ให้กด More info → Run anyway</p>
+        </div>
+        <aside class="filebox">
+          <div class="top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 3h7l5 5v13H6z"/><path d="M13 3v5h5M9 13h6M9 17h6"/></svg></span>
+            <span class="name">AbuUninstaller-Setup-2.0.1.exe<span>WINDOWS EXECUTABLE</span></span></div>
+          <dl>
+            <dt>VERSION</dt><dd>2.0.1</dd>
+            <dt>SIZE</dt><dd>3.70 MB (3,702,784 B)</dd>
+            <dt>PLATFORM</dt><dd>Windows 10 / 11 · x64</dd>
+            <dt>RUNTIME</dt><dd>WebView2 (มีใน Win 11)</dd>
+            <dt>LICENSE</dt><dd>ฟรี</dd>
+          </dl>
+          <div class="hash"><span class="eyebrow" style="font-size:9px">SHA-256</span>
+            <code>C485334EA231539C9B1CE0851FF703535112AD8FEB6054AA122D1282EDD03E7E</code></div>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sect" id="faq">
+  <div class="wrap">
+    <div class="head will"><span class="idx">04</span><div><h2>คำถามที่พบบ่อย</h2></div></div>
+    <div class="faq">
+      <details class="will"><summary>ต้องติดตั้งก่อนใช้ไหม?</summary><p>ไม่ต้อง ตัวโปรแกรมเป็นไฟล์เดียว รันได้เลย ตัว Setup แค่คัดลอกไฟล์และสร้างทางลัดใน Start Menu กับ Desktop ให้ ถ้าไม่อยากให้มีอะไหล่ในเครื่อง ใช้ไฟล์ Portable</p></details>
+      <details class="will"><summary>ต่างจากการถอนผ่าน Settings &gt; Apps อย่างไร?</summary><p>Settings จะเรียกตัวถอนของผู้ผลิต ซึ่งมักลบแค่โฟลเดอร์หลักและคีย์ของตัวเอง ส่วน ABU Uninstaller สแกนร่องรอยเองทั้งเครื่อง ทั้ง orphan keys, บริการ, งานตั้งเวลา และ shortcut ที่ค้างอยู่ และเขียนทับไฟล์ก่อนลบ</p></details>
+      <details class="will"><summary>ต้องสิทธิ์ผู้ดูแลระบบไหม?</summary><p>บางขั้นตอนต้องใช้ เช่น การลบรีจิสทรีใน HKLM บริการ และโฟลเดอร์ใน Program Files โปรแกรมจะขอ elevate เองตอนเปิด ถ้าไม่ได้ให้สิทธิ์ จะยังสแกนและลบส่วนของผู้ใช้ได้ แต่บางรายการจะขึ้นว่าถูกล็อก</p></details>
+      <details class="will"><summary>ข้อมูลที่เขียนทับแล้วกู้คืนได้ไหม?</summary><p>บนฮาร์ดดิสก์แบบจานหมุน การกู้คืนทำได้ยากมากหลังเขียนทับครบ 3 รอบ แต่บน SSD ที่มี wear levelling ตัวไดรฟ์อาจย้ายบล็อกเอง จึงยืนยันไม่ได้ 100% — เราเลือกบอกตรง ๆ ตรงนี้</p></details>
+      <details class="will"><summary>กลัวลบเกิน ต้องทำอย่างไร?</summary><p>เปิด Dry run ก่อน ระบบจะแสดงรายการทั้งหมดพร้อมขนาดโดยไม่แตะไฟล์จริง หรือเลือกโหมดย้ายลงถังรีไซเคิลแทนการเขียนทับ เพื่อให้มีโอกาสกู้คืนไฟล์หากพลาด</p></details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="m">ABU UNINSTALLER · v2.0.1 · RUST + TAURI 2<br/>© 2026 — เขียนขึ้นเพื่อลบของที่คนอื่นลืมลบ</div>
+    <div class="links"><a href="#targets">เก็บอะไรบ้าง</a><a href="#how">ลำดับการทำงาน</a><a href="#tools">Services &amp; Utility</a><a href="#download">ดาวน์โหลด</a><a href="#faq">FAQ</a></div>
+  </div>
+</footer>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/SplitText.min.js"></script>
+<script src="vendor/DrawSVGPlugin.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

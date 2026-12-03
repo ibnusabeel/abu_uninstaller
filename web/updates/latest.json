@@ -1,0 +1,4 @@
+{
+  "version": "2.0.1",
+  "release_notes": "Fixed uninstalled apps staying in the sidebar until manual refresh and fixed post-removal verification. Added Startup Manager tab, Batch Uninstall queue, scope and trace filters, per-trace Open/Copy actions, Delete All Ghosts, Regedit jump, CSV app inventory export, keyboard navigation, saved preferences, and --cli startup / --cli ghosts commands."
+}
