@@ -4,7 +4,7 @@
 //! and for verifying deletion behaviour without a display.
 
 use crate::model::{RemoveOptions, Target};
-use crate::{procs, registry, scanner, startup};
+use crate::{appx, cleaner, procs, registry, scanner, startup, tweaks};
 
 pub fn run(args: &[String]) -> i32 {
     let cmd = args.first().map(|s| s.as_str()).unwrap_or("help");
@@ -18,10 +18,14 @@ pub fn run(args: &[String]) -> i32 {
         "procs" => cmd_procs(&rest),
         "kill" => cmd_kill(&rest),
         "suspend" => cmd_suspend(&rest),
+        "tweaks" => cmd_tweaks(&rest),
+        "clean" => cmd_clean(&rest),
+        "ram" => cmd_ram(&rest),
+        "bloat" => cmd_bloat(&rest),
         "install" => crate::install::run_silent("install", &scope_arg(&rest)),
         "uninstall" => crate::install::run_silent("uninstall", &scope_arg(&rest)),
         _ => {
-            out("Abu Uninstaller 2.0.1 - headless mode");
+            out("Abu Uninstaller 2.1.0 - headless mode");
             out("");
             out("  AbuUninstaller --cli list                    list installed programs");
             out("  AbuUninstaller --cli scan <query>            show every trace of a program");
@@ -31,6 +35,10 @@ pub fn run(args: &[String]) -> i32 {
             out("  AbuUninstaller --cli procs [filter]          list running processes");
             out("  AbuUninstaller --cli kill <pid> [--tree]     terminate a process (or its tree)");
             out("  AbuUninstaller --cli suspend <pid> [--resume] freeze or thaw a process");
+            out("  AbuUninstaller --cli tweaks [category]       list Windows lite/debloat tweaks & live state");
+            out("  AbuUninstaller --cli clean [--execute]       scan or clean temp, caches & Windows junk");
+            out("  AbuUninstaller --cli ram [--trim]            show RAM usage or trim process working sets");
+            out("  AbuUninstaller --cli bloat [--all]           list removable UWP / Store bloatware packages");
             out("  AbuUninstaller --cli install [--scope user|machine]    install this program");
             out("  AbuUninstaller --cli uninstall [--scope user|machine]  remove this program");
             out("");
@@ -366,6 +374,131 @@ fn cmd_suspend(rest: &[String]) -> i32 {
         }
         Err(e) => {
             out(&format!("suspend failed: {e}"));
+            1
+        }
+    }
+}
+
+fn cmd_tweaks(rest: &[String]) -> i32 {
+    let cat = rest.first().map(|s| s.to_lowercase()).unwrap_or_default();
+    let list: Vec<tweaks::TweakInfo> = tweaks::list()
+        .into_iter()
+        .filter(|t| cat.is_empty() || t.category == cat)
+        .collect();
+    out(&format!("{} Windows optimization tweaks", list.len()));
+    divider();
+    for t in &list {
+        out(&format!(
+            "  [{:<7}]  {:<11}  {:<26}  {} ({})",
+            if t.applied { "APPLIED" } else { "DEFAULT" },
+            t.category.to_uppercase(),
+            t.id,
+            t.title,
+            t.current
+        ));
+    }
+    0
+}
+
+fn cmd_clean(rest: &[String]) -> i32 {
+    let execute = rest.iter().any(|a| a == "--execute");
+    let scanned = cleaner::scan();
+    let total_bytes: u64 = scanned.iter().map(|t| t.bytes).sum();
+    let total_files: u64 = scanned.iter().map(|t| t.files).sum();
+    out(&format!(
+        "{} cleanup targets · {} reclaimable ({} files)",
+        scanned.len(),
+        fmt_mem(total_bytes),
+        total_files
+    ));
+    divider();
+    for t in &scanned {
+        out(&format!(
+            "  {:<16}  {:>10}  {:>7} files  {}",
+            t.id,
+            fmt_mem(t.bytes),
+            t.files,
+            t.title
+        ));
+    }
+    if execute {
+        divider();
+        let ids: Vec<String> = scanned
+            .iter()
+            .filter(|t| t.default_checked)
+            .map(|t| t.id.clone())
+            .collect();
+        let rep = cleaner::clean(&ids, false);
+        out(&format!(
+            "cleaned {} default targets: freed {} ({} files removed, {} skipped, {} ms)",
+            rep.items.len(),
+            fmt_mem(rep.total_bytes_freed),
+            rep.total_files_removed,
+            rep.total_skipped,
+            rep.duration_ms
+        ));
+    }
+    0
+}
+
+fn cmd_ram(rest: &[String]) -> i32 {
+    let do_trim = rest.iter().any(|a| a == "--trim");
+    if do_trim {
+        let rep = cleaner::trim_ram();
+        out(&format!(
+            "before: {} / {} ({}%)",
+            fmt_mem(rep.before.used_bytes),
+            fmt_mem(rep.before.total_bytes),
+            rep.before.load_pct
+        ));
+        out(&format!(
+            "after:  {} / {} ({}%)",
+            fmt_mem(rep.after.used_bytes),
+            fmt_mem(rep.after.total_bytes),
+            rep.after.load_pct
+        ));
+        out(&format!(
+            "freed {} across {} processes ({} skipped)",
+            fmt_mem(rep.freed_bytes),
+            rep.trimmed_processes,
+            rep.skipped_processes
+        ));
+    } else {
+        let m = cleaner::memory_status();
+        out(&format!(
+            "RAM: {} used / {} total ({}% load · {} free)",
+            fmt_mem(m.used_bytes),
+            fmt_mem(m.total_bytes),
+            m.load_pct,
+            fmt_mem(m.avail_bytes)
+        ));
+    }
+    0
+}
+
+fn cmd_bloat(rest: &[String]) -> i32 {
+    let all = rest.iter().any(|a| a == "--all");
+    match appx::list() {
+        Ok(list) => {
+            let shown: Vec<_> = list.into_iter().filter(|p| all || p.bloat).collect();
+            out(&format!(
+                "{} {} UWP packages",
+                shown.len(),
+                if all { "removable" } else { "bloatware" }
+            ));
+            divider();
+            for p in &shown {
+                out(&format!(
+                    "  [{:<5}]  {:<32}  {}",
+                    if p.bloat { "BLOAT" } else { "APP" },
+                    p.label,
+                    p.name
+                ));
+            }
+            0
+        }
+        Err(e) => {
+            out(&format!("bloat scan failed: {e}"));
             1
         }
     }

@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="app.css" />
 <link rel="stylesheet" href="appearance.css" />
 <link rel="stylesheet" href="services.css" />
+<link rel="stylesheet" href="utility.css" />
 <link rel="stylesheet" href="updates.css" />
 </head>
 <body>
@@ -92,7 +93,7 @@
       <div class="sysline"><span>HOST</span><b id="sysHost">—</b></div>
       <div class="sysline"><span>USER</span><b id="sysUser">—</b></div>
       <div class="sysline"><span>DISK FREE</span><b id="sysFree">—</b></div>
-      <div class="sysline"><span>ENGINE</span><b>v2.0.1 / rust</b></div>
+      <div class="sysline"><span>ENGINE</span><b>v2.1.0 / rust</b></div>
     </div>
   </aside>
 
@@ -400,11 +401,108 @@
 <!-- ============ UTILITY ============ -->
 <main class="shell view util-shell hidden" id="viewUtility">
   <aside class="rail">
-    <div class="rail-meta" style="padding-top:14px">
-      <span>PRESETS</span>
-      <span id="utilCount">—</span>
+    <div class="util-nav" id="utilNav">
+      <button class="util-nav-btn active" type="button" data-umode="presets"><span>SERVICE PRESETS</span><span class="util-nav-badge" id="utilCount">—</span></button>
+      <button class="util-nav-btn" type="button" data-umode="tweaks"><span>DEBLOAT &amp; TWEAKS</span><span class="util-nav-badge" id="navBadgeTweaks">35</span></button>
+      <button class="util-nav-btn" type="button" data-umode="cleaner"><span>DEEP CLEANER</span><span class="util-nav-badge" id="navBadgeCleaner">SCAN</span></button>
+      <button class="util-nav-btn" type="button" data-umode="bloat"><span>BLOATWARE APPS</span><span class="util-nav-badge" id="navBadgeBloat">—</span></button>
+      <button class="util-nav-btn" type="button" data-umode="boost"><span>RAM &amp; BOOST</span><span class="util-nav-badge" id="navBadgeBoost">—</span></button>
     </div>
-    <div class="util-list" id="utilList"></div>
+
+    <!-- Rail: Service Presets -->
+    <div class="util-rail-pane" id="utilRailPresets">
+      <div class="rail-meta" style="padding-top:10px">
+        <span>SERVICE PROFILES</span>
+        <span>sc.exe</span>
+      </div>
+      <div class="util-list" id="utilList"></div>
+    </div>
+
+    <!-- Rail: Debloat & Tweaks -->
+    <div class="util-rail-pane hidden" id="utilRailTweaks">
+      <div class="search-wrap" style="margin:10px 10px 0">
+        <svg class="search-ico" viewBox="0 0 24 24" width="16" height="16"><circle cx="11" cy="11" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16 L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input id="tweakSearch" type="text" placeholder="filter tweaks…" spellcheck="false" autocomplete="off" />
+      </div>
+      <div class="proc-filters" id="tweakCats" style="padding:10px 10px 4px">
+        <button class="pill active" type="button" data-cat="all">ALL</button>
+        <button class="pill" type="button" data-cat="visual">VISUAL</button>
+        <button class="pill" type="button" data-cat="privacy">PRIVACY</button>
+        <button class="pill" type="button" data-cat="performance">PERF</button>
+        <button class="pill" type="button" data-cat="power">POWER</button>
+        <button class="pill" type="button" data-cat="storage">STORAGE</button>
+        <button class="pill" type="button" data-cat="network">NET</button>
+        <button class="pill" type="button" data-cat="tasks">TASKS</button>
+      </div>
+      <div class="util-rail-pad">
+        <div class="rail-meta" style="padding:2px 0 0"><span>ONE-CLICK BUNDLES</span></div>
+        <button class="util-bundle-btn" id="bundleSafeBtn" type="button">
+          <span class="ub-t">SAFE LITE PROFILE</span>
+          <span class="ub-d">Applies all low-risk visual, privacy, browser, network &amp; telemetry tweaks.</span>
+        </button>
+        <button class="util-bundle-btn" id="bundleGamingBtn" type="button">
+          <span class="ub-t">GAMING &amp; LOW LATENCY</span>
+          <span class="ub-d">Game DVR off, Game Mode, HAGS, Priority 0x26, Ultimate Power, Net Throttling off.</span>
+        </button>
+        <button class="util-bundle-btn" id="bundlePrivacyBtn" type="button">
+          <span class="ub-t">ZERO TELEMETRY &amp; ADS</span>
+          <span class="ub-d">Blocks Telemetry, Bing Start Search, Silent App Installs, Widgets, Copilot &amp; 9 tasks.</span>
+        </button>
+        <button class="util-bundle-btn warn" id="bundleMaxBtn" type="button">
+          <span class="ub-t">MAX LITE WINDOWS</span>
+          <span class="ub-d">Applies everything including Hibernation off &amp; Power Throttling off (skips RAM comp).</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Rail: Deep Cleaner -->
+    <div class="util-rail-pane hidden" id="utilRailCleaner">
+      <div class="util-rail-pad">
+        <div class="rail-meta" style="padding:2px 0 0"><span>QUICK SELECTION</span></div>
+        <button class="util-bundle-btn" id="cleanSelSafe" type="button">
+          <span class="ub-t">SELECT SAFE DEFAULTS</span>
+          <span class="ub-d">Temp files, Update/DO cache, Browser disk caches, Shader caches &amp; Crash dumps.</span>
+        </button>
+        <button class="util-bundle-btn warn" id="cleanSelAll" type="button">
+          <span class="ub-t">SELECT ALL 12 TARGETS</span>
+          <span class="ub-d">Includes Windows Logs, Prefetch cache and Recycle Bin.</span>
+        </button>
+        <button class="util-bundle-btn" id="cleanSelNone" type="button">
+          <span class="ub-t">CLEAR SELECTION</span>
+          <span class="ub-d">Uncheck every cleanup target.</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Rail: Bloatware Apps -->
+    <div class="util-rail-pane hidden" id="utilRailBloat">
+      <div class="search-wrap" style="margin:10px 10px 0">
+        <svg class="search-ico" viewBox="0 0 24 24" width="16" height="16"><circle cx="11" cy="11" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16 L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input id="bloatSearch" type="text" placeholder="filter UWP package…" spellcheck="false" autocomplete="off" />
+      </div>
+      <div class="proc-filters" id="bloatFilters" style="padding:10px 10px 4px">
+        <button class="pill active" type="button" data-bfilter="bloat">BLOATWARE</button>
+        <button class="pill" type="button" data-bfilter="all">ALL APPS</button>
+        <button class="pill" type="button" data-bfilter="ms">MICROSOFT</button>
+        <button class="pill" type="button" data-bfilter="third">3RD PARTY</button>
+      </div>
+      <div class="util-rail-pad">
+        <div class="rail-meta" style="padding:2px 0 0"><span>STORE PROTECTION</span></div>
+        <div class="tw-desc">Windows Store, Winget, VCLibs, UI.Xaml, Terminal, Calculator and core Shell packages are automatically protected and never listed.</div>
+      </div>
+    </div>
+
+    <!-- Rail: RAM & Boost -->
+    <div class="util-rail-pane hidden" id="utilRailBoost">
+      <div class="util-rail-pad">
+        <div class="rail-meta" style="padding:2px 0 0"><span>LIVE MEMORY</span></div>
+        <div class="sysline"><span>USED</span><b id="ramRailUsed">—</b></div>
+        <div class="sysline"><span>AVAILABLE</span><b id="ramRailFree">—</b></div>
+        <div class="sysline"><span>PRESSURE</span><b id="ramRailLoad">—</b></div>
+        <div class="tw-desc" style="margin-top:8px">Tip: Create a System Restore Point before applying aggressive presets, or enable CompactOS to reclaim 1.5–3 GB on C:\Windows.</div>
+      </div>
+    </div>
+
     <div class="rail-foot">
       <div class="sysline"><span>RIGHTS</span><b id="utilRights">—</b></div>
       <div class="sysline"><span>MODE</span><b id="utilMode">apply</b></div>
@@ -412,10 +510,11 @@
     </div>
   </aside>
 
-  <section class="stage util-stage">
+  <!-- Pane 1: SERVICE PRESETS (managed by services.js) -->
+  <section class="stage util-stage" id="utilPanePresets">
     <div class="app-head">
       <div class="app-head-text">
-        <div class="app-kicker">one-click hardening · ghost prep</div>
+        <div class="app-kicker">one-click hardening · ghost prep · ultra slim</div>
         <h1 id="utilTitle">UTILITY</h1>
         <div class="app-sub" id="utilBlurb">Pick a preset on the left. Presets attempt to change service startup settings. Review each action before applying.</div>
       </div>
@@ -439,7 +538,200 @@
       <div class="actionbar-info">
         <span id="utilStatus">idle</span>
       </div>
+    </div>
+  </section>
 
+  <!-- Pane 2: DEBLOAT & TWEAKS -->
+  <section class="stage util-stage hidden" id="utilPaneTweaks">
+    <div class="app-head">
+      <div class="app-head-text">
+        <div class="app-kicker">live registry, powercfg, fsutil &amp; schtasks · reversible</div>
+        <h1>WINDOWS DEBLOAT &amp; TWEAKS</h1>
+        <div class="app-sub">35 real optimizations to cut RAM, background CPU, telemetry, ads, animations and disk I/O. Every item inspects live Windows state and can be reverted.</div>
+      </div>
+      <div class="app-head-actions">
+        <button id="tweakDryBtn" class="ghost" type="button">DRY RUN: OFF</button>
+        <button id="tweakRefreshBtn" class="ghost" type="button">REFRESH</button>
+        <button id="tweakApplySafeTop" class="primary" type="button">APPLY SAFE LITE</button>
+        <button id="tweakApplyMaxTop" class="danger" type="button">APPLY MAX LITE</button>
+      </div>
+    </div>
+
+    <div class="util-stats-strip">
+      <div class="stat"><span class="k">APPLIED</span><b id="twStatApplied">—</b></div>
+      <div class="stat"><span class="k">REMAINING</span><b id="twStatAvailable">—</b></div>
+      <div class="stat"><span class="k">SAFE TO APPLY</span><b id="twStatSafe">—</b></div>
+      <div class="stat"><span class="k">SHOWING</span><b id="twStatShowing">—</b></div>
+    </div>
+
+    <div class="tweak-list" id="tweakRows"><div class="targets-empty">loading tweaks…</div></div>
+    <div class="util-console" id="tweakConsole"><div class="dim">ready — pick individual tweaks or a one-click bundle</div></div>
+
+    <div class="actionbar">
+      <div class="actionbar-info"><span id="tweakStatus">idle</span></div>
+    </div>
+  </section>
+
+  <!-- Pane 3: DEEP CLEANER -->
+  <section class="stage util-stage hidden" id="utilPaneCleaner">
+    <div class="app-head">
+      <div class="app-head-text">
+        <div class="app-kicker">temp, shader, browser &amp; windows update caches</div>
+        <h1>DEEP SYSTEM CLEANER</h1>
+        <div class="app-sub">Reclaim gigabytes of junk files safely. Browser cleanup removes disk/GPU caches only — cookies, passwords and history are never touched.</div>
+      </div>
+      <div class="app-head-actions">
+        <button id="cleanDryBtn" class="ghost" type="button">DRY RUN: OFF</button>
+        <button id="cleanScanBtn" class="ghost" type="button">RESCAN JUNK</button>
+        <button id="cleanRunBtn" class="danger" type="button" disabled>CLEAN SELECTED</button>
+      </div>
+    </div>
+
+    <div class="util-stats-strip">
+      <div class="stat"><span class="k">RECLAIMABLE</span><b id="clStatTotal">0 B</b></div>
+      <div class="stat"><span class="k">SELECTED</span><b id="clStatSelected">0 B</b></div>
+      <div class="stat"><span class="k">FILES FOUND</span><b id="clStatFiles">0</b></div>
+      <div class="stat"><span class="k">FREED THIS SESSION</span><b id="clStatFreed">0 B</b></div>
+    </div>
+
+    <div class="clean-list" id="cleanRows"><div class="targets-empty">scanning junk locations…</div></div>
+    <div class="util-console" id="cleanConsole"><div class="dim">ready — review scanned sizes before cleaning</div></div>
+
+    <div class="actionbar">
+      <div class="actionbar-info"><span id="cleanStatus">idle</span></div>
+    </div>
+  </section>
+
+  <!-- Pane 4: UWP / STORE BLOATWARE -->
+  <section class="stage util-stage hidden" id="utilPaneBloat">
+    <div class="app-head">
+      <div class="app-head-text">
+        <div class="app-kicker">microsoft store &amp; preinstalled appx packages</div>
+        <h1>UWP BLOATWARE REMOVER</h1>
+        <div class="app-sub">Remove preinstalled Windows apps (Clipchamp, Bing News/Weather, Solitaire, Copilot, Widgets, Teams, Phone Link, Xbox overlays) that hide from classic Uninstall.</div>
+      </div>
+      <div class="app-head-actions">
+        <button id="bloatDryBtn" class="ghost" type="button">DRY RUN: OFF</button>
+        <button id="bloatScanBtn" class="ghost" type="button">RESCAN APPS</button>
+        <button id="bloatSelBloat" class="ghost" type="button">SELECT ALL BLOAT</button>
+        <button id="bloatRemoveBtn" class="danger" type="button" disabled>REMOVE SELECTED</button>
+      </div>
+    </div>
+
+    <div class="util-stats-strip" style="grid-template-columns: repeat(3, minmax(0, 1fr))">
+      <div class="stat"><span class="k">REMOVABLE PACKAGES</span><b id="blStatTotal">—</b></div>
+      <div class="stat"><span class="k">KNOWN BLOATWARE</span><b id="blStatBloat">—</b></div>
+      <div class="stat"><span class="k">SELECTED</span><b id="blStatSel">0</b></div>
+    </div>
+
+    <label class="bloat-deprov">
+      <input type="checkbox" id="bloatDeprov" checked />
+      <span>Also deprovision (Admin) so Windows stops reinstalling removed apps for new accounts</span>
+    </label>
+
+    <div class="bloat-list" id="bloatRows"><div class="targets-empty">click RESCAN APPS to query installed UWP packages</div></div>
+    <div class="util-console" id="bloatConsole"><div class="dim">ready — core Store and Shell packages are protected</div></div>
+
+    <div class="actionbar">
+      <div class="actionbar-info"><span id="bloatStatus">idle</span></div>
+      <div class="actionbar-actions">
+        <button id="bloatSelNone" class="ghost" type="button">CLEAR SELECTION</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pane 5: RAM & SYSTEM BOOST -->
+  <section class="stage util-stage hidden" id="utilPaneBoost">
+    <div class="app-head">
+      <div class="app-head-text">
+        <div class="app-kicker">memory working-set trim · compactos · winsxs · maintenance</div>
+        <h1>RAM &amp; SYSTEM BOOST</h1>
+        <div class="app-sub">Free physical RAM on demand, compress Windows OS binaries with CompactOS, purge superseded WinSxS updates and refresh system subsystems.</div>
+      </div>
+      <div class="app-head-actions">
+        <button id="boostRefreshBtn" class="ghost" type="button">REFRESH METRICS</button>
+      </div>
+    </div>
+
+    <div class="boost-scroll">
+      <div class="ram-card">
+        <div class="ram-top">
+          <div>
+            <div class="ram-title">PHYSICAL MEMORY (WIN32 WORKING SET)</div>
+            <div class="ram-big" id="ramBig">—</div>
+          </div>
+          <button id="trimRamBtn" class="primary" type="button">TRIM RAM NOW</button>
+        </div>
+        <div class="ram-bar"><div class="ram-bar-fill" id="ramBarFill"></div></div>
+        <div class="ram-meta">
+          <span>AVAILABLE <b id="ramAvail">—</b></span>
+          <span>LOAD <b id="ramLoad">—</b></span>
+          <span>COMMIT / PAGE <b id="ramPage">—</b></span>
+        </div>
+      </div>
+
+      <div class="boost-grid">
+        <div class="boost-card">
+          <div>
+            <div class="boost-card-head">
+              <h3>COMPACT OS COMPRESSION</h3>
+              <span class="chip" id="compactOsBadge">CHECKING</span>
+            </div>
+            <p id="compactOsDesc">Uses Windows' native CompactOS algorithm to compress system binaries and reclaim 1.5–3 GB on C:\Windows with minimal CPU cost.</p>
+          </div>
+          <div class="boost-card-foot">
+            <button id="boostCompactOn" class="tw-btn apply" type="button">ENABLE COMPACTOS</button>
+            <button id="boostCompactOff" class="tw-btn revert" type="button">DISABLE</button>
+          </div>
+        </div>
+
+        <div class="boost-card">
+          <div>
+            <div class="boost-card-head">
+              <h3>WINSXS COMPONENT CLEANUP</h3>
+              <span class="chip admin-tag">ADMIN</span>
+            </div>
+            <p>Runs DISM <code>/StartComponentCleanup</code> to remove superseded Windows Update component backups (can reclaim 1–5 GB; may take 1–3 min).</p>
+          </div>
+          <div class="boost-card-foot">
+            <button id="boostWinSxs" class="tw-btn apply" type="button">RUN WINSXS CLEANUP</button>
+          </div>
+        </div>
+
+        <div class="boost-card">
+          <div>
+            <div class="boost-card-head">
+              <h3>DNS &amp; NETWORK STACK</h3>
+              <span class="chip">NETWORK</span>
+            </div>
+            <p>Flush stale DNS resolver entries immediately or reset the Winsock catalog to fix sluggish lookups and stalled connections.</p>
+          </div>
+          <div class="boost-card-foot">
+            <button id="boostFlushDns" class="tw-btn apply" type="button">FLUSH DNS</button>
+            <button id="boostResetNet" class="tw-btn revert" type="button">RESET WINSOCK</button>
+          </div>
+        </div>
+
+        <div class="boost-card">
+          <div>
+            <div class="boost-card-head">
+              <h3>SHELL &amp; RESTORE POINT</h3>
+              <span class="chip">SAFETY</span>
+            </div>
+            <p>Restart Windows Explorer to apply visual/context-menu tweaks and free leaked shell RAM, or snapshot a Restore Point before heavy changes.</p>
+          </div>
+          <div class="boost-card-foot">
+            <button id="boostExplorer" class="tw-btn apply" type="button">RESTART EXPLORER</button>
+            <button id="boostRestorePoint" class="tw-btn" type="button">CREATE RESTORE POINT</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="util-console" id="boostConsole"><div class="dim">ready — live RAM monitor refreshes every 3s while this view is open</div></div>
+
+    <div class="actionbar">
+      <div class="actionbar-info"><span id="boostStatus">idle</span></div>
     </div>
   </section>
 </main>
@@ -610,6 +902,7 @@
 <script src="startup.js"></script>
 <script src="procs.js"></script>
 <script src="services.js"></script>
+<script src="utility.js"></script>
 <script src="updates.js"></script>
 </body>
 </html>

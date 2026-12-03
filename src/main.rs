@@ -1,7 +1,9 @@
 //! Abu Uninstaller - root-and-branch Windows application remover.
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+mod appx;
 mod boot;
+mod cleaner;
 mod cli;
 mod install;
 mod model;
@@ -12,6 +14,7 @@ mod services;
 mod startup;
 mod svcman;
 mod tasks;
+mod tweaks;
 mod win;
 mod update;
 
@@ -152,7 +155,7 @@ fn sys_info(state: State<AppState>) -> SysInfo {
         user: std::env::var("USERNAME").unwrap_or_else(|_| "operator".into()),
         total_apps: count,
         free_bytes: scanner::free_bytes(),
-        engine_version: "2.0.1".to_string(),
+        engine_version: "2.1.0".to_string(),
     }
 }
 
@@ -480,6 +483,114 @@ fn refresh_shell() {
     crate::win::refresh_shell();
 }
 
+// -------------------------------------------------- tweaks, cleaner, ram, appx
+
+#[tauri::command]
+async fn list_tweaks() -> Result<Vec<tweaks::TweakInfo>, String> {
+    tauri::async_runtime::spawn_blocking(tweaks::list)
+        .await
+        .map_err(|e| e.to_string())
+}
+
+#[tauri::command]
+async fn apply_tweak(id: String, revert: bool, dry_run: bool) -> Result<tweaks::TweakResult, String> {
+    crate::boot::log(&format!("apply_tweak {id} revert={revert} dry_run={dry_run}"));
+    tauri::async_runtime::spawn_blocking(move || tweaks::apply_one(&id, revert, dry_run))
+        .await
+        .map_err(|e| e.to_string())?
+}
+
+#[tauri::command]
+async fn apply_tweak_batch(
+    ids: Vec<String>,
+    revert: bool,
+    dry_run: bool,
+) -> Result<Vec<tweaks::TweakResult>, String> {
+    crate::boot::log(&format!(
+        "apply_tweak_batch count={} revert={revert} dry_run={dry_run}",
+        ids.len()
+    ));
+    tauri::async_runtime::spawn_blocking(move || tweaks::apply_batch(&ids, revert, dry_run))
+        .await
+        .map_err(|e| e.to_string())
+}
+
+#[tauri::command]
+async fn scan_cleaner() -> Result<Vec<cleaner::CleanTarget>, String> {
+    tauri::async_runtime::spawn_blocking(cleaner::scan)
+        .await
+        .map_err(|e| e.to_string())
+}
+
+#[tauri::command]
+async fn run_cleaner(ids: Vec<String>, dry_run: bool) -> Result<cleaner::CleanReport, String> {
+    crate::boot::log(&format!("run_cleaner count={} dry_run={dry_run}", ids.len()));
+    tauri::async_runtime::spawn_blocking(move || cleaner::clean(&ids, dry_run))
+        .await
+        .map_err(|e| e.to_string())
+}
+
+#[tauri::command]
+fn memory_status() -> cleaner::MemoryInfo {
+    cleaner::memory_status()
+}
+
+#[tauri::command]
+async fn trim_ram() -> Result<cleaner::RamTrimReport, String> {
+    crate::boot::log("trim_ram");
+    tauri::async_runtime::spawn_blocking(cleaner::trim_ram)
+        .await
+        .map_err(|e| e.to_string())
+}
+
+#[tauri::command]
+async fn compact_os_status() -> Result<cleaner::CompactOsInfo, String> {
+    tauri::async_runtime::spawn_blocking(cleaner::compact_os_status)
+        .await
+        .map_err(|e| e.to_string())
+}
+
+#[tauri::command]
+async fn run_quick_action(id: String) -> Result<cleaner::QuickActionResult, String> {
+    crate::boot::log(&format!("run_quick_action {id}"));
+    tauri::async_runtime::spawn_blocking(move || cleaner::run_quick_action(&id))
+        .await
+        .map_err(|e| e.to_string())
+}
+
+#[derive(serde::Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct AppxRemoveReq {
+    name: String,
+    full_name: String,
+}
+
+#[tauri::command]
+async fn list_appx() -> Result<Vec<appx::AppxEntry>, String> {
+    tauri::async_runtime::spawn_blocking(appx::list)
+        .await
+        .map_err(|e| e.to_string())?
+}
+
+#[tauri::command]
+async fn remove_appx(
+    packages: Vec<AppxRemoveReq>,
+    deprovision: bool,
+    dry_run: bool,
+) -> Result<Vec<appx::AppxRemoveResult>, String> {
+    crate::boot::log(&format!(
+        "remove_appx count={} deprovision={deprovision} dry_run={dry_run}",
+        packages.len()
+    ));
+    let pairs: Vec<(String, String)> = packages
+        .into_iter()
+        .map(|p| (p.name, p.full_name))
+        .collect();
+    tauri::async_runtime::spawn_blocking(move || appx::remove_batch(&pairs, deprovision, dry_run))
+        .await
+        .map_err(|e| e.to_string())
+}
+
 /// 128x128 RGBA icon, raw bytes so no image decoder is needed at runtime.
 const ICON_128: &[u8] = include_bytes!("../icons/icon-128.rgba");
 
@@ -724,6 +835,17 @@ fn main() {
             set_service,
             service_presets,
             apply_service_preset,
+            list_tweaks,
+            apply_tweak,
+            apply_tweak_batch,
+            scan_cleaner,
+            run_cleaner,
+            memory_status,
+            trim_ram,
+            compact_os_status,
+            run_quick_action,
+            list_appx,
+            remove_appx,
             app_mode,
             install_plan,
             install_run,

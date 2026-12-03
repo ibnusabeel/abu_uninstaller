@@ -1,4 +1,4 @@
-# ABU Uninstaller — Root & Branch Uninstaller (v2.0.1)
+# ABU Uninstaller — Root & Branch Uninstaller (v2.1.0)
 
 ถอนโปรแกรมแบบ **ถอนรากถอนโคน** สำหรับ Windows: ลบโฟลเดอร์ติดตั้ง, ข้อมูลผู้ใช้ (APPDATA / LOCALAPPDATA / PROGRAMDATA),
 registry keys (รวม orphan keys ที่โปรแกรมอื่นทิ้งไว้), services, scheduled tasks, shortcuts — เขียนทับข้อมูลก่อนลบ (secure overwrite)
@@ -93,8 +93,8 @@ dist\AbuUninstaller.exe
 ### ติดตั้ง
 
 ```
-dist\AbuUninstaller-Setup-2.0.1.exe              # เปิดหน้าต่าง setup
-dist\AbuUninstaller-Setup-2.0.1.exe --silent    # ติดตั้งเงียบ (ใช้ใน script / ไม่มีหน้าจอ)
+dist\AbuUninstaller-Setup-2.1.0.exe              # เปิดหน้าต่าง setup
+dist\AbuUninstaller-Setup-2.1.0.exe --silent    # ติดตั้งเงียบ (ใช้ใน script / ไม่มีหน้าจอ)
 ```
 
 หน้าต่าง setup ให้เลือก 2 ขอบเขต (เลือกได้ก่อนกด INSTALL):
@@ -111,7 +111,7 @@ dist\AbuUninstaller-Setup-2.0.1.exe --silent    # ติดตั้งเงี
   registry key, พื้นที่ว่างบนดิสก์, สถานะติดตั้งอยู่แล้วหรือไม่ — แล้วไล่ทีละ step พร้อมผล OK / SKIP / FAIL
 - FAIL จะบอกสาเหตุตรง ๆ (เช่น `Access is denied (os error 5)` → ต้องรันเป็น administrator) และไม่ทิ้งงานค้างครึ่ง ๆ
 - ติดตั้งเสร็จมีปุ่ม **LAUNCH** เปิดโปรแกรมทันที
-- ไฟล์ที่ชื่อมีคำว่า `setup` (เช่น `AbuUninstaller-Setup-2.0.1.exe`) เข้าโหมด setup เองอัตโนมัติ ไม่ต้องใส่ flag
+- ไฟล์ที่ชื่อมีคำว่า `setup` (เช่น `AbuUninstaller-Setup-2.1.0.exe`) เข้าโหมด setup เองอัตโนมัติ ไม่ต้องใส่ flag
 - **ถอน**: `AbuUninstaller.exe --uninstall` หรือกด Uninstall ใน Apps & Features (เรียก `--uninstall --silent`)
   — ลบ shortcut ทั้งสอง, key ใน Apps & Features, แล้วลบโฟลเดอร์ติดตั้ง (ถ้าไฟล์กำลังรันอยู่จะฝาก `cmd` ลบให้หลัง process จบ)
 
@@ -258,7 +258,7 @@ node web\serve.js 9000     # เปลี่ยนพอร์ต
 
 **รายละเอียดที่ตั้งใจทำ**
 
-- **ดาวน์โหลดได้จริงในหน้าเดียว** — ลิงก์ชี้ไปที่ `web/download/AbuUninstaller-Setup-2.0.1.exe` (มี `download` attribute + toast ยืนยัน)
+- **ดาวน์โหลดได้จริงในหน้าเดียว** — ลิงก์ชี้ไปที่ `web/download/AbuUninstaller-Setup-2.1.0.exe` (มี `download` attribute + toast ยืนยัน)
 - **ไม่พึ่ง CDN** — ทุกสคริปต์อยู่ใน `web/vendor/` เปิดแบบออฟไลน์ได้
 - **ฟอนต์** — หัวข้อใช้ **Prompt** (600/700/800) เนื้อหาและ UI ใช้ **Chakra Petch** (400–600) ทั้งคู่มีชุดตัวอักษรไทย+ละติน โฮสต์เองใน `web/vendor/fonts/` พร้อม `unicode-range` แยก subset และ `preload` เฉพาะไฟล์ไทยที่ใช้จริง (ตัวเลข/โค้ดยังเป็น monospace ของระบบ)
 - **`prefers-reduced-motion`** — ถ้าผู้ใช้ปิดแอนิเมชัน ทุกอย่างจะแสดงนิ่งแต่ครบ
@@ -267,7 +267,7 @@ node web\serve.js 9000     # เปลี่ยนพอร์ต
 - **ภาพตัวอย่างหน้าเว็บ** — `promo/web-preview-desktop.png` (1440×4272) และ `promo/web-preview-mobile.png` (390×6225)
 
 ไฟล์ `.exe` ทั้งสองใน `web/download/` เป็นไบนารีเดียวกับที่อยู่ใน `dist/`
-`AbuUninstaller-Setup-2.0.1.exe` จะเข้าสู่โหมดติดตั้งทางลัด เพราะชื่อไฟล์มีคำว่า *setup*,
+`AbuUninstaller-Setup-2.1.0.exe` จะเข้าสู่โหมดติดตั้งทางลัด เพราะชื่อไฟล์มีคำว่า *setup*,
 ส่วน `AbuUninstaller-Portable.exe` เปิดแอปตรง ๆ
 #   a b u _ u n i n s t a l l e r  
  
