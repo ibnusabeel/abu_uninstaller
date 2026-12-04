@@ -1,4 +1,4 @@
 {
-  "version": "2.1.0",
-  "release_notes": "Expanded Utility into a 5-mode Windows lightweighting suite: 13 Service Presets (including Ultra Slim, Bloat & Background, Touch/Sensors, Hyper-V Guest, Network Lean, and Gaming Low Latency), 35 live-inspected reversible Debloat & Performance Tweaks across Visual, Privacy, Performance, Power, Storage, Network and Scheduled Tasks, a 12-target Deep System Cleaner (Temp, Update/DO cache, Browser disk caches, DirectX/GPU shader caches, Crash dumps, Logs, Recycle Bin), UWP/Store Bloatware Remover with system/Store protection, Live RAM Working-Set Trimmer, CompactOS compression toggle, WinSxS cleanup, DNS/Winsock tools, and --cli tweaks / clean / ram / bloat commands."
+  "version": "2.1.1",
+  "release_notes": "Added native Windows application icons in front of entries across Installed Programs, Selected App Header, Startup Manager, and Process Manager, plus website favicon/app icon. Includes the 5-mode Utility suite (13 Service Presets, 35 reversible Debloat & Performance Tweaks, 12-target Deep Cleaner, UWP Bloatware Remover, Live RAM Trimmer & CompactOS)."
 }

@@ -5,6 +5,7 @@ mod appx;
 mod boot;
 mod cleaner;
 mod cli;
+mod icons;
 mod install;
 mod model;
 mod procs;
@@ -90,6 +91,47 @@ fn refresh_apps(state: State<AppState>) -> Vec<AppEntry> {
 }
 
 #[tauri::command]
+async fn app_icons(
+    state: State<'_, AppState>,
+    ids: Vec<String>,
+) -> Result<std::collections::HashMap<String, String>, String> {
+    let subset: Vec<AppEntry> = {
+        let guard = state.apps.lock().unwrap();
+        ids.iter()
+            .filter_map(|id| guard.iter().find(|a| &a.id == id).cloned())
+            .collect()
+    };
+    tauri::async_runtime::spawn_blocking(move || {
+        let mut map = std::collections::HashMap::with_capacity(subset.len());
+        for app in subset {
+            if let Some(url) = icons::icon_for_app(&app) {
+                map.insert(app.id, url);
+            }
+        }
+        map
+    })
+    .await
+    .map_err(|e| e.to_string())
+}
+
+#[tauri::command]
+async fn path_icons(
+    paths: Vec<String>,
+) -> Result<std::collections::HashMap<String, String>, String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        let mut map = std::collections::HashMap::with_capacity(paths.len());
+        for p in paths {
+            if let Some(url) = icons::icon_for_path(&p) {
+                map.insert(p, url);
+            }
+        }
+        map
+    })
+    .await
+    .map_err(|e| e.to_string())
+}
+
+#[tauri::command]
 fn scan_app(state: State<AppState>, id: String) -> Result<ScanResult, String> {
     let apps = state.apps.lock().unwrap();
     let app = apps.iter().find(|a| a.id == id).ok_or("app not found")?.clone();
@@ -155,7 +197,7 @@ fn sys_info(state: State<AppState>) -> SysInfo {
         user: std::env::var("USERNAME").unwrap_or_else(|_| "operator".into()),
         total_apps: count,
         free_bytes: scanner::free_bytes(),
-        engine_version: "2.1.0".to_string(),
+        engine_version: "2.1.1".to_string(),
     }
 }
 
@@ -811,6 +853,8 @@ fn main() {
             update::open_update_download,
             list_apps,
             refresh_apps,
+            app_icons,
+            path_icons,
             scan_app,
             run_removal,
             log_js,

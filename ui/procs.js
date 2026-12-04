@@ -23,6 +23,44 @@
     frozen: new Set(),
     pending: null,
   };
+  const procIcons = new Map();
+  const procIconRequested = new Set();
+
+  function procMono(name) {
+    const s = String(name || "").trim();
+    for (let i = 0; i < s.length; i++) {
+      if (/[A-Za-z0-9\u0E00-\u0E7F]/.test(s[i])) return s[i].toUpperCase();
+    }
+    return "▪";
+  }
+
+  function queueProcIcons(rows) {
+    const paths = [];
+    for (let i = 0; i < rows.length; i++) {
+      const p = rows[i].path;
+      if (p && !procIconRequested.has(p)) {
+        procIconRequested.add(p);
+        paths.push(p);
+      }
+    }
+    if (!paths.length) return;
+    const CHUNK = 40;
+    (async () => {
+      for (let i = 0; i < paths.length; i += CHUNK) {
+        try {
+          const map = await invoke("path_icons", { paths: paths.slice(i, i + CHUNK) });
+          if (map && typeof map === "object" && !Array.isArray(map)) {
+            let added = false;
+            for (const k of Object.keys(map)) {
+              procIcons.set(k, map[k]);
+              added = true;
+            }
+            if (added) render();
+          }
+        } catch (_) {}
+      }
+    })();
+  }
 
   function fmtBytes(n) {
     n = Number(n) || 0;
@@ -151,8 +189,9 @@
       return;
     }
     const LIMIT = 400;
+    const shown = rows.slice(0, LIMIT);
     const frag = document.createDocumentFragment();
-    rows.slice(0, LIMIT).forEach((p) => {
+    shown.forEach((p) => {
       const cpuPct = cpuFor(p);
       const row = document.createElement("div");
       row.className = "pt-row proc" + (p.pid === st.selected ? " sel" : "") + (st.frozen.has(p.pid) ? " frozen" : "");
@@ -161,9 +200,13 @@
         : (st.frozen.has(p.pid) ? '<em class="pbadge ice">frozen</em>'
         : (p.selfHost ? '<em class="pbadge self">this app</em>' : ""));
       const pct = cpuPct == null ? null : Math.round(cpuPct);
+      const iconUrl = p.path ? procIcons.get(p.path) : null;
+      const icoHtml = (iconUrl && iconUrl.startsWith("data:image/"))
+        ? '<img src="' + iconUrl + '" alt="" draggable="false" />'
+        : esc(procMono(p.name));
       row.innerHTML =
         '<span class="ppid">' + p.pid + "</span>" +
-        '<span class="pname"><b>' + esc(p.name) + "</b>" + badge + "</span>" +
+        '<span class="pname"><span class="row-ico" aria-hidden="true">' + icoHtml + '</span><b>' + esc(p.name) + "</b>" + badge + "</span>" +
         '<span class="pcpu">' +
           '<i style="width:' + (pct == null ? 0 : Math.min(100, pct)) + '%"></i>' +
           "<em>" + (pct == null ? "—" : pct + "%") + "</em>" +
@@ -193,6 +236,7 @@
     body.innerHTML = "";
     body.appendChild(frag);
     updateBar();
+    queueProcIcons(shown);
   }
 
   function current() {

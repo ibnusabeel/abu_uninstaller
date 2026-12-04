@@ -14,7 +14,17 @@
     sort: "name",
     selectedId: null,
     busy: false,
+    icons: {},
+    iconRequested: {},
   };
+
+  function mono(name) {
+    var s = String(name || "").trim();
+    for (var i = 0; i < s.length; i++) {
+      if (/[A-Za-z0-9\u0E00-\u0E7F]/.test(s[i])) return s[i].toUpperCase();
+    }
+    return "▪";
+  }
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -61,12 +71,34 @@
     var scopeCls = e.scope === "machine" ? "auto" : "manual";
     var scopeTxt = e.scope === "machine" ? "MACHINE" : "USER";
     var kindSub = e.kind === "folder" ? "startup folder" : (e.hive + (e.arch ? " · " + e.arch : ""));
+    var url = e.targetPath ? st.icons[e.targetPath] : null;
+    var icoInner = (url && url.indexOf("data:image/") === 0)
+      ? '<img src="' + url + '" alt="" draggable="false" />'
+      : esc(mono(e.name));
     return '<div class="svc-row st-row' + sel + '" role="button" tabindex="0" data-id="' + esc(e.id) + '" title="' + esc(e.command) + '">' +
       '<span class="svc-state ' + stateCls + '"><i></i>' + stateTxt + "</span>" +
-      '<span><div class="svc-name">' + esc(e.name) + missingBadge + '</div><div class="svc-id">' + esc(kindSub) + "</div></span>" +
+      '<span class="st-entry-wrap"><span class="row-ico" aria-hidden="true">' + icoInner + '</span><span class="st-entry-txt"><div class="svc-name">' + esc(e.name) + missingBadge + '</div><div class="svc-id">' + esc(kindSub) + "</div></span></span>" +
       '<span><span class="chip ' + scopeCls + '">' + scopeTxt + "</span></span>" +
       '<span class="svc-img" title="' + esc(e.command) + '">' + esc(e.command) + "</span>" +
       "</div>";
+  }
+
+  function queueIcons(entries) {
+    var paths = [];
+    for (var i = 0; i < entries.length; i++) {
+      var p = entries[i].targetPath;
+      if (p && entries[i].exists && !st.iconRequested[p]) {
+        st.iconRequested[p] = true;
+        paths.push(p);
+      }
+    }
+    if (!paths.length) return;
+    invoke("path_icons", { paths: paths }).then(function (map) {
+      if (map && typeof map === "object" && !Array.isArray(map)) {
+        Object.assign(st.icons, map);
+        render();
+      }
+    }).catch(function () {});
   }
 
   function render() {
@@ -75,6 +107,7 @@
       ? rows.map(rowHtml).join("")
       : '<div class="targets-empty">no startup entries match this filter</div>';
     $("startupRows").innerHTML = html;
+    queueIcons(rows);
 
     var enabled = st.list.filter(function (e) { return e.enabled; }).length;
     var disabled = st.list.length - enabled;

@@ -21,6 +21,8 @@ const state = {
   lastReport: null,
   lastAppName: "",
   lastDryRun: false,
+  icons: {},
+  iconRequested: new Set(),
 };
 
 const $ = (id) => document.getElementById(id);
@@ -222,12 +224,77 @@ function sortApps(list) {
   });
 }
 
+function appMonogram(name) {
+  const s = String(name || "").trim();
+  for (let i = 0; i < s.length; i++) {
+    const ch = s[i];
+    if (/[A-Za-z0-9\u0E00-\u0E7F]/.test(ch)) return ch.toUpperCase();
+  }
+  return "▪";
+}
+
+function appIconInner(app) {
+  const url = state.icons[app.id];
+  if (url && url.startsWith("data:image/")) {
+    return '<img src="' + url + '" alt="" draggable="false" />';
+  }
+  return esc(appMonogram(app.name));
+}
+
+function updateRenderedIcons(map) {
+  if (!map || typeof map !== "object" || Array.isArray(map)) return;
+  const list = $("appList");
+  if (list && list.children) {
+    for (let i = 0; i < list.children.length; i++) {
+      const row = list.children[i];
+      const id = row && row.dataset && row.dataset.id;
+      if (id && map[id]) {
+        const ico = row.querySelector && row.querySelector(".ai-ico");
+        if (ico) {
+          ico.classList.add("has-img");
+          ico.innerHTML = '<img src="' + map[id] + '" alt="" draggable="false" />';
+        }
+      }
+    }
+  }
+  if (state.selectedId && map[state.selectedId]) {
+    const headIco = $("appHeadIcon");
+    if (headIco) headIco.innerHTML = '<img src="' + map[state.selectedId] + '" alt="" draggable="false" />';
+  }
+}
+
+function queueAppIcons(apps) {
+  const missing = [];
+  for (let i = 0; i < apps.length; i++) {
+    const id = apps[i].id;
+    if (id && !state.iconRequested.has(id)) {
+      state.iconRequested.add(id);
+      missing.push(id);
+    }
+  }
+  if (!missing.length) return;
+  const CHUNK = 45;
+  (async () => {
+    for (let i = 0; i < missing.length; i += CHUNK) {
+      const batch = missing.slice(i, i + CHUNK);
+      try {
+        const res = await invoke("app_icons", { ids: batch });
+        if (res && typeof res === "object" && !Array.isArray(res)) {
+          Object.assign(state.icons, res);
+          updateRenderedIcons(res);
+        }
+      } catch (_) {}
+    }
+  })();
+}
+
 function renderApps() {
   const list = $("appList");
   const frag = document.createDocumentFragment();
   const LIMIT = 400;
   const sorted = sortApps(state.filtered);
-  sorted.slice(0, LIMIT).forEach((a) => {
+  const shown = sorted.slice(0, LIMIT);
+  shown.forEach((a) => {
     const el = document.createElement("div");
     const checked = state.batchIds.has(a.id);
     el.className = "app-item" +
@@ -239,8 +306,10 @@ function renderApps() {
     const right = [a.version ? "v" + a.version : "", sizeKb > 0 ? fmtBytes(sizeKb * 1024) : ""]
       .filter(Boolean).join(" · ");
     const chk = state.batchMode ? '<span class="app-chk" aria-hidden="true"></span>' : "";
+    const hasImg = !!(state.icons[a.id] && state.icons[a.id].startsWith("data:image/"));
     el.innerHTML =
       chk +
+      '<span class="ai-ico' + (hasImg ? " has-img" : "") + '" aria-hidden="true">' + appIconInner(a) + "</span>" +
       '<span class="ai-name">' + esc(a.name) + "</span>" +
       '<span class="ai-ver">' + esc(right) + "</span>" +
       '<span class="ai-pub">' + esc(a.publisher || "unknown publisher") + "</span>";
@@ -263,6 +332,7 @@ function renderApps() {
   }
   list.innerHTML = "";
   list.appendChild(frag);
+  queueAppIcons(shown);
 }
 
 // ---------------------------------------------------------------- batch mode
@@ -432,6 +502,8 @@ function selectApp(id) {
   $("stageApp").classList.remove("hidden");
 
   $("appName").textContent = app.name;
+  const headIco = $("appHeadIcon");
+  if (headIco) headIco.innerHTML = appIconInner(app);
   $("appScope").textContent =
     (app.scope === "machine" ? "machine-wide" : "per-user") + " · " + app.arch + " · " + app.hive + (app.isMsi ? " · MSI" : "");
   const bits = [];

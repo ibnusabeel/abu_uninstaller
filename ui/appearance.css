@@ -35,3 +35,4 @@
 :root[data-theme="light"] .toast.ok { color:#006c4d; }
 :root[data-theme="light"] .toast.bad { color:#a52d20; }
 :root[data-theme="light"] .batch-bar { background:rgba(179,47,33,0.06); }
+:root[data-theme="light"] .ai-ico, :root[data-theme="light"] .app-head-ico, :root[data-theme="light"] .row-ico { background:#e6efea; border-color:rgba(0,90,63,0.18); color:var(--green); }
