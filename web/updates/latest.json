@@ -1,4 +1,6 @@
 {
-  "version": "2.1.1",
-  "release_notes": "Added native Windows application icons in front of entries across Installed Programs, Selected App Header, Startup Manager, and Process Manager, plus website favicon/app icon. Includes the 5-mode Utility suite (13 Service Presets, 35 reversible Debloat & Performance Tweaks, 12-target Deep Cleaner, UWP Bloatware Remover, Live RAM Trimmer & CompactOS)."
+  "version": "2.2.0",
+  "release_notes": "Resizable sidebar on every tab — drag the divider, the width is remembered, double-click to reset. Automatic update popup on launch that shows the changelog. In-app DOWNLOAD & INSTALL: verified HTTPS download from uninstaller.abuc0de.com with live progress, PE-header and SHA-256 checks, in-place swap or elevated setup, then automatic restart (installed and portable). Cleaner scrollbars in the Processes tab and child dialogs.",
+  "asset": "AbuUninstaller-Setup-2.2.0.exe",
+  "sha256": "62005007ecc2ab9204dc053879abf3db4fb36e8b7ce97202a97cad32138a49bb"
 }

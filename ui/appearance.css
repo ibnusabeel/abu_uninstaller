@@ -36,3 +36,24 @@
 :root[data-theme="light"] .toast.bad { color:#a52d20; }
 :root[data-theme="light"] .batch-bar { background:rgba(179,47,33,0.06); }
 :root[data-theme="light"] .ai-ico, :root[data-theme="light"] .app-head-ico, :root[data-theme="light"] .row-ico { background:#e6efea; border-color:rgba(0,90,63,0.18); color:var(--green); }
+:root[data-theme="light"] .applist::-webkit-scrollbar-thumb,
+:root[data-theme="light"] .targets::-webkit-scrollbar-thumb,
+:root[data-theme="light"] .console::-webkit-scrollbar-thumb,
+:root[data-theme="light"] .pt-body::-webkit-scrollbar-thumb,
+:root[data-theme="light"] .svc-body::-webkit-scrollbar-thumb,
+:root[data-theme="light"] .util-list::-webkit-scrollbar-thumb,
+:root[data-theme="light"] .util-items::-webkit-scrollbar-thumb,
+:root[data-theme="light"] .util-console::-webkit-scrollbar-thumb,
+:root[data-theme="light"] .tweak-list::-webkit-scrollbar-thumb,
+:root[data-theme="light"] .clean-list::-webkit-scrollbar-thumb,
+:root[data-theme="light"] .bloat-list::-webkit-scrollbar-thumb,
+:root[data-theme="light"] .boost-scroll::-webkit-scrollbar-thumb,
+:root[data-theme="light"] .ghost-list::-webkit-scrollbar-thumb,
+:root[data-theme="light"] .update-notes::-webkit-scrollbar-thumb {
+  background: rgba(0, 108, 77, 0.24);
+}
+:root[data-theme="light"] .pt-body::-webkit-scrollbar-thumb:hover,
+:root[data-theme="light"] .applist::-webkit-scrollbar-thumb:hover,
+:root[data-theme="light"] .svc-body::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 108, 77, 0.42);
+}

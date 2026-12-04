@@ -58,7 +58,7 @@
 .svc-note { margin-top: 10px; font-family: var(--mono); font-size: calc(10.5px * var(--font-scale, 1)); color: #55636f; letter-spacing: .3px; }
 
 /* ---------- utility rail ---------- */
-.util-shell { grid-template-columns: 300px 1fr; }
+.util-shell { grid-template-columns: var(--rail-w, 300px) minmax(0, 1fr); }
 .util-list { flex: 1; overflow-y: auto; padding: 4px 8px 8px; min-height: 0; }
 .util-list::-webkit-scrollbar { width: 8px; }
 .util-list::-webkit-scrollbar-thumb { background: rgba(0,229,160,0.16); border-radius: 8px; }

@@ -93,7 +93,7 @@
       <div class="sysline"><span>HOST</span><b id="sysHost">—</b></div>
       <div class="sysline"><span>USER</span><b id="sysUser">—</b></div>
       <div class="sysline"><span>DISK FREE</span><b id="sysFree">—</b></div>
-      <div class="sysline"><span>ENGINE</span><b>v2.1.1 / rust</b></div>
+      <div class="sysline"><span>ENGINE</span><b>v2.2.0 / rust</b></div>
     </div>
   </aside>
 
@@ -739,16 +739,25 @@
   </section>
 </main>
 
-<!-- Update checks never install or execute a download. -->
+<!-- Update notification popup + verified in-app self-installer -->
 <div class="modal hidden" id="updateModal" role="dialog" aria-modal="true" aria-labelledby="updateTitle">
-  <div class="modal-card">
-    <div class="modal-head"><h3 id="updateTitle">APP UPDATES</h3><button class="link" id="updateCloseX" type="button">CLOSE</button></div>
+  <div class="modal-card update-card">
+    <div class="modal-head"><h3 id="updateTitle">NEW UPDATE AVAILABLE</h3><button class="link" id="updateCloseX" type="button">LATER</button></div>
     <div class="modal-body">
       <p id="updateStatus" role="status" aria-live="polite">Check for a newer version of Abu Uninstaller.</p>
-      <div id="updateNotesWrap" class="hidden"><h4>CHANGELOG</h4><div id="updateNotes" class="update-notes"></div></div>
-      <p class="modal-note">Downloads open the official website. Updates are never installed automatically.</p>
+      <div id="updateNotesWrap" class="hidden"><h4>WHAT'S NEW</h4><div id="updateNotes" class="update-notes"></div></div>
+      <div id="updateProgressWrap" class="update-progress hidden">
+        <div class="update-bar"><div class="update-bar-fill" id="updateBarFill"></div></div>
+        <div class="update-progress-meta"><span id="updatePhase">Downloading…</span><b id="updatePct">0%</b></div>
+      </div>
+      <p class="modal-note">Verified HTTPS download from uninstaller.abuc0de.com — installs in place and restarts automatically.</p>
     </div>
-    <div class="modal-foot"><button class="ghost" id="updateCheck" type="button">CHECK FOR UPDATES</button><button class="primary hidden" id="updateDownload" type="button">OPEN OFFICIAL DOWNLOAD</button><button class="ghost" id="updateClose" type="button">CLOSE</button></div>
+    <div class="modal-foot">
+      <button class="ghost" id="updateCheck" type="button">CHECK AGAIN</button>
+      <button class="ghost hidden" id="updateDownload" type="button">OPEN WEBSITE</button>
+      <button class="primary hidden" id="updateInstall" type="button">DOWNLOAD &amp; INSTALL</button>
+      <button class="ghost" id="updateClose" type="button">CLOSE</button>
+    </div>
   </div>
 </div>
 
@@ -900,6 +909,7 @@
 <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
 
 <script src="appearance.js"></script>
+<script src="resizer.js"></script>
 <script src="tabs.js"></script>
 <script src="app.js"></script>
 <script src="startup.js"></script>

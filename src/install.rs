@@ -15,7 +15,7 @@ use winreg::enums::*;
 use winreg::RegKey;
 
 pub const APP_NAME: &str = "Abu Uninstaller";
-pub const APP_VERSION: &str = "2.1.1";
+pub const APP_VERSION: &str = "2.2.0";
 pub const EXE_NAME: &str = "AbuUninstaller.exe";
 pub const KEY_NAME: &str = "AbuUninstaller";
 
@@ -369,7 +369,25 @@ pub fn install(scope: Scope) -> Report {
             "already running from the install directory",
         ));
     } else {
-        match std::fs::copy(&src, &dest) {
+        // If an older copy of AbuUninstaller.exe is still running, Windows locks
+        // direct overwrite (os error 32) but allows renaming the running image
+        // aside to *.exe.old before copying the new binary into place.
+        let old_dest = dest.with_extension("exe.old");
+        let _ = std::fs::remove_file(&old_dest);
+        let copy_res = std::fs::copy(&src, &dest).or_else(|first_err| {
+            if dest.exists() && std::fs::rename(&dest, &old_dest).is_ok() {
+                match std::fs::copy(&src, &dest) {
+                    Ok(n) => Ok(n),
+                    Err(e) => {
+                        let _ = std::fs::rename(&old_dest, &dest);
+                        Err(e)
+                    }
+                }
+            } else {
+                Err(first_err)
+            }
+        });
+        match copy_res {
             Ok(n) => steps.push(ok_step(
                 "COPY BINARY",
                 format!("{} ({n} bytes)", dest.display()),

@@ -1,4 +1,55 @@
 .update-trigger { white-space: nowrap; }
 #updateBadge { color: var(--amber); }
-.update-notes { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 38vh; overflow: auto; user-select: text; }
-#updateNotesWrap h4 { color: var(--green); font-family: var(--mono); margin-bottom: 8px; }
+.update-card { max-width: 560px; }
+.update-notes {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 32vh;
+  overflow: auto;
+  user-select: text;
+  padding: 10px 12px;
+  border-radius: 5px;
+  border: 1px solid var(--line-soft);
+  background: rgba(4, 7, 11, 0.55);
+  font-size: calc(11.5px * var(--font-scale, 1));
+  line-height: 1.6;
+}
+#updateNotesWrap h4 {
+  color: var(--green);
+  font-family: var(--mono);
+  font-size: calc(10px * var(--font-scale, 1));
+  letter-spacing: 1.5px;
+  margin: 12px 0 6px;
+}
+.update-progress {
+  margin-top: 14px;
+  padding: 10px 12px;
+  border-radius: 5px;
+  border: 1px solid rgba(0, 229, 160, 0.25);
+  background: rgba(0, 229, 160, 0.05);
+}
+.update-bar {
+  height: 8px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+.update-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--green), var(--cyan));
+  transition: width .15s ease;
+}
+.update-progress-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 7px;
+  font-family: var(--mono);
+  font-size: calc(10px * var(--font-scale, 1));
+  color: var(--fg-dim);
+}
+.update-progress-meta b { color: var(--green); }
+
+:root[data-theme="light"] .update-notes { background: #f3f8f5; color: #172d28; }
+:root[data-theme="light"] .update-bar { background: #d6e4dd; }

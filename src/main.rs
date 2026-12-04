@@ -197,7 +197,7 @@ fn sys_info(state: State<AppState>) -> SysInfo {
         user: std::env::var("USERNAME").unwrap_or_else(|_| "operator".into()),
         total_apps: count,
         free_bytes: scanner::free_bytes(),
-        engine_version: "2.1.1".to_string(),
+        engine_version: "2.2.0".to_string(),
     }
 }
 
@@ -761,6 +761,7 @@ fn prepare_profile(candidate: &std::path::Path) -> bool {
 
 fn main() {
     boot::install_panic_hook();
+    update::cleanup_old_binary();
 
     // Headless mode must be checked before any Tauri/WebView work: it never
     // needs a window, and it has to work on machines without WebView2.
@@ -802,7 +803,12 @@ fn main() {
     // Unattended install/removal: no window, the exit code is the answer.
     if has("--silent") && picked != Mode::App {
         win::attach_parent_console();
-        std::process::exit(install::run_silent(mode_name(), &scope_arg));
+        let code = install::run_silent(mode_name(), &scope_arg);
+        if code == 0 && picked == Mode::Install && has("--relaunch") {
+            let sc = install::Scope::parse(&scope_arg, win::is_elevated());
+            let _ = install::launch_installed(sc);
+        }
+        std::process::exit(code);
     }
 
     // Everything this program does - deleting program folders, writing HKLM,
@@ -850,6 +856,7 @@ fn main() {
         })
         .invoke_handler(tauri::generate_handler![
             update::check_for_updates,
+            update::install_update,
             update::open_update_download,
             list_apps,
             refresh_apps,
