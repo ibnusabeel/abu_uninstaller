@@ -35,9 +35,12 @@
     if (introPlayed) return;
     introPlayed = true;
     if (!hasGsap || reduce) return;
+    /* The hidden state comes from CSS (translateY(112%)), which GSAP parses as
+       a pixel offset on y. Animating yPercent alone would leave that offset in
+       place and the headline would never appear, so pin both axes explicitly. */
     gsap.timeline({ defaults: { ease: "expo.out" } })
-      .to(".hero-line-in", { yPercent: 0, duration: 1.15, stagger: 0.1 }, 0)
-      .to(".hero-fade", { opacity: 1, y: 0, duration: 0.9, stagger: 0.085 }, 0.5);
+      .fromTo(".hero-line-in", { yPercent: 112, y: 0 }, { yPercent: 0, duration: 1.15, stagger: 0.1 }, 0)
+      .fromTo(".hero-fade", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.9, stagger: 0.085 }, 0.5);
   }
 
   function bootDone() {
