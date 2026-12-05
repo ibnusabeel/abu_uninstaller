@@ -2,281 +2,677 @@
 <html lang="th">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>ABU Uninstaller — ถอนโปรแกรมและตรวจหาร่องรอย</title>
-<meta name="description" content="ถอนโปรแกรมบน Windows 10/11 พร้อมค้นหาร่องรอย อัปเดตในตัวแอป และชุด Utility รีดเครื่องให้เบาที่สุด: 13 Service Presets, 35 Tweaks, 12 Deep Cleaner targets, ลบ Bloatware, Trim RAM และ CompactOS" />
-<meta name="theme-color" content="#05070B" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Abu Uninstaller · ถอนให้จบ ไม่เหลือร่องรอย</title>
+<meta name="description" content="ถอนโปรแกรม Windows พร้อมเก็บไฟล์ โฟลเดอร์ รีจิสทรี บริการ งานตั้งเวลา โปรเซสค้าง และทางลัดที่เหลืออยู่ ตรวจทุกอย่างก่อนลบ และเขียนทับ 3 รอบก่อนปล่อยไฟล์ ฟรีสำหรับ Windows 10/11" />
+<meta name="theme-color" content="#050706" />
+<meta name="color-scheme" content="dark" />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="ABU Uninstaller — ถอนรากถอนโคน &amp; รีด Windows ให้เบาที่สุด" />
-<meta property="og:description" content="ถอนโปรแกรมบน Windows 10/11 พร้อมค้นหาร่องรอย อัปเดตในตัวแอป และชุด Utility รีดเครื่องให้เบาที่สุด: 13 Service Presets, 35 Tweaks, 12 Deep Cleaner targets, ลบ Bloatware, Trim RAM และ CompactOS" />
+<meta property="og:title" content="Abu Uninstaller · ถอนให้จบ ไม่เหลือร่องรอย" />
+<meta property="og:description" content="13 Service Presets · 35 Tweaks · 12 Deep Clean targets · สแกน 6 พื้นที่ที่ตัวถอนทั่วไปมองข้าม · 4.01 MB" />
 <meta property="og:image" content="promo.jpg" />
+<meta property="og:locale" content="th_TH" />
 <meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Abu Uninstaller · ถอนให้จบ ไม่เหลือร่องรอย" />
+<meta name="twitter:description" content="ถอนโปรแกรมและเก็บร่องรอยทั้งเครื่อง ตรวจก่อนลบ เขียนทับ 3 รอบ ฟรีสำหรับ Windows 10/11" />
+<meta name="twitter:image" content="promo.jpg" />
 <link rel="icon" href="favicon.ico" sizes="any" />
-<link rel="icon" type="image/png" href="icon.png" />
+<link rel="icon" href="icon.png" type="image/png" />
 <link rel="apple-touch-icon" href="icon.png" />
-<link rel="preload" href="vendor/fonts/prompt-thai-800.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="preload" href="vendor/fonts/chakra-thai-400.woff2" as="font" type="font/woff2" crossorigin />
-<script src="js/theme.js"></script>
+<link rel="preload" href="css/fonts.css" as="style" />
 <link rel="stylesheet" href="css/fonts.css" />
 <link rel="stylesheet" href="css/styles.css" />
-<script>document.documentElement.classList.add("js")</script>
-<noscript><style>.will{opacity:1!important;transform:none!important}.hero h1 span{opacity:1!important;transform:none!important}</style></noscript>
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
+<a class="skip" href="#main">ข้ามไปยังเนื้อหา</a>
+
+<svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2.2 2.2h7.3A2.5 2.5 0 0 1 21 9.7v7.8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5Z"/></symbol>
+  <symbol id="i-registry" viewBox="0 0 24 24"><ellipse cx="12" cy="5.7" rx="7.5" ry="2.8"/><path d="M4.5 5.7v6c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-6"/><path d="M4.5 11.7v6c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-6"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></symbol>
+  <symbol id="i-task" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M2.5 12h4l2.3-6 4.2 12 2.3-6h6.2"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10.5 7.5 12 6a4 4 0 0 1 5.7 5.7l-1.5 1.5M13.5 16.5 12 18a4 4 0 0 1-5.7-5.7l1.5-1.5"/><path d="m9.5 14.5 5-5"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 20 6v6c0 5-3.4 7.8-8 9-4.6-1.2-8-4-8-9V6z"/><path d="m8.6 12.2 2.3 2.3 4.5-4.8"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+  <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5V10H9"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.8h6V7M6.5 7l1 13h9l1-13"/><path d="M10 11v5M14 11v5"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 5.5v-1a1 1 0 0 0-1-1h-9a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h1"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2.5c.7 5.2 4.3 8.8 9.5 9.5-5.2.7-8.8 4.3-9.5 9.5-.7-5.2-4.3-8.8-9.5-9.5 5.2-.7 8.8-4.3 9.5-9.5Z"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-app" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 8h3v3H8zM13 13h3v3h-3zM13 8h3M8 16h3"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3.5h7l5 5v12H6z"/><path d="M13 3.5v5h5"/></symbol>
+</svg>
+
+<div class="boot" id="boot" aria-hidden="true">
+  <div class="boot-in">
+    <span class="boot-mark">ABU</span>
+    <span class="boot-line"></span>
+    <span class="boot-label">CLEANROOM / INITIALISING</span>
+    <span class="boot-pct" id="bootPct">00</span>
+  </div>
+</div>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" id="cursor" aria-hidden="true"><span class="cursor-ring"></span><span class="cursor-dot"></span></div>
 
 <header class="nav" id="nav">
-  <div class="wrap">
-    <a class="brand" href="#top" aria-label="ABU Uninstaller">
-      <span class="mark" aria-hidden="true">
-        <img src="icon.png" alt="" width="24" height="24" />
-      </span>
-      <span><b>ABU</b><small>UNINSTALLER</small></span>
+  <div class="nav-in">
+    <a class="brand" href="#top" aria-label="Abu Uninstaller กลับขึ้นด้านบน">
+      <span class="brand-mark"><img src="icon.png" width="24" height="24" alt="" /></span>
+      <span class="brand-type"><b>ABU</b><small>UNINSTALLER</small></span>
     </a>
-    <nav aria-label="เมนูหลัก">
-      <a href="#targets">เก็บอะไรบ้าง</a>
-      <a href="#how">ลำดับการทำงาน</a>
-      <a href="#tools" class="hide-s">Services &amp; Utility</a>
-      <a href="#changelog" class="hide-s">Changelog</a>
-      <a href="#download" class="btn btn-primary btn-sm">ดาวน์โหลด</a>
+    <nav class="nav-links" id="navLinks" aria-label="เมนูหลัก">
+      <a href="#targets">ร่องรอย</a>
+      <a href="#how">ขั้นตอน</a>
+      <a href="#tools">Utility</a>
+      <a href="#shred">Shredder</a>
+      <a href="#changelog">Changelog</a>
+      <a class="nav-menu-dl" href="download/AbuUninstaller-Setup-2.2.0.exe" download>ดาวน์โหลด v2.2.0</a>
     </nav>
-    <button class="theme-toggle" id="themeToggle" type="button" aria-label="โหมดสว่าง" aria-pressed="false" hidden>☀ <span>โหมดสว่าง</span></button>
+    <div class="nav-act">
+      <a class="nav-dl" href="download/AbuUninstaller-Setup-2.2.0.exe" download>
+        <span>ดาวน์โหลด</span><em>v2.2.0</em>
+      </a>
+      <button class="nav-burger" id="navBurger" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="เปิดเมนู">
+        <span></span><span></span>
+      </button>
+    </div>
   </div>
+  <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
 </header>
 
-<main id="top">
-
-<section class="hero">
-  <div class="wrap">
-    <div class="hero-copy">
-      <p class="eyebrow will">WINDOWS 10 / 11 &nbsp;·&nbsp; RUST + TAURI 2</p>
-      <h1><span class="l1 split">ถอนรากถอนโคน</span><span class="l2 split">ตรวจหาร่องรอย</span></h1>
-      <p class="sub will">ถอนโปรแกรมพร้อมค้นหาไฟล์ โฟลเดอร์ รีจิสทรี บริการ งานตั้งเวลา และโปรเซสที่เกี่ยวข้อง พร้อมตัวเลือก<b>เขียนทับข้อมูล</b>ก่อนลบ</p>
-      <div class="cta will">
-        <a class="btn btn-primary" href="download/AbuUninstaller-Setup-2.2.0.exe" download>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>
-          ดาวน์โหลดฟรี · 4.01 MB
-        </a>
-        <a class="btn btn-ghost" href="#targets">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/></svg>
-          ดูว่ามันเก็บอะไร
-        </a>
-      </div>
-      <p class="meta will"><span><i></i>ไฟล์เดียวจบ ไม่ต้องติดตั้ง</span><span><i></i>ฟรี ไม่มีโฆษณา</span><span><i></i>v2.2.0</span></p>
-    </div>
-
-    <div class="term will" id="term" aria-label="ตัวอย่างหน้าจอตอนลบข้อมูล">
-      <div class="term-bar"><i></i><i></i><i></i><span>abu_uninstaller · purge</span><em>DEMO</em></div>
-      <div class="term-body">
-        <div class="term-name">Adobe Illustrator 2025</div>
-        <div class="term-step" id="termStep">wiping C:\Program Files\Adobe\Adobe Illustrator 2025\Plug-ins</div>
-        <div class="bar"><div class="fill" id="barFill"></div></div>
-        <div class="bar-row"><span id="barLabel">ERASING FILE 18 402 / 26 477</span><b id="barPct">0.0%</b></div>
-        <div class="cells">
-          <div class="cell"><s>TRACES</s><b id="mTraces">0</b></div>
-          <div class="cell"><s>FREED</s><b id="mFreed">0 B</b></div>
-          <div class="cell"><s>FILES</s><b id="mFiles">0</b></div>
-          <div class="cell hot"><s>LEFT</s><b id="mLeft">0</b></div>
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="heroTitle">
+    <div class="hero-lines" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="hero-in">
+      <div class="hero-copy">
+        <p class="hero-eyebrow hero-fade"><span class="live-dot"></span> WINDOWS 10 / 11 <i>/</i> RUST + TAURI 2 <i>/</i> v2.2.0</p>
+        <h1 class="hero-title" id="heroTitle">
+          <span class="hero-line"><span class="hero-line-in">ถอนให้จบ</span></span>
+          <span class="hero-line"><span class="hero-line-in accent">ไม่เหลือร่องรอย<span class="title-dot">.</span></span></span>
+        </h1>
+        <p class="hero-sub hero-fade">ถอนโปรแกรมพร้อมไล่เก็บทุกอย่างที่มันทิ้งไว้ ทั้งไฟล์ รีจิสทรี บริการ งานตั้งเวลา และโปรเซสที่ค้าง ตรวจดูได้ทีละรายการก่อนตัดสินใจ แล้วเขียนทับข้อมูลก่อนลบให้กู้คืนยากขึ้น</p>
+        <div class="hero-cta hero-fade">
+          <a class="btn btn-primary magnetic" href="download/AbuUninstaller-Setup-2.2.0.exe" download>
+            <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>
+            <span>ดาวน์โหลดฟรี</span>
+            <em class="btn-meta">4.01 MB</em>
+          </a>
+          <a class="btn btn-ghost" href="#targets"><span>ดูว่ามันเก็บอะไร</span><span class="arr" aria-hidden="true">↓</span></a>
         </div>
-        <div class="log" id="log"></div>
+        <ul class="hero-facts hero-fade" aria-label="ข้อมูลย่อ">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg> ไม่มีโฆษณา</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg> ไฟล์เดียวจบ</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg> อัปเดตในแอป</li>
+        </ul>
+      </div>
+
+      <div class="hero-stage" id="heroStage">
+        <div class="stage-top">
+          <span class="stage-code">RESIDUE CORE <i>/</i> LIVE FIELD</span>
+          <span class="stage-state"><i></i> WEBGL</span>
+        </div>
+        <canvas id="heroCanvas" aria-hidden="true"></canvas>
+        <div class="stage-fallback" aria-hidden="true">
+          <span class="fallback-halo"></span>
+          <span class="fallback-core"></span>
+          <span class="fallback-ring r1"></span>
+          <span class="fallback-ring r2"></span>
+          <span class="fallback-ring r3"></span>
+        </div>
+        <div class="stage-hud" aria-hidden="true">
+          <div class="hud-head"><span>SAMPLE TRACE FIELD</span><em>ADOBE ILLUSTRATOR 2025</em></div>
+          <ul class="hud-list">
+            <li data-scan-at="0.10"><span>FILES</span><b data-count="26477">0</b></li>
+            <li data-scan-at="0.30"><span>REGISTRY</span><b data-count="2341">0</b></li>
+            <li data-scan-at="0.50"><span>SERVICES</span><b data-count="6">0</b></li>
+            <li data-scan-at="0.68"><span>TASKS</span><b data-count="4">0</b></li>
+            <li data-scan-at="0.84"><span>SHORTCUTS</span><b data-count="12">0</b></li>
+          </ul>
+          <div class="hud-foot"><span>TRACES</span><b data-count="16">0</b><span class="hud-wave" aria-hidden="true"></span></div>
+        </div>
+        <button class="scan-btn" id="scanBtn" type="button" aria-describedby="scanStatus">
+          <span class="scan-ico" aria-hidden="true"><svg><use href="#i-pulse"/></svg></span>
+          <span class="scan-copy"><b>สแกนตัวอย่าง</b><small>กดค้าง · SAMPLE ONLY</small></span>
+          <span class="scan-sweep" aria-hidden="true"><i id="scanSweep"></i></span>
+        </button>
+        <p class="sr-only" id="scanStatus" role="status" aria-live="polite">ตัวอย่างการสแกน ไม่ได้ตรวจเครื่องจริง</p>
       </div>
     </div>
-  </div>
-</section>
+    <div class="hero-base">
+      <p><span>DEMO DATA</span> ตัวอย่างจาก Adobe Illustrator 2025 · ไม่ได้สแกนเครื่องของคุณ</p>
+      <p class="hero-base-right"><span>v2.2.0</span> 2026-12-04 <i>/</i> 4.01 MB</p>
+    </div>
+  </section>
 
-<section class="sect" id="targets">
-  <div class="wrap">
-    <div class="head will">
-      <span class="idx">01</span>
-      <div><h2>ค้นหาร่องรอยที่โปรแกรมอาจทิ้งไว้</h2>
-      <p>ตัวถอนของโปรแกรมส่วนใหญ่ลบแค่โฟลเดอร์หลัก ส่วนที่เหลือยังอยู่บนเครื่องคุณอีกเป็นปี ไม่ว่าจะเป็นคีย์รีจิสทรี บริการที่ยังรันอยู่ หรืองานตั้งเวลาที่ยังปลุกตัวเองขึ้นมา</p></div>
-    </div>
-    <div class="targets">
-      <article class="tcard will"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h5l2 2h8A1.5 1.5 0 0 1 21 9.5v8A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z"/></svg></span>
-        <h3>ไฟล์และโฟลเดอร์</h3><p>ค้นตาม Program Files, ProgramData, AppData และโฟลเดอร์ที่โปรแกรมสร้างเองทั้งก่อนและหลังถอน</p><span class="tag">FILE SYSTEM</span></article>
-      <article class="tcard will"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg></span>
-        <h3>รีจิสทรี</h3><p>HKLM และ HKCU ทั้ง 32/64-bit รวมถึง orphan keys ที่ตัวถอนของโปรแกรมทิ้งไว้โดยไม่มีโปรแกรมอยู่จริง</p><span class="tag">REGISTRY</span></article>
-      <article class="tcard will"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></span>
-        <h3>บริการของ Windows</h3><p>หยุดและลบบริการที่ผูกกับโปรแกรม — ตัวที่มักค้างอยู่เบื้องหลังและเปิดตัวเองใหม่ทุกครั้งที่บูต</p><span class="tag">SERVICES</span></article>
-      <article class="tcard will"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></svg></span>
-        <h3>งานตั้งเวลา</h3><p>Task Scheduler ที่โปรแกรมสร้างไว้สำหรับอัปเดตหรือตรวจสิทธิ์ ซึ่งยังทำงานอยู่แม้ถอนโปรแกรมไปแล้ว</p><span class="tag">TASKS</span></article>
-      <article class="tcard will"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/></svg></span>
-        <h3>โปรเซสที่ค้าง</h3><p>หาโปรเซสที่รันจากโฟลเดอร์ของโปรแกรมและปิดให้ก่อน เพื่อไม่ให้ไฟล์ถูกล็อกจนลบไม่หมด</p><span class="tag">PROCESSES</span></article>
-      <article class="tcard will"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10 13a4 4 0 0 0 5.7 0l2.6-2.6a4 4 0 0 0-5.7-5.7L11.3 6"/><path d="M14 11a4 4 0 0 0-5.7 0L5.7 13.6a4 4 0 0 0 5.7 5.7L12.7 18"/></svg></span>
-        <h3>Shortcut และรายการ Startup</h3><p>ไอคอนที่ค้างอยู่บน Desktop, Start Menu และรายการที่เปิดพร้อม Windows ซึ่งกดแล้วขึ้นว่าไฟล์หาย</p><span class="tag">SHORTCUTS</span></article>
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>13 SERVICE PRESETS</span><i>✳</i><span>35 TWEAKS</span><i>✳</i><span>12 DEEP CLEAN TARGETS</span><i>✳</i><span>UWP BLOATWARE</span><i>✳</i><span>RAM + COMPACTOS</span><i>✳</i><span>STARTUP + PROCESSES</span><i>✳</i><span>3-PASS OVERWRITE</span><i>✳</i><span>RESTORE POINT</span><i>✳</i>
+      <span>13 SERVICE PRESETS</span><i>✳</i><span>35 TWEAKS</span><i>✳</i><span>12 DEEP CLEAN TARGETS</span><i>✳</i><span>UWP BLOATWARE</span><i>✳</i><span>RAM + COMPACTOS</span><i>✳</i><span>STARTUP + PROCESSES</span><i>✳</i><span>3-PASS OVERWRITE</span><i>✳</i><span>RESTORE POINT</span><i>✳</i>
     </div>
   </div>
-</section>
 
-<section class="sect" id="how">
-  <div class="wrap">
-    <div class="head will"><span class="idx">02</span>
-      <div><h2>สามขั้นตอน ไม่มีอะไรลบโดยที่คุณไม่เห็น</h2>
-      <p>เลือกโปรแกรมจากการ์ดพร้อมไอคอนจริงของแอป ลากปรับขนาดความกว้าง Sidebar ได้ตามถนัด ดูรายการร่องรอยทั้งหมดก่อนตัดสินใจ ตัวแอปรองรับโหมดสว่างและมืด ปรับขนาดตัวอักษร และมีระบบแจ้งเตือนพร้อมอัปเดตเวอร์ชันใหม่ได้ในตัว</p></div>
-    </div>
-    <div class="steps">
-      <div class="rail" aria-hidden="true"><div class="ink" id="railInk"></div></div>
-      <div class="step will"><div class="dot"><b>01</b></div><h3>สแกนหาร่องรอย</h3><p>อ่านรายการติดตั้ง โปรเซสที่รันอยู่ รีจิสทรี บริการ และงานตั้งเวลา แล้วไล่หาโฟลเดอร์ที่มีชื่อตรงกัน</p><span class="out">/ SCAN → REPORT</span></div>
-      <div class="step will"><div class="dot"><b>02</b></div><h3>ตรวจรายการด้วยตัวเอง</h3><p>เห็นทุกเป้าหมาย ขนาดไฟล์ และที่อยู่เต็มก่อนลบ ติ๊กเลือกได้ว่าจะเอาอะไรออก</p><span class="out">/ REVIEW → APPROVE</span></div>
-      <div class="step will"><div class="dot"><b>03</b></div><h3>ถอนและเขียนทับ</h3><p>ปิดโปรเซส เขียนทับไฟล์ ลบรีจิสทรี บริการ งานตั้งเวลา แล้วสรุปผลว่าอะไรสำเร็จ อะไรต้องรีบูต</p><span class="out">/ PURGE → REPORT</span></div>
-    </div>
-  </div>
-</section>
-<section class="sect" id="tools">
-  <div class="wrap">
-    <div class="head will"><span class="idx">TOOLS</span>
-      <div><h2>ชุด Utility 5 โหมด — รีดให้ Windows เบาและลื่นที่สุด</h2><p>มากกว่าการถอนโปรแกรม: จัดการ Startup, Process, Services พร้อมเครื่องมือลดภาระ RAM, CPU, Telemetry และล้างขยะทั้งระบบในตัวเดียว</p></div>
-    </div>
-    <div class="targets">
-      <article class="tcard will"><span class="tag">SERVICE PRESETS · 13 ชุด</span><h3>ตัดบริการเบื้องหลังเป็นโปรไฟล์</h3><p>เลือกปรับ 13 โปรไฟล์ เช่น Ultra Slim Windows, Bloat &amp; Background, Gaming Low Latency, Telemetry, Sensors, Hyper-V Guest และ Ghost Prep พร้อมโหมดจำลอง Dry run</p></article>
-      <article class="tcard will"><span class="tag">DEBLOAT &amp; TWEAKS · 35 ข้อ</span><h3>ปรับแต่งลึกและสั่งคืนค่า (Revert) ได้</h3><p>ตรวจสถานะจริงของเครื่องทั้ง 35 รายการ: ปิด Widgets/Copilot/Recall, ปิด Bing Search, บล็อกโฆษณาและแอปแอบลงเอง, ปิด Game DVR, เปิด HAGS/Ultimate Power, ปิด Hibernation และ Telemetry Tasks</p></article>
-      <article class="tcard will"><span class="tag">DEEP CLEANER · 12 จุด</span><h3>กวาดไฟล์ขยะและ Shader Caches</h3><p>สแกนขนาดจริงก่อนลบ: Temp, Windows Update/DO Cache, DirectX &amp; GPU Shader Caches, Crash Dumps, Logs และ Browser Caches โดยไม่แตะคุกกี้หรือรหัสผ่าน</p></article>
-      <article class="tcard will"><span class="tag">UWP BLOATWARE</span><h3>ถอนแอปติดเครื่องจาก Microsoft Store</h3><p>คัดแยกแอปขยะที่ซ่อนจากหน้าถอนปกติ เช่น Clipchamp, Bing News/Weather, Solitaire, Teams, Phone Link พร้อมตัวเลือก Deprovision และป้องกันแพ็กเกจสำคัญของระบบอัตโนมัติ</p></article>
-      <article class="tcard will"><span class="tag">RAM &amp; COMPACT OS</span><h3>รีด RAM สดและบีบอัดไฟล์ระบบ</h3><p>คืนหน่วยความจำ Working Set ทันทีด้วย Win32 API, เปิด CompactOS ประหยัดพื้นที่ C:\Windows ได้ 1.5–3 GB, ล้าง WinSxS ด้วย DISM, ล้าง DNS และสร้างจุด Restore Point</p></article>
-      <article class="tcard will"><span class="tag">STARTUP &amp; PROCESSES</span><h3>คุมโปรแกรมเปิดเองและโปรเซสสด</h3><p>เปิด/ปิดรายการ Startup ผ่าน StartupApproved, ดู CPU/RAM ของทุกโปรเซสแบบสด สั่งแช่แข็ง (Freeze), สั่งจบทั้ง Tree หรือรันผ่าน CLI แบบไร้หน้าต่าง</p></article>
-    </div>
-    <div class="tool-warning will"><strong>ก่อนเปลี่ยนค่าระบบ</strong><p>การเปลี่ยนค่าบริการหรือรีจิสทรีระดับเครื่องต้องใช้สิทธิ์ผู้ดูแลระบบ (Admin) รายการ Tweaks ทั้ง 35 ข้อสามารถกด Revert คืนค่าได้ ส่วน Service Presets ควรตรวจรายการหรือสร้าง Restore Point ก่อนปรับใช้ Windows อาจปฏิเสธบริการที่ได้รับการป้องกัน โดยเครื่องมือนี้ไม่ข้ามการป้องกันของระบบ</p></div>
-  </div>
-</section>
-<section class="sect" id="shred">
-  <div class="wrap shred">
-    <div class="bytes will" id="bytesViz" aria-label="ภาพประกอบการเขียนทับข้อมูล 3 รอบ">
-      <div class="row"><span class="lab">PASS 1<b>ZERO</b></span><span class="grid" data-pass="0"></span></div>
-      <div class="row"><span class="lab">PASS 2<b>ONES</b></span><span class="grid" data-pass="1"></span></div>
-      <div class="row"><span class="lab">PASS 3<b>RANDOM</b></span><span class="grid" data-pass="2"></span></div>
-      <div class="legend"><span>0x00 · 0xFF · PSEUDORANDOM</span><span id="byteStat">0 / 768 BYTES</span></div>
-    </div>
-    <div class="txt will">
-      <p class="eyebrow">SECURE OVERWRITE</p>
-      <h2>เขียนทับ 3 รอบ ก่อนปล่อยไฟล์ให้กู้คืน</h2>
-      <p>ไฟล์ที่ "ลบ" ใน Windows จริง ๆ แค่ถูกถอดชื่อออกจากสารบัญ ข้อมูลยังนอนอยู่บนดิสก์และกู้กลับมาได้ด้วยเครื่องมือทั่วไป</p>
-      <p>ABU Uninstaller เขียนทับเนื้อไฟล์ทุกไบต์ด้วยเลขศูนย์ ทั้งหมดเป็น 0xFF แล้วปิดท้ายด้วยสตรีมสุ่ม ก่อนสั่งลบและ flush ลงดิสก์จริงในแต่ละรอบ</p>
-      <p class="note"><b>พูดตรง ๆ:</b> บน SSD ที่มี wear levelling เราไม่สามารถรับประกันได้ว่าบล็อกเดิมจะถูกเขียนทับจริง 100% เพราะตัวไดรฟ์ย้ายข้อมูลเอง ใช้ disk encryption ร่วมด้วยถ้าต้องการความมั่นใจระดับนั้น</p>
-    </div>
-  </div>
-</section>
+  <section class="sect targets" id="targets" aria-labelledby="targetsTitle">
+    <div class="sect-in">
+      <header class="sect-head">
+        <p class="kicker" data-reveal><span></span> THE RESIDUE PROBLEM</p>
+        <h2 id="targetsTitle" data-reveal>ตัวถอนทั่วไปบอกว่าจบ<br /><em>แต่ของยังอยู่ครบ</em></h2>
+        <p class="lead" data-reveal>Windows ไม่ได้เก็บทุกอย่างไว้ในโฟลเดอร์เดียว ตัวถอนทั่วไปจึงมักทิ้งร่องรอยไว้อย่างน้อย 6 ที่ นี่คือพื้นที่ที่เราตรวจให้ก่อนลงมือ</p>
+      </header>
 
-<section class="sect" id="safety">
-  <div class="wrap">
-    <div class="head will"><span class="idx">03</span>
-      <div><h2>ตัวเลือกกันพลาด ก่อนกดลบจริง</h2><p>ตรวจตัวเลือกและผลการทำงานก่อนตัดสินใจ</p></div></div>
-    <div class="safe">
-      <div class="scard will"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Dry run ก่อนลงมือ</h3><p>โหมดจำลองแสดงรายการเป้าหมายโดยไม่ลบจริง ใช้ตรวจสอบก่อนลงมือ</p></div>
-      <div class="scard will"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 12a8 8 0 1 1 2.5 5.8"/><path d="M4 5v5h5"/></svg>Restore point</h3><p>เลือกขอสร้างจุดคืนค่าระบบก่อนถอนโปรแกรมได้ แต่ Windows อาจปฏิเสธ ต้องตรวจผลและเปิด System Protection ก่อน ตัวเลือกนี้ไม่ใช่การบันทึกค่าบริการของ Utility</p></div>
-      <div class="scard will"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M5 7h14M9 7V5.4A1.4 1.4 0 0 1 10.4 4h3.2A1.4 1.4 0 0 1 15 5.4V7M7 7l.8 12.1A1.6 1.6 0 0 0 9.4 20.6h5.2a1.6 1.6 0 0 0 1.6-1.5L17 7"/></svg>ถังรีไซเคิล</h3><p>เลือกโหมดย้ายลงถังรีไซเคิลแทนการเขียนทับ เมื่อยังไม่แน่ใจว่าจะเอาคืนไหม</p></div>
-    </div>
-  </div>
-</section>
+      <div class="targets-grid">
+        <div class="trace-wrap">
+          <div class="trace-sticky">
+            <div class="trace-top"><span>TRACE MAP</span><em>6 SURFACES / 1 APP</em></div>
+            <svg class="trace-map" viewBox="0 0 520 520" role="img" aria-label="แผนที่ร่องรอย 6 พื้นที่ที่เชื่อมกับโปรแกรมตัวอย่าง ได้แก่ ไฟล์ รีจิสทรี บริการ งานตั้งเวลา โปรเซส และทางลัด">
+              <g class="trace-grid" aria-hidden="true">
+                <circle cx="260" cy="260" r="92"/><circle cx="260" cy="260" r="160"/><circle cx="260" cy="260" r="228"/>
+                <path d="M260 20v480M20 260h480"/>
+              </g>
+              <g class="trace-lines" fill="none">
+                <path data-line="files" d="M260 260C210 226 154 182 88 132" pathLength="1"/>
+                <path data-line="registry" d="M260 260C322 214 382 164 428 108" pathLength="1"/>
+                <path data-line="services" d="M260 260C336 252 402 260 452 272" pathLength="1"/>
+                <path data-line="tasks" d="M260 260C306 312 346 374 372 430" pathLength="1"/>
+                <path data-line="processes" d="M260 260C206 318 166 374 126 424" pathLength="1"/>
+                <path data-line="shortcuts" d="M260 260C196 276 126 282 72 292" pathLength="1"/>
+              </g>
+              <g class="tcore">
+                <circle class="tcore-orbit" cx="260" cy="260" r="64"/>
+                <circle class="tcore-orbit thin" cx="260" cy="260" r="78"/>
+                <rect class="tcore-tile" x="226" y="226" width="68" height="68" rx="16"/>
+                <text class="tcore-app" x="260" y="266" text-anchor="middle">APP</text>
+                <text class="tcore-sub" x="260" y="352" text-anchor="middle">INSTALLED APP</text>
+                <text class="tcore-name" x="260" y="372" text-anchor="middle">ADOBE ILLUSTRATOR 2025</text>
+              </g>
+              <g class="tnode" data-node="files" transform="translate(88 132)">
+                <circle class="tnode-halo" r="30"/><circle class="tnode-ring" r="21"/>
+                <use href="#i-folder" x="-9" y="-9" width="18" height="18"/>
+                <text y="44" text-anchor="middle">FILES</text>
+              </g>
+              <g class="tnode" data-node="registry" transform="translate(428 108)">
+                <circle class="tnode-halo" r="30"/><circle class="tnode-ring" r="21"/>
+                <use href="#i-registry" x="-9" y="-9" width="18" height="18"/>
+                <text y="44" text-anchor="middle">REGISTRY</text>
+              </g>
+              <g class="tnode" data-node="services" transform="translate(452 272)">
+                <circle class="tnode-halo" r="30"/><circle class="tnode-ring" r="21"/>
+                <use href="#i-gear" x="-9" y="-9" width="18" height="18"/>
+                <text y="44" text-anchor="middle">SERVICES</text>
+              </g>
+              <g class="tnode" data-node="tasks" transform="translate(372 430)">
+                <circle class="tnode-halo" r="30"/><circle class="tnode-ring" r="21"/>
+                <use href="#i-task" x="-9" y="-9" width="18" height="18"/>
+                <text y="44" text-anchor="middle">TASKS</text>
+              </g>
+              <g class="tnode" data-node="processes" transform="translate(126 424)">
+                <circle class="tnode-halo" r="30"/><circle class="tnode-ring" r="21"/>
+                <use href="#i-pulse" x="-9" y="-9" width="18" height="18"/>
+                <text y="44" text-anchor="middle">PROCESSES</text>
+              </g>
+              <g class="tnode" data-node="shortcuts" transform="translate(72 292)">
+                <circle class="tnode-halo" r="30"/><circle class="tnode-ring" r="21"/>
+                <use href="#i-link" x="-9" y="-9" width="18" height="18"/>
+                <text y="44" text-anchor="middle">SHORTCUTS</text>
+              </g>
+            </svg>
+            <p class="trace-note"><span>16 TRACES</span> ตัวอย่างจาก Adobe Illustrator 2025 · ไม่ใช่ข้อมูลจากเครื่องคุณ</p>
+          </div>
+        </div>
 
-<section class="sect" id="download">
-  <div class="wrap">
-    <div class="dl will">
-      <div class="grid2">
-        <div>
-          <p class="eyebrow">DOWNLOAD · v2.2.0</p>
-          <h2>โหลดไปใช้ได้เลย ไม่ต้องสมัครอะไร</h2>
-          <p class="lead">ไฟล์เดียวจบ — ดับเบิลคลิกแล้วรันได้ทันที เลือก Setup เพื่อติดตั้งและสร้างทางลัด หรือเลือก Portable เพื่อรันโดยไม่ติดตั้ง (รองรับแจ้งเตือนและอัปเดตในตัวแอปเมื่อมีรุ่นใหม่)</p>
-          <div class="row">
-            <a class="btn btn-primary" href="download/AbuUninstaller-Setup-2.2.0.exe" download>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>
-              ดาวน์โหลดสำหรับ Windows
+        <div class="target-list">
+          <article class="target-row" data-row="files" tabindex="0">
+            <span class="tr-idx">01</span>
+            <span class="tr-ico"><svg aria-hidden="true"><use href="#i-folder"/></svg></span>
+            <div class="tr-body"><h3>ไฟล์และโฟลเดอร์</h3><p>เก็บกวาดโฟลเดอร์ที่โปรแกรมทิ้งไว้ใน AppData, ProgramData, LocalAppData และ Temp รวมถึงไฟล์แคชที่ตัวถอนปกติมองข้าม</p></div>
+            <span class="tr-tag">FILE SYSTEM</span>
+          </article>
+          <article class="target-row" data-row="registry" tabindex="0">
+            <span class="tr-idx">02</span>
+            <span class="tr-ico"><svg aria-hidden="true"><use href="#i-registry"/></svg></span>
+            <div class="tr-body"><h3>รีจิสทรี</h3><p>ไล่คีย์ที่ค้างใน HKLM และ HKCU ทั้ง uninstall entries, file associations, COM และ shell extensions ที่ทำให้เมนูขวายังโผล่</p></div>
+            <span class="tr-tag">REGISTRY</span>
+          </article>
+          <article class="target-row" data-row="services" tabindex="0">
+            <span class="tr-idx">03</span>
+            <span class="tr-ico"><svg aria-hidden="true"><use href="#i-gear"/></svg></span>
+            <div class="tr-body"><h3>บริการและไดรเวอร์</h3><p>ตรวจ service ที่ผูกกับโปรแกรม ตั้งเป็น manual หรือลบออก พร้อมรายงานตัวที่ยังทำงานอยู่ก่อนแตะอะไร</p></div>
+            <span class="tr-tag">SERVICES</span>
+          </article>
+          <article class="target-row" data-row="tasks" tabindex="0">
+            <span class="tr-idx">04</span>
+            <span class="tr-ico"><svg aria-hidden="true"><use href="#i-task"/></svg></span>
+            <div class="tr-body"><h3>งานตั้งเวลา</h3><p>ลบ scheduled task ที่ติดตั้งมาพร้อมโปรแกรม ไม่ให้มันปลุกตัวเองกลับมาในภายหลังโดยที่คุณไม่รู้</p></div>
+            <span class="tr-tag">TASKS</span>
+          </article>
+          <article class="target-row" data-row="processes" tabindex="0">
+            <span class="tr-idx">05</span>
+            <span class="tr-ico"><svg aria-hidden="true"><use href="#i-pulse"/></svg></span>
+            <div class="tr-body"><h3>โปรเซสที่ค้าง</h3><p>หา process ลูกที่ยังค้างหลังถอน เสนอให้ปิดอย่างปลอดภัย และบอกว่าตัวไหนกันไฟล์ไม่ให้ถูกลบ</p></div>
+            <span class="tr-tag">PROCESSES</span>
+          </article>
+          <article class="target-row" data-row="shortcuts" tabindex="0">
+            <span class="tr-idx">06</span>
+            <span class="tr-ico"><svg aria-hidden="true"><use href="#i-link"/></svg></span>
+            <div class="tr-body"><h3>ทางลัดและ startup</h3><p>เก็บ shortcut, startup entry และ context menu ที่ชี้ไปยังไฟล์ที่ไม่มีอยู่แล้ว ให้เมนูกลับมาโล่งเหมือนเพิ่งลง Windows</p></div>
+            <span class="tr-tag">STARTUP</span>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sect how" id="how" aria-labelledby="howTitle">
+    <div class="sect-in">
+      <div class="how-grid">
+        <div class="how-copy">
+          <div class="how-head">
+            <p class="kicker" data-reveal><span></span> CONTROL ROOM</p>
+            <h2 id="howTitle" data-reveal>เห็นทุกอย่าง<br /><em>ก่อนกดลบ</em></h2>
+            <p class="lead" data-reveal>ไม่มีอะไรถูกลบก่อนคุณเห็น รายการทั้งหมดถูกจัดกลุ่มตามประเภท พร้อมที่อยู่จริงและขนาด เพื่อให้เลือกได้ว่าอะไรควรไป อะไรควรอยู่</p>
+          </div>
+
+          <ol class="how-steps">
+            <li class="how-step is-active" data-step="0">
+              <span class="hs-n">1</span>
+              <div class="hs-body"><h3>เลือกโปรแกรม</h3><p>เลือกจากรายการที่ติดตั้งอยู่ หรือลากไฟล์ .exe มาวางเพื่อให้ตรวจโปรแกรมที่ถอนไม่สมบูรณ์</p></div>
+              <span class="hs-mark" aria-hidden="true"></span>
+            </li>
+            <li class="how-step" data-step="1">
+              <span class="hs-n">2</span>
+              <div class="hs-body"><h3>ตรวจร่องรอย</h3><p>ดูไฟล์ รีจิสทรี บริการ งานตั้งเวลา และโปรเซสที่เกี่ยวข้อง แยกตามความเสี่ยงก่อนตัดสินใจ</p></div>
+              <span class="hs-mark" aria-hidden="true"></span>
+            </li>
+            <li class="how-step" data-step="2">
+              <span class="hs-n">3</span>
+              <div class="hs-body"><h3>ถอนและเขียนทับ</h3><p>ปิดโปรเซสที่ค้าง ลบรายการที่เลือก แล้วเขียนทับข้อมูล 3 รอบก่อนปล่อยพื้นที่คืน</p></div>
+              <span class="hs-mark" aria-hidden="true"></span>
+            </li>
+          </ol>
+          <p class="how-note" data-reveal><svg aria-hidden="true"><use href="#i-shield"/></svg> ทุกขั้นตอนมี dry run ให้ทดลองก่อน และสร้าง restore point อัตโนมัติเมื่อมีการแก้ระบบ</p>
+        </div>
+
+        <div class="how-view">
+          <div class="how-sticky">
+            <div class="app-window">
+              <div class="app-bar"><i></i><i></i><i></i><span>ABU UNINSTALLER / TRACE</span><em>ADMIN</em></div>
+              <div class="app-screen" id="appScreen">
+                <img class="shot is-on" data-shot="0" src="assets/app-list.webp" srcset="assets/app-list-720.webp 720w, assets/app-list.webp 1320w" sizes="(max-width: 980px) 92vw, 54vw" width="1320" height="860" alt="หน้าเลือกโปรแกรมใน Abu Uninstaller แสดงรายการโปรแกรมที่ติดตั้งและแท็บถอน" />
+                <img class="shot" data-shot="1" src="assets/app-scan.webp" srcset="assets/app-scan-720.webp 720w, assets/app-scan.webp 1320w" sizes="(max-width: 980px) 92vw, 54vw" width="1320" height="860" loading="lazy" alt="หน้ารายละเอียดร่องรอย แสดงไฟล์ รีจิสทรี บริการ และงานตั้งเวลาที่พบ" />
+                <img class="shot" data-shot="2" src="assets/app-purge.webp" srcset="assets/app-purge-720.webp 720w, assets/app-purge.webp 1320w" sizes="(max-width: 980px) 92vw, 54vw" width="1320" height="860" loading="lazy" alt="หน้าถอนและเขียนทับ แสดงความคืบหน้าการลบและเขียนทับข้อมูล" />
+                <span class="app-scanline" aria-hidden="true"></span>
+                <span class="app-corner c1" aria-hidden="true"></span><span class="app-corner c2" aria-hidden="true"></span><span class="app-corner c3" aria-hidden="true"></span><span class="app-corner c4" aria-hidden="true"></span>
+              </div>
+              <div class="app-foot"><span id="appCaption">LIST / SELECT TARGET</span><span>SANDBOXED PREVIEW</span></div>
+            </div>
+            <div class="how-caption"><span>STEP 1</span><p id="howCaption">เริ่มจากรายการที่ติดตั้งอยู่ หรือไฟล์ .exe ที่ถอนไม่สมบูรณ์</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sect tools" id="tools" aria-labelledby="toolsTitle">
+    <div class="sect-in tools-head-wrap">
+      <header class="sect-head tools-head">
+        <p class="kicker" data-reveal><span></span> UTILITY / 6 MODES</p>
+        <h2 id="toolsTitle" data-reveal>ไม่ใช่แค่ถอน<br /><em>แต่จัดการทั้งเครื่อง</em></h2>
+        <p class="lead" data-reveal>เครื่องมือที่ใช้ได้แม้ไม่มีอะไรให้ถอน ตั้งแต่บริการ Windows ไปจนถึงพื้นที่ดิสก์ ทั้งหมดอยู่ในไฟล์เดียว</p>
+        <div class="tool-chips" data-reveal>
+          <span>13 PRESETS</span><span>35 TWEAKS</span><span>12 TARGETS</span>
+        </div>
+      </header>
+    </div>
+
+    <div class="tools-pin" id="toolsPin">
+      <div class="tools-track" id="toolsTrack">
+        <article class="tool-panel" data-tool="0">
+          <div class="tp-top"><span class="tp-num">01</span><span class="tp-tag">SERVICE PRESETS · 13</span></div>
+          <h3>บริการ Windows<br />เลือกชุดสำเร็จรูป</h3>
+          <p>จัดการบริการแบบเป็นชุด 13 preset ทั้ง manual, disabled และ auto ที่เลือกได้ในคลิกเดียว ไม่ต้องไล่เปิด services.msc เอง</p>
+          <div class="tp-viz viz-services" aria-hidden="true">
+            <div class="viz-bars"><i style="--h:.28"></i><i style="--h:.52"></i><i style="--h:.4"></i><i style="--h:.68"></i><i style="--h:.34"></i><i style="--h:.86"></i><i style="--h:.48"></i><i style="--h:.72"></i><i style="--h:.3"></i><i style="--h:.6"></i><i style="--h:.44"></i><i style="--h:.8"></i><i style="--h:.36"></i></div>
+            <div class="viz-cap"><span>PRESET 06 / ULTRA SLIM</span><b>13</b></div>
+          </div>
+          <span class="tp-foot">SERVICE CONTROL <i>/</i> REVERSIBLE</span>
+        </article>
+
+        <article class="tool-panel" data-tool="1">
+          <div class="tp-top"><span class="tp-num">02</span><span class="tp-tag">TWEAKS · 35</span></div>
+          <h3>ปรับ Windows<br />ให้เบาลง 35 จุด</h3>
+          <p>ตั้งแต่ Explorer, privacy, performance ไปจนถึง network โดยไม่ต้องเปิด regedit ทุกข้อตรวจสถานะจริงและย้อนกลับได้</p>
+          <div class="tp-viz viz-tweaks" aria-hidden="true">
+            <div class="viz-grid">
+              <i class="on"></i><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i>
+              <i class="on"></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i>
+              <i></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i></i>
+              <i class="on"></i><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i>
+              <i class="on"></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i>
+            </div>
+            <div class="viz-cap"><span>APPLIED / VISUAL · PRIVACY · POWER</span><b>35</b></div>
+          </div>
+          <span class="tp-foot">TWEAK ENGINE <i>/</i> APPLY + REVERT</span>
+        </article>
+
+        <article class="tool-panel" data-tool="2">
+          <div class="tp-top"><span class="tp-num">03</span><span class="tp-tag">DEEP CLEAN · 12</span></div>
+          <h3>ล้างไฟล์ขยะ<br />12 เป้าหมาย</h3>
+          <p>Temp, logs, thumbnails, update leftovers และ cache ของเบราว์เซอร์ โดยไม่แตะคุกกี้หรือรหัสผ่านที่บันทึกไว้</p>
+          <div class="tp-viz viz-clean" aria-hidden="true">
+            <div class="viz-dial">
+              <span class="dial-core"><b>12</b><small>TARGETS</small></span>
+              <i style="--a:0deg"></i><i style="--a:30deg"></i><i style="--a:60deg"></i><i style="--a:90deg"></i><i style="--a:120deg"></i><i style="--a:150deg"></i><i style="--a:180deg"></i><i style="--a:210deg"></i><i style="--a:240deg"></i><i style="--a:270deg"></i><i style="--a:300deg"></i><i style="--a:330deg"></i>
+            </div>
+            <div class="viz-cap"><span>SAFE LIST / NO COOKIES</span><b>12</b></div>
+          </div>
+          <span class="tp-foot">DEEP CLEANER <i>/</i> SCAN FIRST</span>
+        </article>
+
+        <article class="tool-panel" data-tool="3">
+          <div class="tp-top"><span class="tp-num">04</span><span class="tp-tag">UWP · BLOATWARE</span></div>
+          <h3>ถอนแอปติดเครื่อง<br />ที่ไม่เคยใช้</h3>
+          <p>สแกนและถอน UWP bloatware จาก Microsoft Store พร้อมตัวเลือก Deprovision และระบบป้องกันแพ็กเกจสำคัญของระบบ</p>
+          <div class="tp-viz viz-uwp" aria-hidden="true">
+            <div class="uwp-tiles"><i></i><i></i><i class="cut"></i><i></i><i></i><i class="cut"></i><i></i><i></i><i></i><i class="cut"></i><i></i><i></i></div>
+            <div class="viz-cap"><span>SYSTEM PACKAGES / PROTECTED</span><b>06</b></div>
+          </div>
+          <span class="tp-foot">BLOAT REMOVER <i>/</i> DEPROVISION</span>
+        </article>
+
+        <article class="tool-panel" data-tool="4">
+          <div class="tp-top"><span class="tp-num">05</span><span class="tp-tag">MEMORY · COMPACTOS</span></div>
+          <h3>คืน RAM<br />และบีบระบบ</h3>
+          <p>สั่ง Trim RAM working set, เปิดหรือปิด CompactOS, ล้าง WinSxS ด้วย DISM และ Flush DNS จากหน้าเดียว</p>
+          <div class="tp-viz viz-ram" aria-hidden="true">
+            <svg viewBox="0 0 420 110" preserveAspectRatio="none">
+              <path class="ram-grid" d="M0 28h420M0 55h420M0 82h420"/>
+              <path class="ram-wave" d="M0 82C28 82 34 48 62 48S96 74 124 74 158 32 186 32s34 40 62 40 34-18 62-18 34 20 62 20 28-10 48-10"/>
+              <path class="ram-fill" d="M0 110V82C28 82 34 48 62 48S96 74 124 74 158 32 186 32s34 40 62 40 34-18 62-18 34 20 62 20 28-10 48-10V110Z"/>
+            </svg>
+            <div class="viz-cap"><span>WORKING SET / TRIM</span><b>2</b></div>
+          </div>
+          <span class="tp-foot">SYSTEM BOOST <i>/</i> RESTORE POINT</span>
+        </article>
+
+        <article class="tool-panel" data-tool="5">
+          <div class="tp-top"><span class="tp-num">06</span><span class="tp-tag">STARTUP · PROCESSES</span></div>
+          <h3>ปิดของที่เปิด<br />พร้อม Windows</h3>
+          <p>ดู startup entry และ process ที่ทำงานอยู่ทั้งหมด ปิดได้จากที่เดียว พร้อมเตือนเมื่อต้องใช้สิทธิ์ Administrator</p>
+          <div class="tp-viz viz-start" aria-hidden="true">
+            <div class="start-rows">
+              <div class="start-row"><span>Updater</span><i class="track"><b style="width:72%"></b></i><em class="sw on"></em></div>
+              <div class="start-row"><span>CloudSync</span><i class="track"><b style="width:48%"></b></i><em class="sw"></em></div>
+              <div class="start-row"><span>Launcher</span><i class="track"><b style="width:34%"></b></i><em class="sw on"></em></div>
+            </div>
+            <div class="viz-cap"><span>STARTUP APPROVED / AUTO</span><b>03</b></div>
+          </div>
+          <span class="tp-foot">PROCESS MANAGER <i>/</i> END TASK</span>
+        </article>
+
+        <article class="tool-panel tool-end">
+          <div class="tp-top"><span class="tp-num">END</span><span class="tp-tag">ONE FILE / ZERO INSTALL</span></div>
+          <h3>ทุกเครื่องมือ<br />อยู่ในที่เดียว</h3>
+          <p>ไม่ต้องติดตั้งตัวช่วยเพิ่ม ไม่ต้องมี subscription และไม่มีโฆษณาคั่น เปิดแล้วใช้ได้ทันที</p>
+          <a class="btn btn-primary" href="download/AbuUninstaller-Setup-2.2.0.exe" download><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg><span>ดาวน์โหลด v2.2.0</span></a>
+          <span class="tp-foot">13 / 35 / 12 <i>/</i> ALL INCLUDED</span>
+        </article>
+      </div>
+
+      <div class="tools-ui">
+        <div class="tools-progress"><i id="toolsBar"></i></div>
+        <div class="tools-actions">
+          <span class="tools-hint"><b id="toolsIndex">01</b> / 06</span>
+          <div class="tools-btns">
+            <button type="button" id="toolPrev" aria-label="ก่อนหน้า"><svg aria-hidden="true"><use href="#i-chev"/></svg></button>
+            <button type="button" id="toolNext" aria-label="ถัดไป"><svg aria-hidden="true"><use href="#i-chev"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sect-in">
+      <p class="tool-warning" data-reveal><svg aria-hidden="true"><use href="#i-shield"/></svg><span><b>หมายเหตุ:</b> tweak บางรายการแก้ค่าระบบ ต้องรันแบบ Administrator และแนะนำให้สร้าง Restore Point ก่อนทุกครั้ง <a href="#safety">ดูมาตรการความปลอดภัย</a></span></p>
+    </div>
+  </section>
+
+  <section class="sect shred" id="shred" aria-labelledby="shredTitle">
+    <div class="shred-pin" id="shredPin">
+      <div class="sect-in shred-grid">
+        <div class="shred-copy">
+          <p class="kicker"><span></span> THE PEAK / 3-PASS OVERWRITE</p>
+          <h2 id="shredTitle">ลบแล้ว<br /><em>กู้คืนไม่ได้</em></h2>
+          <p class="lead">ก่อนคืนพื้นที่ Abu เขียนทับข้อมูลที่เลือกสามรอบ 0x00, 0xFF และข้อมูลสุ่ม เพื่อให้ไฟล์เดิมถูกแทนที่จริง ไม่ใช่แค่ลบชื่อออกจากตาราง</p>
+          <ol class="pass-list">
+            <li data-pass="1"><span>PASS 01</span><b>0x00</b><p>เขียนทับด้วยศูนย์</p></li>
+            <li data-pass="2"><span>PASS 02</span><b>0xFF</b><p>เขียนทับด้วยหนึ่ง</p></li>
+            <li data-pass="3"><span>PASS 03</span><b>RANDOM</b><p>เขียนทับด้วยข้อมูลสุ่ม</p></li>
+          </ol>
+          <p class="shred-note"><svg aria-hidden="true"><use href="#i-shield"/></svg> บน HDD การเขียนทับช่วยลดโอกาสกู้คืนได้จริง ส่วน SSD มี wear leveling และพื้นที่สำรองที่แอปเข้าถึงไม่ได้ จึงยืนยันผลได้ไม่เท่ากัน</p>
+        </div>
+        <div class="shred-stage" id="shredStage">
+          <div class="shred-top"><span>OVERWRITE FIELD</span><em>3 PASSES / SECTOR</em></div>
+          <canvas id="shredCanvas" aria-hidden="true"></canvas>
+          <div class="shred-fallback" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="shred-hud" aria-hidden="true"><span id="shredState">WRITING 0x00</span><b id="shredPct">00%</b></div>
+          <div class="shred-scale" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sect safety" id="safety" aria-labelledby="safetyTitle">
+    <div class="sect-in">
+      <header class="sect-head safety-head">
+        <p class="kicker" data-reveal><span></span> SAFETY PROTOCOL</p>
+        <h2 id="safetyTitle" data-reveal>กล้าลบ<br /><em>เพราะถอยกลับได้</em></h2>
+        <p class="lead" data-reveal>การลบที่ดีต้องมีทางกลับ ทุกการเปลี่ยนแปลงสำคัญจึงมีจุดยืนของตัวเองก่อนลงมือ</p>
+      </header>
+      <div class="safety-grid">
+        <article class="safe-item" data-reveal>
+          <span class="safe-letter">A</span>
+          <span class="safe-ico"><svg aria-hidden="true"><use href="#i-eye"/></svg></span>
+          <h3>Dry run</h3>
+          <p>สแกนและแสดงทุกอย่างที่จะถูกลบก่อนลงมือ ไม่มีการแก้ไขใด ๆ จนกว่าคุณจะยืนยัน</p>
+          <span class="safe-tag">PREVIEW ONLY</span>
+        </article>
+        <article class="safe-item" data-reveal>
+          <span class="safe-letter">B</span>
+          <span class="safe-ico"><svg aria-hidden="true"><use href="#i-rotate"/></svg></span>
+          <h3>Restore point</h3>
+          <p>สร้างจุดคืนค่าระบบก่อนแก้รีจิสทรีหรือบริการ เพื่อให้ย้อนกลับได้หากมีอะไรผิดพลาด</p>
+          <span class="safe-tag">SYSTEM SNAPSHOT</span>
+        </article>
+        <article class="safe-item" data-reveal>
+          <span class="safe-letter">C</span>
+          <span class="safe-ico"><svg aria-hidden="true"><use href="#i-trash"/></svg></span>
+          <h3>Recycle Bin</h3>
+          <p>ไฟล์ที่ลบผ่านตัวถอนจะถูกย้ายลงถังขยะก่อน เว้นแต่คุณเลือกเขียนทับถาวร</p>
+          <span class="safe-tag">RECOVERABLE</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sect download" id="download" aria-labelledby="dlTitle">
+    <div class="sect-in">
+      <div class="dl-panel" data-reveal>
+        <span class="dl-glow" aria-hidden="true"></span>
+        <div class="dl-copy">
+          <p class="kicker"><span></span> READY / v2.2.0</p>
+          <h2 id="dlTitle">พร้อมล้างเครื่อง<br /><em>ให้สะอาดจริง</em></h2>
+          <p class="lead">ไฟล์เดียวจบ ทั้งสแกน ตรวจ ถอน และเขียนทับ ไม่ต้องติดตั้งตัวช่วยเพิ่ม</p>
+          <div class="dl-actions">
+            <a class="btn btn-primary btn-lg magnetic" href="download/AbuUninstaller-Setup-2.2.0.exe" download>
+              <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>
+              <span>ดาวน์โหลด Setup</span>
+              <em class="btn-meta">4.01 MB</em>
             </a>
+            <a class="btn btn-ghost" href="download/AbuUninstaller-Portable.exe" download>Portable</a>
           </div>
-          <div class="row" style="margin-top:10px">
-            <a class="btn btn-ghost btn-sm" href="download/AbuUninstaller-Portable.exe" download>แบบพกพา (ไม่สร้างทางลัด)</a>
-            <a class="btn btn-ghost btn-sm" href="#changelog">ประวัติการอัปเดต</a>
-            <a class="btn btn-ghost btn-sm" href="#faq">คำถามที่พบบ่อย</a>
-          </div>
-          <p class="small">ไฟล์ไม่ได้เซ็นชื่อดิจิทัล — Windows อาจขึ้น SmartScreen ให้กด More info → Run anyway</p>
+          <p class="dl-small">Windows 10/11 · 64-bit · ต้องมี WebView2 Runtime · ฟรี ไม่มีโฆษณา</p>
         </div>
-        <aside class="filebox">
-          <div class="top"><span class="ico"><img src="icon.png" alt="ABU Uninstaller" width="24" height="24" /></span>
-            <span class="name">AbuUninstaller-Setup-2.2.0.exe<span>WINDOWS EXECUTABLE</span></span></div>
+        <aside class="file-card" aria-label="ข้อมูลไฟล์ดาวน์โหลด">
+          <div class="file-top">
+            <span class="file-ico"><svg aria-hidden="true"><use href="#i-file"/></svg></span>
+            <div><b>AbuUninstaller-Setup-2.2.0.exe</b><span>Windows installer · 64-bit</span></div>
+            <em>v2.2.0</em>
+          </div>
           <dl>
-            <dt>VERSION</dt><dd>2.2.0</dd>
-            <dt>SIZE</dt><dd>4.01 MB (4,007,936 B)</dd>
-            <dt>PLATFORM</dt><dd>Windows 10 / 11 · x64</dd>
-            <dt>RUNTIME</dt><dd>WebView2 (มีใน Win 11)</dd>
-            <dt>LICENSE</dt><dd>ฟรี</dd>
+            <div><dt>VERSION</dt><dd>2.2.0</dd></div>
+            <div><dt>RELEASED</dt><dd>2026-12-04</dd></div>
+            <div><dt>SIZE</dt><dd>4.01 MB <span>(4,007,936 B)</span></dd></div>
+            <div><dt>RUNTIME</dt><dd>WebView2</dd></div>
           </dl>
-          <div class="hash"><span class="eyebrow" style="font-size:9px">SHA-256</span>
-            <code id="dlSha256">62005007ECC2AB9204DC053879ABF3DB4FB36E8B7CE97202A97CAD32138A49BB</code></div>
+          <div class="file-hash">
+            <span>SHA-256</span>
+            <code id="shaText">62005007ECC2AB9204DC053879ABF3DB4FB36E8B7CE97202A97CAD32138A49BB</code>
+            <button type="button" class="copy-btn" id="copySha" aria-label="คัดลอกค่า SHA-256"><svg aria-hidden="true"><use href="#i-copy"/></svg><span>คัดลอก</span></button>
+          </div>
+          <p class="file-note"><svg aria-hidden="true"><use href="#i-shield"/></svg> ถ้า SmartScreen ขึ้นเตือน ให้กด More info แล้ว Run anyway ไฟล์นี้ไม่ได้เซ็นด้วยใบรับรองเชิงพาณิชย์</p>
+          <a class="file-log" href="#changelog" data-changelog-open aria-haspopup="dialog" aria-controls="changelogDialog">ดู changelog ทั้งหมด <svg aria-hidden="true"><use href="#i-external"/></svg></a>
         </aside>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="sect" id="changelog">
-  <div class="wrap">
-    <div class="head will"><span class="idx">LOG</span><div><h2>ประวัติการอัปเดต (Changelog)</h2><p>รายการเปลี่ยนแปลงทุกเวอร์ชันตามลำดับล่าสุด</p></div></div>
-    <div class="changelog">
-      <article class="cl-entry will">
-        <div class="cl-head"><h3>v2.2.0</h3><time datetime="2026-12-04">2026-12-04</time></div>
-        <ul>
-          <li>เพิ่มแถบลากปรับขนาดความกว้าง Sidebar (<code>.rail-resizer</code>) ใช้ได้ทุกแท็บ พร้อมจดจำค่าความกว้างใน <code>localStorage</code> และดับเบิลคลิกเพื่อรีเซ็ต</li>
-          <li>เพิ่มระบบแจ้งเตือน Popup อัปเดตอัตโนมัติเมื่อเปิดแอปและพบเวอร์ชันใหม่ พร้อมแสดง Changelog</li>
-          <li>เพิ่มปุ่มดาวน์โหลดและติดตั้งอัปเดตในตัวแอป (<code>DOWNLOAD &amp; INSTALL</code>) ผ่าน WinHTTP HTTPS พร้อมหลอด Progress สด ตรวจ PE Header และค่า <code>SHA-256</code> แล้วติดตั้งทับตัวเองและรีสตาร์ทอัตโนมัติ (รองรับทั้งโหมด Installed และ Portable)</li>
-          <li>ปรับแต่ง Scrollbar ทั้งแนวตั้งและแนวนอนในแท็บ Processes (<code>.pt-body</code>) และหน้าต่างย่อยให้สวยงามกลมกลืนกับแท็บอื่นทั้งในโหมดมืดและโหมดสว่าง</li>
-        </ul>
-      </article>
-      <article class="cl-entry will">
-        <div class="cl-head"><h3>v2.1.1</h3><time datetime="2026-12-04">2026-12-04</time></div>
-        <ul>
-          <li>เพิ่มการดึงไอคอนจริง 32×32 RGBA ของโปรแกรมบน Windows ด้วย Win32 API (<code>ExtractIconExW</code>, <code>SHGetFileInfoW</code>, <code>GetDIBits</code>) แสดงด้านหน้ารายการในแท็บ Uninstall, ส่วนหัวโปรแกรมที่เลือก, Startup Manager และ Process Manager</li>
-          <li>เพิ่ม Favicon (<code>favicon.ico</code>) และไอคอนแอปจริงบนหน้าเว็บไซต์และกล่องดาวน์โหลด</li>
-        </ul>
-      </article>
-      <article class="cl-entry will">
-        <div class="cl-head"><h3>v2.1.0</h3><time datetime="2026-12-03">2026-12-03</time></div>
-        <ul>
-          <li>ขยายแท็บ Utility เป็นชุดปรับแต่งให้ Windows เบาลงครบ 5 โหมด: Service Presets (เพิ่มเป็น 13 ชุด รวมถึง Ultra Slim Windows, Bloat &amp; Background, Gaming Low Latency, Touch/Sensors, Hyper-V Guest, Network Lean)</li>
-          <li>เพิ่มหน้า Windows Debloat &amp; Tweaks 35 รายการ แยกหมวด Visual, Privacy, Performance, Power, Storage, Network และ Scheduled Tasks ตรวจสถานะจริงและกด Apply หรือ Revert คืนค่าได้ทุกข้อ</li>
-          <li>เพิ่มหน้า Deep System Cleaner สแกนและล้างไฟล์ขยะ 12 จุด (User/System Temp, Windows Update/DO Cache, Browser Disk/GPU Caches โดยไม่แตะคุกกี้หรือรหัสผ่าน, DirectX/GPU Shader Caches, Crash Dumps, Logs และ Recycle Bin)</li>
-          <li>เพิ่มหน้า UWP Bloatware Remover สแกนและถอนแอปติดเครื่องจาก Microsoft Store พร้อมตัวเลือก Deprovision และระบบป้องกันแพ็กเกจสำคัญของระบบอัตโนมัติ</li>
-          <li>เพิ่มหน้า RAM &amp; System Boost สำหรับสั่ง Trim RAM Working Set สด, เปิด/ปิด CompactOS บีบอัดไฟล์ระบบ, ล้าง WinSxS ด้วย DISM, Flush DNS, Reset Winsock, Restart Explorer และสร้างจุด Restore Point</li>
-          <li>เพิ่มคำสั่ง Headless CLI: <code>--cli tweaks</code>, <code>--cli clean</code>, <code>--cli ram</code>, <code>--cli bloat</code></li>
-        </ul>
-      </article>
-      <article class="cl-entry will">
-        <div class="cl-head"><h3>v2.0.1</h3><time datetime="2026-12-03">2026-12-03</time></div>
-        <ul>
-          <li>แก้ปัญหารายการโปรแกรมที่ถอนเสร็จแล้วยังค้างอยู่ในแถบด้านซ้ายจนกว่าจะกดรีเฟรชเอง และแก้ไขการตรวจสอบร่องรอยหลังการลบ (<code>verify_app</code>)</li>
-          <li>เพิ่มแท็บ Startup Manager จัดการโปรแกรมเปิดพร้อม Windows ผ่าน <code>StartupApproved</code></li>
-          <li>เพิ่มโหมด Batch Uninstall เลือกถอนหลายโปรแกรมต่อเนื่องในคิวเดียว</li>
-          <li>เพิ่มตัวกรอง Scope/Trace, ปุ่มเปิดโฟลเดอร์และคัดลอกพาธรายร่องรอย, ปุ่ม Delete All Ghosts, ปุ่มกระโดดเปิดคีย์ใน Regedit, การส่งออกรายการโปรแกรมเป็นไฟล์ CSV และการนำทางด้วยคีย์บอร์ด</li>
-          <li>เพิ่มคำสั่ง Headless CLI: <code>--cli startup</code> และ <code>--cli ghosts</code></li>
-        </ul>
-      </article>
+  <section class="sect changelog-sect" id="changelog" aria-labelledby="clBandTitle">
+    <div class="sect-in">
+      <div class="cl-band" data-reveal>
+        <div class="cl-band-copy">
+          <p class="kicker"><span></span> RELEASE LOG</p>
+          <h2 id="clBandTitle">ทุกเวอร์ชัน<br /><em>เขียนไว้ตรงนี้</em></h2>
+          <p>ประวัติการเปลี่ยนแปลงทั้งหมด ตั้งแต่รุ่นแรกจนถึง 2.2.0 ไม่มีอะไรถูกซ่อน</p>
+          <div class="cl-band-meta">
+            <span class="cl-pill" id="clLatest">ล่าสุด v2.2.0</span>
+            <span class="cl-pill" id="clReleases">4 releases</span>
+            <time datetime="2026-12-04">อัปเดตล่าสุด 2026-12-04</time>
+          </div>
+        </div>
+        <div class="cl-band-act">
+          <button class="btn btn-primary" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="changelogDialog">เปิด Changelog <svg aria-hidden="true"><use href="#i-external"/></svg></button>
+          <span class="cl-band-hint">กด <kbd>C</kbd> เปิดได้ทุกเมื่อ</span>
+        </div>
+      </div>
+
+      <div class="changelog">
+        <article class="cl-entry">
+          <div class="cl-head"><h3>v2.2.0</h3><time datetime="2026-12-04">2026-12-04</time></div>
+          <ul>
+            <li>เพิ่มแถบลากปรับขนาดความกว้าง Sidebar (<code>.rail-resizer</code>) ใช้ได้ทุกแท็บ พร้อมจดจำค่าความกว้างใน <code>localStorage</code> และดับเบิลคลิกเพื่อรีเซ็ต</li>
+            <li>เพิ่มระบบแจ้งเตือน Popup อัปเดตอัตโนมัติเมื่อเปิดแอปและพบเวอร์ชันใหม่ พร้อมแสดง Changelog</li>
+            <li>เพิ่มปุ่มดาวน์โหลดและติดตั้งอัปเดตในตัวแอป (<code>DOWNLOAD &amp; INSTALL</code>) ผ่าน WinHTTP HTTPS พร้อมหลอด Progress สด ตรวจ PE Header และค่า <code>SHA-256</code> แล้วติดตั้งทับตัวเองและรีสตาร์ทอัตโนมัติ (รองรับทั้งโหมด Installed และ Portable)</li>
+            <li>ปรับแต่ง Scrollbar ทั้งแนวตั้งและแนวนอนในแท็บ Processes (<code>.pt-body</code>) และหน้าต่างย่อยให้สวยงามกลมกลืนกับแท็บอื่นทั้งในโหมดมืดและโหมดสว่าง</li>
+          </ul>
+        </article>
+        <article class="cl-entry">
+          <div class="cl-head"><h3>v2.1.1</h3><time datetime="2026-12-04">2026-12-04</time></div>
+          <ul>
+            <li>เพิ่มการดึงไอคอนจริง 32×32 RGBA ของโปรแกรมบน Windows ด้วย Win32 API (<code>ExtractIconExW</code>, <code>SHGetFileInfoW</code>, <code>GetDIBits</code>) แสดงด้านหน้ารายการในแท็บ Uninstall, ส่วนหัวโปรแกรมที่เลือก, Startup Manager และ Process Manager</li>
+            <li>เพิ่ม Favicon (<code>favicon.ico</code>) และไอคอนแอปจริงบนหน้าเว็บไซต์และกล่องดาวน์โหลด</li>
+          </ul>
+        </article>
+        <article class="cl-entry">
+          <div class="cl-head"><h3>v2.1.0</h3><time datetime="2026-12-03">2026-12-03</time></div>
+          <ul>
+            <li>ขยายแท็บ Utility เป็นชุดปรับแต่งให้ Windows เบาลงครบ 5 โหมด: Service Presets (เพิ่มเป็น 13 ชุด รวมถึง Ultra Slim Windows, Bloat &amp; Background, Gaming Low Latency, Touch/Sensors, Hyper-V Guest, Network Lean)</li>
+            <li>เพิ่มหน้า Windows Debloat &amp; Tweaks 35 รายการ แยกหมวด Visual, Privacy, Performance, Power, Storage, Network และ Scheduled Tasks ตรวจสถานะจริงและกด Apply หรือ Revert คืนค่าได้ทุกข้อ</li>
+            <li>เพิ่มหน้า Deep System Cleaner สแกนและล้างไฟล์ขยะ 12 จุด (User/System Temp, Windows Update/DO Cache, Browser Disk/GPU Caches โดยไม่แตะคุกกี้หรือรหัสผ่าน, DirectX/GPU Shader Caches, Crash Dumps, Logs และ Recycle Bin)</li>
+            <li>เพิ่มหน้า UWP Bloatware Remover สแกนและถอนแอปติดเครื่องจาก Microsoft Store พร้อมตัวเลือก Deprovision และระบบป้องกันแพ็กเกจสำคัญของระบบอัตโนมัติ</li>
+            <li>เพิ่มหน้า RAM &amp; System Boost สำหรับสั่ง Trim RAM Working Set สด, เปิด/ปิด CompactOS บีบอัดไฟล์ระบบ, ล้าง WinSxS ด้วย DISM, Flush DNS, Reset Winsock, Restart Explorer และสร้างจุด Restore Point</li>
+            <li>เพิ่มคำสั่ง Headless CLI: <code>--cli tweaks</code>, <code>--cli clean</code>, <code>--cli ram</code>, <code>--cli bloat</code></li>
+          </ul>
+        </article>
+        <article class="cl-entry">
+          <div class="cl-head"><h3>v2.0.1</h3><time datetime="2026-12-03">2026-12-03</time></div>
+          <ul>
+            <li>แก้ปัญหารายการโปรแกรมที่ถอนเสร็จแล้วยังค้างอยู่ในแถบด้านซ้ายจนกว่าจะกดรีเฟรชเอง และแก้ไขการตรวจสอบร่องรอยหลังการลบ (<code>verify_app</code>)</li>
+            <li>เพิ่มแท็บ Startup Manager จัดการโปรแกรมเปิดพร้อม Windows ผ่าน <code>StartupApproved</code></li>
+            <li>เพิ่มโหมด Batch Uninstall เลือกถอนหลายโปรแกรมต่อเนื่องในคิวเดียว</li>
+            <li>เพิ่มตัวกรอง Scope/Trace, ปุ่มเปิดโฟลเดอร์และคัดลอกพาธรายร่องรอย, ปุ่ม Delete All Ghosts, ปุ่มกระโดดเปิดคีย์ใน Regedit, การส่งออกรายการโปรแกรมเป็นไฟล์ CSV และการนำทางด้วยคีย์บอร์ด</li>
+            <li>เพิ่มคำสั่ง Headless CLI: <code>--cli startup</code> และ <code>--cli ghosts</code></li>
+          </ul>
+        </article>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="sect" id="faq">
-  <div class="wrap">
-    <div class="head will"><span class="idx">04</span><div><h2>คำถามที่พบบ่อย</h2></div></div>
-    <div class="faq">
-      <details class="will"><summary>ต้องติดตั้งก่อนใช้ไหม?</summary><p>ไม่ต้อง ตัวโปรแกรมเป็นไฟล์เดียว รันได้เลย ตัว Setup แค่คัดลอกไฟล์และสร้างทางลัดใน Start Menu กับ Desktop ให้ ถ้าไม่อยากให้มีอะไหล่ในเครื่อง ใช้ไฟล์ Portable</p></details>
-      <details class="will"><summary>ต่างจากการถอนผ่าน Settings &gt; Apps อย่างไร?</summary><p>Settings จะเรียกตัวถอนของผู้ผลิต ซึ่งมักลบแค่โฟลเดอร์หลักและคีย์ของตัวเอง ส่วน ABU Uninstaller สแกนร่องรอยเองทั้งเครื่อง ทั้ง orphan keys, บริการ, งานตั้งเวลา และ shortcut ที่ค้างอยู่ และเขียนทับไฟล์ก่อนลบ</p></details>
-      <details class="will"><summary>ต้องสิทธิ์ผู้ดูแลระบบไหม?</summary><p>บางขั้นตอนต้องใช้ เช่น การลบรีจิสทรีใน HKLM บริการ และโฟลเดอร์ใน Program Files โปรแกรมจะขอ elevate เองตอนเปิด ถ้าไม่ได้ให้สิทธิ์ จะยังสแกนและลบส่วนของผู้ใช้ได้ แต่บางรายการจะขึ้นว่าถูกล็อก</p></details>
-      <details class="will"><summary>ข้อมูลที่เขียนทับแล้วกู้คืนได้ไหม?</summary><p>บนฮาร์ดดิสก์แบบจานหมุน การกู้คืนทำได้ยากมากหลังเขียนทับครบ 3 รอบ แต่บน SSD ที่มี wear levelling ตัวไดรฟ์อาจย้ายบล็อกเอง จึงยืนยันไม่ได้ 100% — เราเลือกบอกตรง ๆ ตรงนี้</p></details>
-      <details class="will"><summary>กลัวลบเกิน ต้องทำอย่างไร?</summary><p>เปิด Dry run ก่อน ระบบจะแสดงรายการทั้งหมดพร้อมขนาดโดยไม่แตะไฟล์จริง หรือเลือกโหมดย้ายลงถังรีไซเคิลแทนการเขียนทับ เพื่อให้มีโอกาสกู้คืนไฟล์หากพลาด</p></details>
+  <section class="sect faq-sect" id="faq" aria-labelledby="faqTitle">
+    <div class="sect-in">
+      <header class="sect-head faq-head">
+        <p class="kicker" data-reveal><span></span> BEFORE YOU ASK</p>
+        <h2 id="faqTitle" data-reveal>คำถาม<br /><em>ที่พบบ่อย</em></h2>
+      </header>
+      <div class="faq">
+        <details data-reveal><summary>ต้องติดตั้งก่อนใช้ไหม?</summary><p>ไม่ต้อง ตัวโปรแกรมเป็นไฟล์เดียว รันได้เลย ตัว Setup แค่คัดลอกไฟล์และสร้างทางลัดใน Start Menu กับ Desktop ให้ ถ้าไม่อยากให้มีอะไหล่ในเครื่อง ใช้ไฟล์ Portable</p></details>
+        <details data-reveal><summary>ต่างจากการถอนผ่าน Settings &gt; Apps อย่างไร?</summary><p>Settings จะเรียกตัวถอนของผู้ผลิต ซึ่งมักลบแค่โฟลเดอร์หลักและคีย์ของตัวเอง ส่วน ABU Uninstaller สแกนร่องรอยเองทั้งเครื่อง ทั้ง orphan keys, บริการ, งานตั้งเวลา และ shortcut ที่ค้างอยู่ และเขียนทับไฟล์ก่อนลบ</p></details>
+        <details data-reveal><summary>ต้องสิทธิ์ผู้ดูแลระบบไหม?</summary><p>บางขั้นตอนต้องใช้ เช่น การลบรีจิสทรีใน HKLM บริการ และโฟลเดอร์ใน Program Files โปรแกรมจะขอ elevate เองตอนเปิด ถ้าไม่ได้ให้สิทธิ์ จะยังสแกนและลบส่วนของผู้ใช้ได้ แต่บางรายการจะขึ้นว่าถูกล็อก</p></details>
+        <details data-reveal><summary>ข้อมูลที่เขียนทับแล้วกู้คืนได้ไหม?</summary><p>บนฮาร์ดดิสก์แบบจานหมุน การกู้คืนทำได้ยากมากหลังเขียนทับครบ 3 รอบ แต่บน SSD ที่มี wear levelling ตัวไดรฟ์อาจย้ายบล็อกเอง จึงยืนยันไม่ได้ 100% แต่เราเลือกบอกตรง ๆ ตรงนี้</p></details>
+        <details data-reveal><summary>กลัวลบเกิน ต้องทำอย่างไร?</summary><p>เปิด Dry run ก่อน ระบบจะแสดงรายการทั้งหมดพร้อมขนาดโดยไม่แตะไฟล์จริง หรือเลือกโหมดย้ายลงถังรีไซเคิลแทนการเขียนทับ เพื่อให้มีโอกาสกู้คืนไฟล์หากพลาด</p></details>
+      </div>
     </div>
-  </div>
-</section>
-
+  </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <div class="m">ABU UNINSTALLER · v2.2.0 · RUST + TAURI 2<br/>© 2026 — เขียนขึ้นเพื่อลบของที่คนอื่นลืมลบ</div>
-    <div class="links"><a href="#targets">เก็บอะไรบ้าง</a><a href="#how">ลำดับการทำงาน</a><a href="#tools">Services &amp; Utility</a><a href="#download">ดาวน์โหลด</a><a href="#changelog">Changelog</a><a href="#faq">FAQ</a></div>
+<footer class="site-foot">
+  <div class="sect-in">
+    <div class="foot-top">
+      <a class="brand foot-brand" href="#top" aria-label="กลับขึ้นด้านบน">
+        <span class="brand-mark"><img src="icon.png" width="24" height="24" alt="" /></span>
+        <span class="brand-type"><b>ABU</b><small>UNINSTALLER</small></span>
+      </a>
+      <p class="foot-line">เขียนขึ้นเพื่อลบของที่คนอื่นลืมลบ</p>
+      <a class="foot-top-link" href="#top">กลับขึ้นด้านบน <span aria-hidden="true">↑</span></a>
+    </div>
+    <div class="foot-word" aria-hidden="true">ABU<span>.</span></div>
+    <div class="foot-bottom">
+      <p>ABU UNINSTALLER · v2.2.0 · RUST + TAURI 2<br />© 2026 · ฟรี ไม่มีโฆษณา</p>
+      <nav class="foot-links" aria-label="ลิงก์ท้ายเว็บ">
+        <a href="#targets">เก็บอะไรบ้าง</a>
+        <a href="#how">ลำดับการทำงาน</a>
+        <a href="#tools">Utility</a>
+        <a href="#download">ดาวน์โหลด</a>
+        <a href="#changelog" data-changelog-open aria-haspopup="dialog" aria-controls="changelogDialog">Changelog</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </div>
   </div>
 </footer>
 
+<dialog class="cl-modal" id="changelogDialog" aria-labelledby="clTitle">
+  <div class="cl-panel">
+    <header class="cl-top">
+      <div>
+        <p class="kicker"><span></span> CHANGELOG / ABU UNINSTALLER</p>
+        <h2 id="clTitle">ประวัติการอัปเดต</h2>
+      </div>
+      <button class="cl-x" type="button" data-changelog-close aria-label="ปิด Changelog">
+        <svg aria-hidden="true"><use href="#i-x"/></svg>
+      </button>
+    </header>
+    <div class="cl-body" id="clBody" tabindex="0" role="region" aria-label="รายการการอัปเดตทั้งหมด"></div>
+    <footer class="cl-foot">
+      <p>ABU UNINSTALLER · <span id="clCount">4</span> RELEASES</p>
+      <div class="cl-foot-act">
+        <a class="btn btn-ghost btn-sm" href="download/AbuUninstaller-Setup-2.2.0.exe" download>ดาวน์โหลด v2.2.0</a>
+        <button class="btn btn-primary btn-sm" type="button" data-changelog-close>ปิด</button>
+      </div>
+    </footer>
+  </div>
+</dialog>
+
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
-<script src="vendor/SplitText.min.js"></script>
 <script src="vendor/DrawSVGPlugin.min.js"></script>
+<script src="js/changelog.js"></script>
 <script src="js/main.js"></script>
+<script type="module" src="js/hero-scene.js"></script>
+<script type="module" src="js/shred-scene.js"></script>
 </body>
 </html>

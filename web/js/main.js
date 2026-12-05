@@ -1,265 +1,641 @@
+/* Abu Uninstaller · landing page behaviour
+   GSAP + ScrollTrigger orchestration. Everything degrades to readable HTML. */
 (function () {
-  'use strict';
+  "use strict";
 
-  if (!window.gsap) { document.documentElement.classList.add('no-anim'); return; }
-  gsap.registerPlugin(ScrollTrigger);
-  if (window.SplitText) { gsap.registerPlugin(SplitText); }
-  if (window.DrawSVGPlugin) { gsap.registerPlugin(DrawSVGPlugin); }
+  var doc = document.documentElement;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  var hasGsap = typeof window.gsap !== "undefined";
+  var hasST = hasGsap && typeof window.ScrollTrigger !== "undefined";
 
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* If either library failed to load, unhide every reveal target immediately. */
+  if (!hasGsap || !hasST) doc.classList.add("no-anim");
 
-  /* ---------- watchdog: never leave the page blank ----------
-     If the animation engine never gets a frame (background tab, headless
-     capture, a plugin failure) the hero would stay transparent forever.
-     After 2.4s, check whether anything actually moved and fall back to a
-     fully visible static page. Registered before any animation work so a
-     later exception cannot skip it. */
-  setTimeout(function () {
-    var probe = document.querySelector('.hero h1 .l1');
-    if (!probe) { return; }
-    if (parseFloat(getComputedStyle(probe).opacity) > 0.35) { return; }
-    document.documentElement.classList.add('no-anim');
-    if (window.ScrollTrigger) { try { ScrollTrigger.refresh(); } catch (e) {} }
-  }, 2400);
-
-  /* ---------- sticky nav ---------- */
-  var nav = document.getElementById('nav');
-  var onScroll = function () {
-    if (window.scrollY > 8) { nav.classList.add('is-stuck'); }
-    else { nav.classList.remove('is-stuck'); }
-  };
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-
-  /* ---------- hero reveal ---------- */
-  var heroItems = [].slice.call(document.querySelectorAll('.hero .will'));
-  var h1lines = [].slice.call(document.querySelectorAll('.hero h1 .split'));
-  if (reduce) {
-    gsap.set(heroItems, { opacity: 1, y: 0 });
-  } else {
-    gsap.set(h1lines, { yPercent: 110, opacity: 0 });
-    gsap.set(heroItems, { opacity: 0, y: 24 });
-    var intro = gsap.timeline({ defaults: { ease: 'power3.out' }, delay: 0.15 });
-    intro.to(h1lines, { yPercent: 0, opacity: 1, duration: 1.05, stagger: 0.11 })
-         .to(heroItems, { opacity: 1, y: 0, duration: 0.8, stagger: 0.09 }, '-=0.62');
+  if (hasST) {
+    gsap.registerPlugin(ScrollTrigger);
+    if (window.DrawSVGPlugin) gsap.registerPlugin(window.DrawSVGPlugin);
+    ScrollTrigger.config({ ignoreMobileResize: true });
   }
 
-  /* ---------- terminal demo ---------- */
-  var log = document.getElementById('log');
-  var barFill = document.getElementById('barFill');
-  var barPct = document.getElementById('barPct');
-  var barLabel = document.getElementById('barLabel');
-  var stepEl = document.getElementById('termStep');
-  var mTraces = document.getElementById('mTraces');
-  var mFreed = document.getElementById('mFreed');
-  var mFiles = document.getElementById('mFiles');
-  var mLeft = document.getElementById('mLeft');
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function clamp(n, a, b) { return Math.min(b, Math.max(a, n)); }
+  function pad(n) { return String(n).length < 2 ? "0" + n : String(n); }
+  function fmt(n) { return Math.round(n).toLocaleString("en-US"); }
 
-  var script = [
-    { t: 'scan', c: 'dim',  m: 'HKLM\\SOFTWARE\\...\\Uninstall  ·  2 341 keys' },
-    { t: 'hit',  c: 'ok',   m: 'Adobe Illustrator 2025  ·  16 traces' },
-    { t: 'kill', c: 'warn', m: 'Illustrator.exe (pid 11284) terminated' },
-    { t: 'wipe', c: 'ok',   m: '3 passes  ·  0x00 > 0xFF > random' },
-    { t: 'reg',  c: 'ok',   m: 'HKLM\\SOFTWARE\\Adobe\\Illustrator\\29.0 removed' },
-    { t: 'svc',  c: 'ok',   m: 'AdobeGenuineMonitor  ·  stopped + deleted' },
-    { t: 'task', c: 'ok',   m: '\\Adobe\\Acrobat Update Task deleted' },
-    { t: 'done', c: 'ok',   m: '16 traces purged  ·  11.4 GB freed' }
-  ];
+  /* ---------------------------------------------------------------
+     boot counter
+  --------------------------------------------------------------- */
+  var boot = $("#boot");
+  var bootPct = $("#bootPct");
+  var introPlayed = false;
 
-  var steps = [
-    'wiping C:\\Program Files\\Adobe\\Adobe Illustrator 2025\\Plug-ins',
-    'wiping C:\\ProgramData\\Adobe\\Illustrator_29',
-    'wiping C:\\Users\\ibnus\\AppData\\Roaming\\Adobe\\Illustrator',
-    'rewriting HKLM\\SOFTWARE\\Adobe\\Illustrator\\29.0',
-    'deleting service AdobeGenuineMonitor',
-    'deleting task \\Adobe\\Acrobat Update Task',
-    'finalising  ·  flushing volume cache'
-  ];
+  function playIntro() {
+    if (introPlayed) return;
+    introPlayed = true;
+    if (!hasGsap || reduce) return;
+    gsap.timeline({ defaults: { ease: "expo.out" } })
+      .to(".hero-line-in", { yPercent: 0, duration: 1.15, stagger: 0.1 }, 0)
+      .to(".hero-fade", { opacity: 1, y: 0, duration: 0.9, stagger: 0.085 }, 0.5);
+  }
 
-  var nodes = script.map(function (row) {
-    var line = document.createElement('div');
-    line.className = 'ln';
-    var tag = document.createElement('span');
-    tag.className = 't ' + row.c;
-    tag.textContent = row.t;
-    var msg = document.createElement('span');
-    msg.className = 'm';
-    msg.textContent = row.m;
-    line.appendChild(tag);
-    line.appendChild(msg);
-    log.appendChild(line);
-    return line;
-  });
+  function bootDone() {
+    playIntro();
+    if (boot) {
+      window.setTimeout(function () {
+        if (boot && boot.parentNode) boot.parentNode.removeChild(boot);
+      }, 700);
+    }
+  }
 
-  var caret = document.createElement('div');
-  caret.className = 'ln';
-  caret.innerHTML = '<span class="t dim">$</span><span class="m"><i class="caret"></i></span>';
-  log.appendChild(caret);
+  if (boot) {
+    if (hasGsap && !reduce) {
+      var bObj = { v: 0 };
+      gsap.to(bObj, {
+        v: 100, duration: 1.45, ease: "power1.inOut",
+        onUpdate: function () { if (bootPct) bootPct.textContent = pad(Math.round(bObj.v)); },
+        onComplete: function () {
+          if (bootPct) bootPct.textContent = "100";
+          window.setTimeout(function () {
+            boot.classList.add("is-done");
+            bootDone();
+          }, 120);
+        }
+      });
+      /* failsafe: never let the overlay trap the page */
+      window.setTimeout(function () {
+        if (boot && !boot.classList.contains("is-done")) { boot.classList.add("is-done"); bootDone(); }
+      }, 2600);
+    } else {
+      boot.classList.add("is-done");
+      bootDone();
+    }
+  } else {
+    playIntro();
+  }
 
-  var counter = { traces: 0, freed: 0, files: 0, left: 0 };
-  var fmtFreed = function (gb) {
-    if (gb < 1) { return Math.round(gb * 1024) + ' MB'; }
-    return (Math.round(gb * 10) / 10).toFixed(1) + ' GB';
-  };
-  var paintCounters = function () {
-    mTraces.textContent = Math.round(counter.traces);
-    mFreed.textContent = fmtFreed(counter.freed);
-    mFiles.textContent = Math.round(counter.files).toLocaleString('en-US').replace(/,/g, ' ');
-    mLeft.textContent = Math.round(counter.left);
-  };
-  paintCounters();
+  /* ---------------------------------------------------------------
+     nav, progress, mobile panel
+  --------------------------------------------------------------- */
+  var nav = $("#nav");
+  var navLinks = $("#navLinks");
+  var burger = $("#navBurger");
+  var progressBar = $("#progressBar");
+  var navOpen = false;
+  var scrollQueued = false;
 
-  var termTl = null;
+  function navStuck() {
+    if (nav) nav.classList.toggle("is-stuck", window.scrollY > 8);
+    if (progressBar) {
+      var se = document.scrollingElement || doc;
+      var max = se.scrollHeight - window.innerHeight;
+      var p = max > 0 ? se.scrollTop / max : 0;
+      progressBar.style.transform = "scaleX(" + clamp(p, 0, 1).toFixed(4) + ")";
+    }
+    scrollQueued = false;
+  }
 
-  var buildTerm = function () {
-    var tl = gsap.timeline({
-      repeat: -1,
-      repeatDelay: 2.4,
-      onRepeat: function () {
-        gsap.set(nodes, { opacity: 0 });
-        gsap.set(barFill, { width: 0 });
-        counter.traces = 0; counter.freed = 0; counter.files = 0; counter.left = 0;
-        paintCounters();
-        barPct.textContent = '0.0%';
-      }
+  window.addEventListener("scroll", function () {
+    if (scrollQueued) return;
+    scrollQueued = true;
+    window.requestAnimationFrame(navStuck);
+  }, { passive: true });
+  navStuck();
+
+  function setNav(open) {
+    if (!navLinks || !burger) return;
+    navOpen = open;
+    navLinks.classList.toggle("is-open", open);
+    burger.setAttribute("aria-expanded", open ? "true" : "false");
+    burger.setAttribute("aria-label", open ? "ปิดเมนู" : "เปิดเมนู");
+    document.body.classList.toggle("nav-open", open);
+    if (open) {
+      var first = navLinks.querySelector("a");
+      if (first) window.setTimeout(function () { first.focus(); }, 60);
+    }
+  }
+
+  if (burger && navLinks) {
+    burger.addEventListener("click", function () { setNav(!navOpen); });
+    navLinks.addEventListener("click", function (e) {
+      if (e.target && e.target.closest && e.target.closest("a")) setNav(false);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && navOpen) { setNav(false); burger.focus(); }
+    });
+    window.addEventListener("resize", function () {
+      if (navOpen && window.innerWidth > 900) setNav(false);
+    });
+  }
+
+  /* ---------------------------------------------------------------
+     pointer: magnetic buttons + custom cursor
+  --------------------------------------------------------------- */
+  if (fine && hasGsap && !reduce) {
+    $$(".magnetic").forEach(function (el) {
+      var xTo = gsap.quickTo(el, "x", { duration: 0.42, ease: "power3" });
+      var yTo = gsap.quickTo(el, "y", { duration: 0.42, ease: "power3" });
+      el.addEventListener("pointermove", function (e) {
+        var r = el.getBoundingClientRect();
+        xTo(clamp((e.clientX - r.left - r.width / 2) * 0.18, -8, 8));
+        yTo(clamp((e.clientY - r.top - r.height / 2) * 0.3, -6, 6));
+      });
+      el.addEventListener("pointerleave", function () { xTo(0); yTo(0); });
     });
 
-    if (reduce) {
-      gsap.set(nodes, { opacity: 1 });
-      gsap.set(barFill, { width: '68%' });
-      barPct.textContent = '68.0%';
-      counter.traces = 16; counter.freed = 11.4; counter.files = 26477; counter.left = 0;
-      paintCounters();
-      return null;
+    var cursor = $("#cursor");
+    if (cursor) {
+      doc.classList.add("has-cursor");
+      var ring = cursor.querySelector(".cursor-ring");
+      var dot = cursor.querySelector(".cursor-dot");
+      var rx = gsap.quickTo(cursor, "x", { duration: 0.5, ease: "power3" });
+      var ry = gsap.quickTo(cursor, "y", { duration: 0.5, ease: "power3" });
+      var dx = gsap.quickTo(cursor, "x", { duration: 0.12, ease: "power2" });
+      var dy = gsap.quickTo(cursor, "y", { duration: 0.12, ease: "power2" });
+      var mx = 0, my = 0, shown = false;
+      window.addEventListener("pointermove", function (e) {
+        mx = e.clientX; my = e.clientY;
+        if (!shown) { shown = true; gsap.set(cursor, { x: mx, y: my }); }
+        rx(mx); ry(my); dx(mx); dy(my);
+        var hot = !!(e.target && e.target.closest && e.target.closest("a,button,summary,[data-row]"));
+        document.body.classList.toggle("cursor-hot", hot);
+        if (ring) { ring.style.opacity = hot ? "1" : "0.75"; }
+        if (dot) { dot.style.opacity = hot ? "0" : "1"; }
+      }, { passive: true });
+      document.addEventListener("pointerleave", function () {
+        if (shown) { shown = false; gsap.to(cursor, { opacity: 0, duration: 0.2 }); }
+      });
+      document.addEventListener("pointerenter", function () { gsap.to(cursor, { opacity: 1, duration: 0.2 }); });
+    }
+  }
+
+  /* ---------------------------------------------------------------
+     scroll reveals
+  --------------------------------------------------------------- */
+  if (hasGsap && hasST && !reduce) {
+    $$("[data-reveal]").forEach(function (el) {
+      gsap.set(el, { opacity: 0, y: 24 });
+      ScrollTrigger.create({
+        trigger: el, start: "top 89%", once: true,
+        onEnter: function () {
+          gsap.to(el, { opacity: 1, y: 0, duration: 0.9, ease: "power3.out", clearProps: "transform" });
+        }
+      });
+    });
+  }
+
+  /* ---------------------------------------------------------------
+     hero scan (HUD counters + 3D sweep)
+  --------------------------------------------------------------- */
+  var scanBtn = $("#scanBtn");
+  var scanSweep = $("#scanSweep");
+  var scanStatus = $("#scanStatus");
+  var scanLabel = scanBtn ? scanBtn.querySelector(".scan-copy b") : null;
+  var scanHint = scanBtn ? scanBtn.querySelector(".scan-copy small") : null;
+  var hudItems = $$(".stage-hud li[data-scan-at]");
+  var counters = $$("[data-count]").map(function (el) {
+    return { el: el, v: 0, target: Number(el.getAttribute("data-count")) || 0 };
+  });
+  var scanning = false;
+  var scanned = false;
+  var pendingScan = false;
+  var heroReady = false;
+
+  counters.forEach(function (c) { c.el.textContent = "0"; });
+
+  function paintCount(c) { c.el.textContent = fmt(c.v); }
+
+  function finalCounts() {
+    counters.forEach(function (c) { c.v = c.target; paintCount(c); });
+    hudItems.forEach(function (li) { li.classList.add("is-hit"); });
+    if (scanSweep) scanSweep.style.transform = "scaleX(1)";
+  }
+
+  function beginScan() {
+    if (scanning) return;
+    scanning = true;
+    if (scanBtn) {
+      scanBtn.classList.add("is-scanning");
+      scanBtn.setAttribute("aria-busy", "true");
+    }
+    if (scanLabel) scanLabel.textContent = "กำลังสแกน…";
+    if (scanHint) scanHint.textContent = "SAMPLE DATA";
+    if (scanStatus) scanStatus.textContent = "กำลังสแกนตัวอย่าง…";
+
+    counters.forEach(function (c) {
+      if (hasGsap) gsap.killTweensOf(c);
+      c.v = 0; paintCount(c);
+    });
+    hudItems.forEach(function (li) { li.classList.remove("is-hit"); });
+
+    if (hasGsap && !reduce) {
+      if (scanSweep) {
+        gsap.killTweensOf(scanSweep);
+        gsap.fromTo(scanSweep, { scaleX: 0 }, { scaleX: 1, duration: 2.05, ease: "power1.inOut" });
+      }
+      hudItems.forEach(function (li) {
+        var at = parseFloat(li.getAttribute("data-scan-at")) || 0;
+        var count = li.querySelector("[data-count]");
+        var c = counters.filter(function (x) { return x.el === count; })[0];
+        if (!c) return;
+        var d = 2.05 * at;
+        window.setTimeout(function () { li.classList.add("is-hit"); }, 2050 * at);
+        gsap.to(c, {
+          v: c.target, duration: 0.5, delay: d, ease: "power2.out",
+          onUpdate: function () { paintCount(c); },
+          onComplete: function () { c.v = c.target; paintCount(c); }
+        });
+      });
+      var traces = hudItems.length ? counters[counters.length - 1] : null;
+      if (traces) {
+        gsap.to(traces, {
+          v: traces.target, duration: 0.5, delay: 2.0, ease: "power2.out",
+          onUpdate: function () { paintCount(traces); },
+          onComplete: function () { traces.v = traces.target; paintCount(traces); }
+        });
+      }
+    } else {
+      finalCounts();
     }
 
-    tl.to(barFill, { width: '68%', duration: 4.6, ease: 'power1.inOut' }, 0)
-      .to(barPct, { textContent: '68.0%', snap: { textContent: 0.1 }, duration: 4.6, ease: 'power1.inOut',
-                    onUpdate: function () { barPct.textContent = (this.progress() * 68).toFixed(1) + '%'; } }, 0)
-      .to(counter, { traces: 16, duration: 3.4, ease: 'power1.out', onUpdate: paintCounters }, 0.2)
-      .to(counter, { freed: 11.4, duration: 4.2, ease: 'power1.inOut', onUpdate: paintCounters }, 0.3)
-      .to(counter, { files: 26477, duration: 4.4, ease: 'power1.inOut', onUpdate: paintCounters }, 0.2)
-      .to(counter, { left: 11, duration: 1.2, ease: 'power2.out', onUpdate: paintCounters }, 0.1)
-      .to(counter, { left: 0, duration: 0.8, ease: 'power2.out', onUpdate: paintCounters }, 3.6)
-      .to(barLabel, { textContent: 'ERASING FILE 26 477 / 26 477', duration: 0.01 }, 4.4);
+    if (window.AbuHero && typeof window.AbuHero.scan === "function") {
+      window.AbuHero.scan();
+    } else if (!heroReady) {
+      pendingScan = true;
+    }
 
-    nodes.forEach(function (node, i) {
-      tl.to(node, { opacity: 1, duration: 0.22, ease: 'none' }, 0.35 + i * 0.55);
-    });
-    steps.forEach(function (label, i) {
-      tl.call(function () { stepEl.textContent = label; }, null, 0.4 + i * 0.62);
-    });
-    tl.to({}, { duration: 1.6 });
-    return tl;
-  };
-
-  termTl = buildTerm();
-
-  if (termTl) {
-    ScrollTrigger.create({
-      trigger: '#term',
-      start: 'top 92%',
-      end: 'bottom 8%',
-      onEnter: function () { termTl.play(); },
-      onEnterBack: function () { termTl.play(); },
-      onLeave: function () { termTl.pause(); },
-      onLeaveBack: function () { termTl.pause(); }
-    });
+    window.setTimeout(function () {
+      scanning = false;
+      scanned = true;
+      if (scanBtn) {
+        scanBtn.classList.remove("is-scanning");
+        scanBtn.removeAttribute("aria-busy");
+      }
+      if (scanLabel) scanLabel.textContent = "สแกนอีกครั้ง";
+      if (scanHint) scanHint.textContent = "SAMPLE ONLY";
+      if (scanStatus) {
+        scanStatus.textContent = "สแกนตัวอย่างเสร็จ พบ 16 รายการ · เป็นข้อมูลตัวอย่าง ไม่ได้ตรวจเครื่องจริง";
+      }
+    }, reduce ? 60 : 2500);
   }
 
-  /* ---------- generic reveals ---------- */
-  var reveals = [].slice.call(document.querySelectorAll('.will')).filter(function (el) {
-    return !el.closest('.hero');
+  function runScan() {
+    if (scanning) return;
+    if (document.hidden) { pendingScan = true; return; }
+    beginScan();
+  }
+
+  if (scanBtn) {
+    scanBtn.addEventListener("click", function () { runScan(); });
+  }
+  window.addEventListener("abu:hero-ready", function (e) {
+    heroReady = true;
+    var state = $(".stage-state");
+    if (state && e.detail && e.detail.webgl === false) {
+      state.innerHTML = '<i></i> CSS FALLBACK';
+    }
+    if (pendingScan) { pendingScan = false; runScan(); }
   });
 
   if (reduce) {
-    gsap.set(reveals, { opacity: 1, y: 0 });
+    window.setTimeout(finalCounts, 300);
   } else {
-    gsap.set(reveals, { opacity: 0, y: 26 });
-    ScrollTrigger.batch(reveals, {
-      start: 'top 88%',
-      once: true,
-      onEnter: function (batch) {
-        gsap.to(batch, { opacity: 1, y: 0, duration: 0.72, stagger: 0.07, ease: 'power3.out', overwrite: true });
+    window.setTimeout(function () {
+      if (!scanned && !document.hidden) runScan();
+    }, 2900);
+  }
+
+  /* ---------------------------------------------------------------
+     trace map (targets)
+  --------------------------------------------------------------- */
+  var traceMap = $(".trace-map");
+  var rows = $$(".target-row");
+  var nodes = $$(".tnode");
+
+  function setTarget(key) {
+    rows.forEach(function (r) { r.classList.toggle("is-active", r.getAttribute("data-row") === key); });
+    nodes.forEach(function (n) { n.classList.toggle("is-active", n.getAttribute("data-node") === key); });
+  }
+
+  rows.forEach(function (r) {
+    var key = r.getAttribute("data-row");
+    r.addEventListener("mouseenter", function () { setTarget(key); });
+    r.addEventListener("pointerenter", function () { setTarget(key); });
+    r.addEventListener("focusin", function () { setTarget(key); });
+    r.addEventListener("mouseleave", function () { setTarget(null); });
+    r.addEventListener("focusout", function () { setTarget(null); });
+  });
+
+  if (traceMap && hasGsap && hasST && !reduce) {
+    ScrollTrigger.create({
+      trigger: traceMap, start: "top 78%", once: true,
+      onEnter: function () {
+        var lines = $$(".trace-lines path", traceMap);
+        if (window.DrawSVGPlugin) {
+          gsap.from(lines, { drawSVG: "0%", duration: 1.15, stagger: 0.07, ease: "power2.inOut" });
+        } else {
+          gsap.from(lines, { opacity: 0, duration: 0.8, stagger: 0.06 });
+        }
+        gsap.from(nodes, {
+          scale: 0.2, opacity: 0, transformOrigin: "50% 50%",
+          duration: 0.65, stagger: 0.06, ease: "back.out(1.7)", delay: 0.35
+        });
       }
     });
   }
 
-  /* ---------- rail ink ---------- */
-  var railInk = document.getElementById('railInk');
-  if (railInk && !reduce) {
-    gsap.fromTo(railInk, { scaleX: 0 }, {
-      scaleX: 1, ease: 'none',
-      scrollTrigger: { trigger: '#how .steps', start: 'top 78%', end: 'bottom 62%', scrub: 0.6 }
-    });
-  } else if (railInk) {
-    gsap.set(railInk, { scaleX: 1 });
+  /* ---------------------------------------------------------------
+     how: step-driven screenshot viewer
+  --------------------------------------------------------------- */
+  var steps = $$(".how-step");
+  var shots = $$(".app-screen .shot");
+  var appCaption = $("#appCaption");
+  var howCaption = $("#howCaption");
+  var howCaptionTag = $(".how-caption span");
+  var stepMeta = [
+    { tag: "LIST / SELECT TARGET", cap: "เริ่มจากรายการที่ติดตั้งอยู่ หรือไฟล์ .exe ที่ถอนไม่สมบูรณ์" },
+    { tag: "SCAN / TRACE REVIEW", cap: "ตรวจทุกอย่างที่จะถูกลบ ทั้งไฟล์ รีจิสทรี บริการ และงานตั้งเวลา" },
+    { tag: "PURGE / 3-PASS OVERWRITE", cap: "ยืนยันแล้วจึงลบ และเขียนทับ 3 รอบก่อนคืนพื้นที่" }
+  ];
+
+  function setStep(i) {
+    i = clamp(i, 0, steps.length - 1);
+    steps.forEach(function (s, n) { s.classList.toggle("is-active", n === i); });
+    shots.forEach(function (s, n) { s.classList.toggle("is-on", n === i); });
+    var meta = stepMeta[i] || stepMeta[0];
+    if (appCaption) appCaption.textContent = meta.tag;
+    if (howCaption) howCaption.textContent = meta.cap;
+    if (howCaptionTag) howCaptionTag.textContent = "STEP " + (i + 1);
   }
 
-  /* ---------- byte visualisation ---------- */
-  var viz = document.getElementById('bytesViz');
-  var byteStat = document.getElementById('byteStat');
-  if (viz) {
-    var cells = [];
-    var grids = [].slice.call(viz.querySelectorAll('.grid'));
-    grids.forEach(function (grid, pass) {
-      for (var i = 0; i < 16; i++) {
-        var b = document.createElement('i');
-        grid.appendChild(b);
-        cells.push({ el: b, pass: pass, idx: i });
-      }
-    });
+  if (steps.length) {
+    var howSection = $(".how") || steps[0];
+    var activeStep = 0;
+    setStep(0);
 
-    /* Each pass must read as a different byte pattern with animation OFF:
-       0x00 = hollow cell, 0xFF = solid green, random = mixed bright values. */
-    var randColor = function (i) {
-      var pool = ['#00C48C', '#0E7C61', '#46C8FF', '#12806F', '#0A5A46'];
-      return pool[(i * 5 + 1) % pool.length];
-    };
-    cells.forEach(function (c) {
-      if (c.pass === 0) { c.el.className = 'z'; }
-      else if (c.pass === 1) { c.el.className = 'o'; }
-      else if ((c.idx * 7 + 3) % 4 === 0) { c.el.className = 'z'; }
-      else { c.el.className = 'r'; c.el.style.background = randColor(c.idx); }
-    });
-    byteStat.textContent = '768 / 768 BYTES';
+    function syncStep() {
+      var mid = window.innerHeight * 0.54;
+      var best = 0, bestD = Infinity;
+      steps.forEach(function (s, i) {
+        var r = s.getBoundingClientRect();
+        var d = Math.abs(r.top + r.height / 2 - mid);
+        if (d < bestD) { bestD = d; best = i; }
+      });
+      if (best !== activeStep) { activeStep = best; setStep(best); }
+    }
 
-    if (!reduce) {
-      gsap.from(cells.map(function (c) { return c.el; }), {
-        opacity: 0, y: 6, duration: 0.45, ease: 'power2.out',
-        stagger: { each: 0.008, from: 'start' },
-        scrollTrigger: { trigger: viz, start: 'top 82%', once: true }
+    if (hasST && !reduce) {
+      ScrollTrigger.create({
+        trigger: howSection, start: "top 82%", end: "bottom 18%",
+        onUpdate: syncStep,
+        onEnter: syncStep,
+        onEnterBack: syncStep,
+        onLeaveBack: function () { activeStep = 0; setStep(0); },
+        onLeave: function () { activeStep = steps.length - 1; setStep(steps.length - 1); }
       });
     }
   }
 
-  /* ---------- download feedback ---------- */
-  var dlLinks = [].slice.call(document.querySelectorAll('a[download]'));
-  dlLinks.forEach(function (link) {
-    link.addEventListener('click', function () {
-      var name = link.getAttribute('href').split('/').pop();
-      var toast = document.createElement('div');
-      toast.textContent = 'กำลังดาวน์โหลด ' + name;
-      toast.style.cssText = 'position:fixed;left:50%;bottom:28px;transform:translate(-50%,12px);z-index:60;' +
-        'background:#00E5A0;color:#04120C;font:600 13px/1 var(--sans);padding:13px 20px;border-radius:9px;' +
-        'box-shadow:0 18px 44px -14px rgba(0,229,160,.6);opacity:0';
-      document.body.appendChild(toast);
-      gsap.to(toast, { opacity: 1, y: 0, duration: 0.28, ease: 'power2.out' });
-      gsap.to(toast, { opacity: 0, y: 8, duration: 0.3, delay: 2.2, onComplete: function () { toast.remove(); } });
-    });
-  });
+  /* ---------------------------------------------------------------
+     tools: pinned horizontal track / native scroll on small screens
+  --------------------------------------------------------------- */
+  var toolsPin = $("#toolsPin");
+  var toolsTrack = $("#toolsTrack");
+  var toolsBar = $("#toolsBar");
+  var toolsIndex = $("#toolsIndex");
+  var toolPanels = toolsTrack ? $$(".tool-panel[data-tool]", toolsTrack) : [];
+  var toolsST = null;
 
-  /* ---------- faq open state ---------- */
-  var facts = [].slice.call(document.querySelectorAll('details'));
-  facts.forEach(function (d) {
-    d.addEventListener('toggle', function () {
-      if (!d.open || reduce) { return; }
-      gsap.from(d.querySelector('p'), { opacity: 0, y: -4, duration: 0.28, ease: 'power2.out' });
-    });
-  });
+  function toolsNative() { return toolsPin && toolsPin.classList.contains("is-native"); }
 
-  /* ---------- refresh after fonts ---------- */
-  if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(function () { ScrollTrigger.refresh(); });
+  function toolsMaxX() {
+    if (!toolsTrack) return 0;
+    var vw = toolsPin && toolsPin.clientWidth ? toolsPin.clientWidth : document.documentElement.clientWidth;
+    return Math.max(0, toolsTrack.scrollWidth - vw);
   }
+
+  function toolsActive(p) {
+    if (!toolPanels.length) return;
+    if (typeof p !== "number") p = toolsNative() ? toolsScrollProgress() : 0;
+    p = clamp(p, 0, 1);
+    var best = Math.round(p * (toolPanels.length - 1));
+    toolPanels.forEach(function (panel, i) { panel.classList.toggle("is-active", i === best); });
+    if (toolsIndex) toolsIndex.textContent = pad(best + 1);
+  }
+
+  function toolsScrollProgress() {
+    if (!toolsTrack || !toolsBar) return 0;
+    var max = toolsTrack.scrollWidth - toolsTrack.clientWidth;
+    var p = max > 0 ? toolsTrack.scrollLeft / max : 0;
+    toolsBar.style.transform = "scaleX(" + (0.08 + clamp(p, 0, 1) * 0.92).toFixed(4) + ")";
+    return p;
+  }
+
+  if (toolsTrack) {
+    toolsTrack.addEventListener("scroll", function () {
+      if (!toolsNative()) return;
+      toolsActive(toolsScrollProgress());
+    }, { passive: true });
+  }
+
+  function toolsGo(dir) {
+    if (!toolsTrack || !toolPanels.length) return;
+    if (toolsNative()) {
+      var last = toolPanels.length - 1;
+      var max = Math.max(0, toolsTrack.scrollWidth - toolsTrack.clientWidth);
+      var idx = Math.round((max > 0 ? clamp(toolsTrack.scrollLeft / max, 0, 1) : 0) * last);
+      var i = clamp(idx + dir, 0, last);
+      var left = last > 0 ? (i / last) * max : 0;
+      toolsTrack.scrollTo({ left: left, behavior: reduce ? "auto" : "smooth" });
+      return;
+    }
+    if (!toolsST) return;
+    var last = toolPanels.length - 1;
+    var idx = Math.round(clamp(toolsST.progress, 0, 1) * last);
+    var i = clamp(idx + dir, 0, last);
+    var p = last > 0 ? i / last : 0;
+    var top = toolsST.start + p * (toolsST.end - toolsST.start);
+    window.scrollTo({ top: top + 2, behavior: reduce ? "auto" : "smooth" });
+  }
+
+  var toolPrev = $("#toolPrev");
+  var toolNext = $("#toolNext");
+  if (toolPrev) toolPrev.addEventListener("click", function () { toolsGo(-1); });
+  if (toolNext) toolNext.addEventListener("click", function () { toolsGo(1); });
+
+  if (toolsPin && toolsTrack) {
+    if (!hasGsap || !hasST || reduce) {
+      toolsPin.classList.add("is-native");
+    } else {
+      var toolsMM = gsap.matchMedia();
+      toolsMM.add("(min-width: 981px)", function () {
+        var maxX = toolsMaxX();
+        if (maxX < 80) {
+          toolsPin.classList.add("is-native");
+          return function () { toolsPin.classList.remove("is-native"); };
+        }
+        toolsPin.classList.remove("is-native");
+        toolsPin.classList.add("is-pinned");
+        var tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: toolsPin,
+            start: "top top",
+            end: function () { return "+=" + (toolsMaxX() + window.innerHeight * 0.55); },
+            pin: true,
+            scrub: 0.65,
+            anticipatePin: 1,
+            invalidateOnRefresh: true,
+            onUpdate: function (self) {
+              toolsScrollBar(self.progress);
+              toolsActive(self.progress);
+            }
+          }
+        });
+        tl.to(toolsTrack, { x: function () { return -toolsMaxX(); }, ease: "none" }, 0);
+        if (toolsBar) tl.to(toolsBar, { scaleX: 1, ease: "none" }, 0);
+        toolsST = tl.scrollTrigger;
+        toolsActive(0);
+        return function () {
+          toolsPin.classList.remove("is-pinned");
+          toolsPin.classList.add("is-native");
+          toolsST = null;
+          gsap.set(toolsTrack, { clearProps: "transform" });
+          if (toolsBar) gsap.set(toolsBar, { clearProps: "transform" });
+          toolsActive(toolsScrollProgress());
+        };
+      });
+      toolsMM.add("(max-width: 980px)", function () {
+        toolsPin.classList.add("is-native");
+        return function () { toolsPin.classList.remove("is-native"); };
+      });
+      function toolsScrollBar(p) {
+        if (toolsBar) toolsBar.style.transform = "scaleX(" + (0.08 + clamp(p, 0, 1) * 0.92).toFixed(4) + ")";
+      }
+    }
+  }
+
+  /* ---------------------------------------------------------------
+     shred: progress driven by a pinned scroll
+  --------------------------------------------------------------- */
+  var shredPin = $("#shredPin");
+  var shredStage = $("#shredStage");
+  var shredPct = $("#shredPct");
+  var shredState = $("#shredState");
+  var passItems = $$(".pass-list li[data-pass]");
+  var shredPassNames = ["0x00", "0xFF", "RANDOM"];
+
+  function setShred(p) {
+    p = clamp(p, 0, 3);
+    var idx = p >= 3 ? 2 : Math.floor(p);
+    var label = p >= 2.995 ? "DONE / OVERWRITTEN" : "WRITING " + shredPassNames[idx];
+    if (shredState) shredState.textContent = label;
+    if (shredPct) shredPct.textContent = pad(Math.round(p / 3 * 100));
+    passItems.forEach(function (li, i) {
+      li.classList.toggle("is-active", i === idx && p < 2.995);
+      li.classList.toggle("is-done", i < idx || p >= 2.995);
+    });
+    if (shredStage) shredStage.classList.toggle("is-done", p >= 2.995);
+    if (window.AbuShred && typeof window.AbuShred.setProgress === "function") {
+      window.AbuShred.setProgress(p);
+    }
+  }
+
+  if (shredPin && hasGsap && hasST && !reduce) {
+    var shredMM = gsap.matchMedia();
+    shredMM.add("(min-width: 981px)", function () {
+      var st = ScrollTrigger.create({
+        trigger: shredPin, start: "top top", end: "+=160%",
+        pin: true, anticipatePin: 1,
+        onUpdate: function (self) { setShred(self.progress * 3); },
+        onRefresh: function (self) { setShred(self.progress * 3); },
+        onEnter: function () { setShred(0); },
+        onLeaveBack: function () { setShred(0); },
+        onLeave: function () { setShred(3); }
+      });
+      setShred(0);
+      return function () { st.kill(); };
+    });
+    shredMM.add("(max-width: 980px)", function () {
+      var st = ScrollTrigger.create({
+        trigger: shredStage || shredPin, start: "top 86%", end: "bottom 24%",
+        onUpdate: function (self) { setShred(self.progress * 3); },
+        onEnter: function () { setShred(0); },
+        onLeave: function () { setShred(3); },
+        onLeaveBack: function () { setShred(0); }
+      });
+      setShred(0);
+      return function () { st.kill(); };
+    });
+  } else {
+    setShred(3);
+  }
+
+  /* ---------------------------------------------------------------
+     copy SHA-256
+  --------------------------------------------------------------- */
+  var copyBtn = $("#copySha");
+  var shaText = $("#shaText");
+  var copyTimer = null;
+
+  function shaFeedback(ok) {
+    if (!copyBtn) return;
+    var label = copyBtn.querySelector("span");
+    var use = copyBtn.querySelector("use");
+    copyBtn.classList.toggle("is-copied", ok);
+    if (label) label.textContent = ok ? "คัดลอกแล้ว" : "เลือกข้อความแล้ว";
+    if (use) use.setAttribute("href", ok ? "#i-check" : "#i-copy");
+    if (copyTimer) window.clearTimeout(copyTimer);
+    copyTimer = window.setTimeout(function () {
+      copyBtn.classList.remove("is-copied");
+      if (label) label.textContent = "คัดลอก";
+      if (use) use.setAttribute("href", "#i-copy");
+    }, 2200);
+  }
+
+  if (copyBtn && shaText) {
+    copyBtn.addEventListener("click", function () {
+      var text = shaText.textContent.trim();
+      var done = function () { shaFeedback(true); };
+      var fail = function () {
+        try {
+          var range = document.createRange();
+          range.selectNodeContents(shaText);
+          var sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+        } catch (e) {}
+        shaFeedback(false);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, fail);
+      } else {
+        try {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = document.execCommand("copy");
+          document.body.removeChild(ta);
+          ok ? done() : fail();
+        } catch (e) { fail(); }
+      }
+    });
+  }
+
+  /* ---------------------------------------------------------------
+     refresh hooks
+  --------------------------------------------------------------- */
+  window.addEventListener("load", function () {
+    if (hasST) ScrollTrigger.refresh();
+  });
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () { if (hasST) ScrollTrigger.refresh(); });
+  }
+  window.addEventListener("orientationchange", function () {
+    window.setTimeout(function () { if (hasST) ScrollTrigger.refresh(); }, 260);
+  });
 })();
