@@ -92,8 +92,8 @@ function init() {
       varying float vFlash;
 
       vec3 palette(float p, float s) {
-        if (p < 0.5) return vec3(0.075, 0.115, 0.10);
-        if (p < 1.5) return vec3(0.010, 0.024, 0.020);
+        if (p < 0.5) return vec3(0.105, 0.16, 0.14);
+        if (p < 1.5) return vec3(0.05, 0.09, 0.095);
         if (p < 2.5) return vec3(0.82, 0.96, 0.90);
         return mix(vec3(0.0, 0.93, 0.66), vec3(0.30, 0.80, 1.0), fract(s * 7.13));
       }
@@ -138,9 +138,9 @@ function init() {
         vec3 n = normalize(vNormal);
         vec3 v = normalize(vView);
         float face = clamp(dot(n, normalize(vec3(-0.35, 0.85, 0.55))), 0.0, 1.0);
-        vec3 col = vColor * (0.55 + 0.55 * face);
-        float rim = pow(1.0 - clamp(dot(n, v), 0.0, 1.0), 2.2);
-        col += vec3(0.0, 0.9, 0.63) * rim * 0.35;
+        vec3 col = vColor * (0.62 + 0.55 * face);
+        float rim = pow(1.0 - clamp(dot(n, v), 0.0, 1.0), 1.7);
+        col += vec3(0.0, 0.92, 0.66) * rim * 0.5;
         col += vec3(0.55, 1.0, 0.88) * vFlash * 0.5;
         gl_FragColor = vec4(col, 1.0);
       }

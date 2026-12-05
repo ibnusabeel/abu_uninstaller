@@ -405,6 +405,7 @@
   var toolsBar = $("#toolsBar");
   var toolsIndex = $("#toolsIndex");
   var toolPanels = toolsTrack ? $$(".tool-panel[data-tool]", toolsTrack) : [];
+  var toolSlides = toolsTrack ? $$(".tool-panel", toolsTrack) : [];
   var toolsST = null;
 
   function toolsNative() { return toolsPin && toolsPin.classList.contains("is-native"); }
@@ -416,12 +417,12 @@
   }
 
   function toolsActive(p) {
-    if (!toolPanels.length) return;
+    if (!toolSlides.length) return;
     if (typeof p !== "number") p = toolsNative() ? toolsScrollProgress() : 0;
     p = clamp(p, 0, 1);
-    var best = Math.round(p * (toolPanels.length - 1));
-    toolPanels.forEach(function (panel, i) { panel.classList.toggle("is-active", i === best); });
-    if (toolsIndex) toolsIndex.textContent = pad(best + 1);
+    var best = Math.round(p * (toolSlides.length - 1));
+    toolSlides.forEach(function (panel, i) { panel.classList.toggle("is-active", i === best); });
+    if (toolsIndex) toolsIndex.textContent = pad(Math.min(best + 1, toolPanels.length));
   }
 
   function toolsScrollProgress() {
@@ -441,8 +442,8 @@
 
   function toolsGo(dir) {
     if (!toolsTrack || !toolPanels.length) return;
+    var last = Math.max(0, toolSlides.length - 1);
     if (toolsNative()) {
-      var last = toolPanels.length - 1;
       var max = Math.max(0, toolsTrack.scrollWidth - toolsTrack.clientWidth);
       var idx = Math.round((max > 0 ? clamp(toolsTrack.scrollLeft / max, 0, 1) : 0) * last);
       var i = clamp(idx + dir, 0, last);
@@ -451,7 +452,6 @@
       return;
     }
     if (!toolsST) return;
-    var last = toolPanels.length - 1;
     var idx = Math.round(clamp(toolsST.progress, 0, 1) * last);
     var i = clamp(idx + dir, 0, last);
     var p = last > 0 ? i / last : 0;
