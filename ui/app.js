@@ -782,6 +782,14 @@ function onProgress(p) {
     const pct = Math.min(99, Math.round((overlay.done / Math.max(1, overlay.total)) * 100));
     $("ovPct").textContent = pct + "%";
     $("ovBar").style.width = pct + "%";
+    if (overlay.shredder) {
+      try {
+        if (typeof overlay.shredder.setProgress === "function") overlay.shredder.setProgress(pct / 100);
+        if (typeof overlay.shredder.setPass === "function") {
+          overlay.shredder.setPass(p.status === "working" ? 1 : (p.status === "ok" ? 2 : 0));
+        }
+      } catch (_) {}
+    }
     setShredLabel(p.status === "working" ? "OVERWRITING" : "ERASING");
   }
 }
@@ -1032,7 +1040,18 @@ async function deleteAllGhosts() {
 // ---------------------------------------------------------------- shred canvas
 function startShredder() {
   const canvas = $("shredCanvas");
-  if (!canvas || !canvas.getContext) return;
+  if (!canvas) return;
+  const fx = window.AbuFX;
+  if (fx && fx.available && fx.shred && typeof fx.shred.start === "function") {
+    try {
+      const reducedMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+      fx.shred.start(canvas, { reducedMotion });
+      overlay.shredder = fx.shred;
+      return;
+    } catch (_) {}
+  }
+  overlay.shredder = null;
+  if (!canvas.getContext) return;
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
   const dpr = window.devicePixelRatio || 1;
@@ -1104,6 +1123,11 @@ function startShredder() {
 }
 
 function stopShredder() {
+  if (overlay.shredder && typeof overlay.shredder.stop === "function") {
+    try { overlay.shredder.stop(); } catch (_) {}
+    overlay.shredder = null;
+    return;
+  }
   if (overlay.raf && typeof cancelAnimationFrame === "function") cancelAnimationFrame(overlay.raf);
   overlay.raf = null;
   const canvas = $("shredCanvas");
