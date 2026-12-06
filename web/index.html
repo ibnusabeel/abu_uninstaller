@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="th">
 <head>
 <meta charset="utf-8" />
@@ -570,9 +570,8 @@
             <li>ปรับ installer UI ด้วย ambient transition ที่เคลื่อนไหวอย่างนุ่มนวล</li>
           </ul>
         </article>
-
         <article class="cl-entry">
-          <div class="cl-head"><h3>v2.2.0</h3><time datetime="2026-12-04">2026-12-04</time></div>
+          <div class="cl-head"><h3>v2.2.1</h3><time datetime="2026-12-05">2026-12-05</time></div>
           <ul>
             <li>เพิ่มแถบลากปรับขนาดความกว้าง Sidebar (<code>.rail-resizer</code>) ใช้ได้ทุกแท็บ พร้อมจดจำค่าความกว้างใน <code>localStorage</code> และดับเบิลคลิกเพื่อรีเซ็ต</li>
             <li>เพิ่มระบบแจ้งเตือน Popup อัปเดตอัตโนมัติเมื่อเปิดแอปและพบเวอร์ชันใหม่ พร้อมแสดง Changelog</li>
@@ -581,10 +580,26 @@
           </ul>
         </article>
         <article class="cl-entry">
-          <div class="cl-head"><h3>v2.1.1</h3><time datetime="2026-12-04">2026-12-04</time></div>
+          <div class="cl-head"><h3>v2.2.1</h3><time datetime="2026-12-05">2026-12-05</time></div>
+          <ul>
+            <li>เพิ่ม motion layer แบบ GSAP และ three.js ใน UI ของแอป พร้อม ambient 3D scene และ shred animation</li>
+            <li>เพิ่มปุ่มเปิด/ปิด motion รองรับ prefers-reduced-motion และ fallback เมื่อ WebGL ใช้งานไม่ได้</li>
+            <li>ปรับ installer UI ด้วย ambient transition ที่เคลื่อนไหวอย่างนุ่มนวล</li>
+          </ul>
+        </article>
+        <article class="cl-entry">
+          <div class="cl-head"><h3>v2.1.1</h3><time datetime="2026-12-05">2026-12-05</time></div>
           <ul>
             <li>เพิ่มการดึงไอคอนจริง 32×32 RGBA ของโปรแกรมบน Windows ด้วย Win32 API (<code>ExtractIconExW</code>, <code>SHGetFileInfoW</code>, <code>GetDIBits</code>) แสดงด้านหน้ารายการในแท็บ Uninstall, ส่วนหัวโปรแกรมที่เลือก, Startup Manager และ Process Manager</li>
             <li>เพิ่ม Favicon (<code>favicon.ico</code>) และไอคอนแอปจริงบนหน้าเว็บไซต์และกล่องดาวน์โหลด</li>
+          </ul>
+        </article>
+        <article class="cl-entry">
+          <div class="cl-head"><h3>v2.2.1</h3><time datetime="2026-12-05">2026-12-05</time></div>
+          <ul>
+            <li>เพิ่ม motion layer แบบ GSAP และ three.js ใน UI ของแอป พร้อม ambient 3D scene และ shred animation</li>
+            <li>เพิ่มปุ่มเปิด/ปิด motion รองรับ prefers-reduced-motion และ fallback เมื่อ WebGL ใช้งานไม่ได้</li>
+            <li>ปรับ installer UI ด้วย ambient transition ที่เคลื่อนไหวอย่างนุ่มนวล</li>
           </ul>
         </article>
         <article class="cl-entry">
@@ -599,9 +614,98 @@
           </ul>
         </article>
         <article class="cl-entry">
+          <div class="cl-head"><h3>v2.2.1</h3><time datetime="2026-12-05">2026-12-05</time></div>
+          <ul>
+            <li>เพิ่ม motion layer แบบ GSAP และ three.js ใน UI ของแอป พร้อม ambient 3D scene และ shred animation</li>
+            <li>เพิ่มปุ่มเปิด/ปิด motion รองรับ prefers-reduced-motion และ fallback เมื่อ WebGL ใช้งานไม่ได้</li>
+            <li>ปรับ installer UI ด้วย ambient transition ที่เคลื่อนไหวอย่างนุ่มนวล</li>
+          </ul>
+        </article>
+        <article class="cl-entry">
           <div class="cl-head"><h3>v2.0.1</h3><time datetime="2026-12-03">2026-12-03</time></div>
           <ul>
             <li>แก้ปัญหารายการโปรแกรมที่ถอนเสร็จแล้วยังค้างอยู่ในแถบด้านซ้ายจนกว่าจะกดรีเฟรชเอง และแก้ไขการตรวจสอบร่องรอยหลังการลบ (<code>verify_app</code>)</li>
             <li>เพิ่มแท็บ Startup Manager จัดการโปรแกรมเปิดพร้อม Windows ผ่าน <code>StartupApproved</code></li>
             <li>เพิ่มโหมด Batch Uninstall เลือกถอนหลายโปรแกรมต่อเนื่องในคิวเดียว</li>
             <li>เพิ่มตัวกรอง Scope/Trace, ปุ่มเปิดโฟลเดอร์และคัดลอกพาธรายร่องรอย, ปุ่ม Delete All Ghosts, ปุ่มกระโดดเปิดคีย์ใน Regedit, การส่งออกรายการโปรแกรมเป็นไฟล์ CSV และการนำทางด้วยคีย์บอร์ด</li>
+            <li>เพิ่มคำสั่ง Headless CLI: <code>--cli startup</code> และ <code>--cli ghosts</code></li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sect faq-sect" id="faq" aria-labelledby="faqTitle">
+    <div class="sect-in">
+      <header class="sect-head faq-head">
+        <p class="kicker" data-reveal><span></span> BEFORE YOU ASK</p>
+        <h2 id="faqTitle" data-reveal>คำถาม<br /><em>ที่พบบ่อย</em></h2>
+      </header>
+      <div class="faq">
+        <details data-reveal><summary>ต้องติดตั้งก่อนใช้ไหม?</summary><p>ไม่ต้อง ตัวโปรแกรมเป็นไฟล์เดียว รันได้เลย ตัว Setup แค่คัดลอกไฟล์และสร้างทางลัดใน Start Menu กับ Desktop ให้ ถ้าไม่อยากให้มีอะไหล่ในเครื่อง ใช้ไฟล์ Portable</p></details>
+        <details data-reveal><summary>ต่างจากการถอนผ่าน Settings &gt; Apps อย่างไร?</summary><p>Settings จะเรียกตัวถอนของผู้ผลิต ซึ่งมักลบแค่โฟลเดอร์หลักและคีย์ของตัวเอง ส่วน ABU Uninstaller สแกนร่องรอยเองทั้งเครื่อง ทั้ง orphan keys, บริการ, งานตั้งเวลา และ shortcut ที่ค้างอยู่ และเขียนทับไฟล์ก่อนลบ</p></details>
+        <details data-reveal><summary>ต้องสิทธิ์ผู้ดูแลระบบไหม?</summary><p>บางขั้นตอนต้องใช้ เช่น การลบรีจิสทรีใน HKLM บริการ และโฟลเดอร์ใน Program Files โปรแกรมจะขอ elevate เองตอนเปิด ถ้าไม่ได้ให้สิทธิ์ จะยังสแกนและลบส่วนของผู้ใช้ได้ แต่บางรายการจะขึ้นว่าถูกล็อก</p></details>
+        <details data-reveal><summary>ข้อมูลที่เขียนทับแล้วกู้คืนได้ไหม?</summary><p>บนฮาร์ดดิสก์แบบจานหมุน การกู้คืนทำได้ยากมากหลังเขียนทับครบ 3 รอบ แต่บน SSD ที่มี wear levelling ตัวไดรฟ์อาจย้ายบล็อกเอง จึงยืนยันไม่ได้ 100% แต่เราเลือกบอกตรง ๆ ตรงนี้</p></details>
+        <details data-reveal><summary>กลัวลบเกิน ต้องทำอย่างไร?</summary><p>เปิด Dry run ก่อน ระบบจะแสดงรายการทั้งหมดพร้อมขนาดโดยไม่แตะไฟล์จริง หรือเลือกโหมดย้ายลงถังรีไซเคิลแทนการเขียนทับ เพื่อให้มีโอกาสกู้คืนไฟล์หากพลาด</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="sect-in">
+    <div class="foot-top">
+      <a class="brand foot-brand" href="#top" aria-label="กลับขึ้นด้านบน">
+        <span class="brand-mark"><img src="icon.png" width="24" height="24" alt="" /></span>
+        <span class="brand-type"><b>ABU</b><small>UNINSTALLER</small></span>
+      </a>
+      <p class="foot-line">เขียนขึ้นเพื่อลบของที่คนอื่นลืมลบ</p>
+      <a class="foot-top-link" href="#top">กลับขึ้นด้านบน <span aria-hidden="true">↑</span></a>
+    </div>
+    <div class="foot-word" aria-hidden="true">ABU<span>.</span></div>
+    <div class="foot-bottom">
+      <p>ABU UNINSTALLER · v2.2.1 · RUST + TAURI 2<br />© 2026 · ฟรี ไม่มีโฆษณา</p>
+      <nav class="foot-links" aria-label="ลิงก์ท้ายเว็บ">
+        <a href="#targets">เก็บอะไรบ้าง</a>
+        <a href="#how">ลำดับการทำงาน</a>
+        <a href="#tools">Utility</a>
+        <a href="#download">ดาวน์โหลด</a>
+        <a href="#changelog" data-changelog-open aria-haspopup="dialog" aria-controls="changelogDialog">Changelog</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<dialog class="cl-modal" id="changelogDialog" aria-labelledby="clTitle">
+  <div class="cl-panel">
+    <header class="cl-top">
+      <div>
+        <p class="kicker"><span></span> CHANGELOG / ABU UNINSTALLER</p>
+        <h2 id="clTitle">ประวัติการอัปเดต</h2>
+      </div>
+      <button class="cl-x" type="button" data-changelog-close aria-label="ปิด Changelog">
+        <svg aria-hidden="true"><use href="#i-x"/></svg>
+      </button>
+    </header>
+    <div class="cl-body" id="clBody" tabindex="0" role="region" aria-label="รายการการอัปเดตทั้งหมด"></div>
+    <footer class="cl-foot">
+      <p>ABU UNINSTALLER · <span id="clCount">5</span> RELEASES</p>
+      <div class="cl-foot-act">
+        <a class="btn btn-ghost btn-sm" href="download/AbuUninstaller-Setup-2.2.1.exe" download>ดาวน์โหลด v2.2.1</a>
+        <button class="btn btn-primary btn-sm" type="button" data-changelog-close>ปิด</button>
+      </div>
+    </footer>
+  </div>
+</dialog>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/DrawSVGPlugin.min.js"></script>
+<script src="js/changelog.js"></script>
+<script src="js/main.js"></script>
+<script type="module" src="js/hero-scene.js"></script>
+<script type="module" src="js/shred-scene.js"></script>
+</body>
+</html>
+
