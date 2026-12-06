@@ -25,7 +25,7 @@ pub fn run(args: &[String]) -> i32 {
         "install" => crate::install::run_silent("install", &scope_arg(&rest)),
         "uninstall" => crate::install::run_silent("uninstall", &scope_arg(&rest)),
         _ => {
-            out("Abu Uninstaller 2.2.0 - headless mode");
+            out("Abu Uninstaller 2.2.1 - headless mode");
             out("");
             out("  AbuUninstaller --cli list                    list installed programs");
             out("  AbuUninstaller --cli scan <query>            show every trace of a program");

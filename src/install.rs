@@ -15,7 +15,7 @@ use winreg::enums::*;
 use winreg::RegKey;
 
 pub const APP_NAME: &str = "Abu Uninstaller";
-pub const APP_VERSION: &str = "2.2.0";
+pub const APP_VERSION: &str = "2.2.1";
 pub const EXE_NAME: &str = "AbuUninstaller.exe";
 pub const KEY_NAME: &str = "AbuUninstaller";
 

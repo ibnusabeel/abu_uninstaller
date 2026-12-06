@@ -197,7 +197,7 @@ fn sys_info(state: State<AppState>) -> SysInfo {
         user: std::env::var("USERNAME").unwrap_or_else(|_| "operator".into()),
         total_apps: count,
         free_bytes: scanner::free_bytes(),
-        engine_version: "2.2.0".to_string(),
+        engine_version: "2.2.1".to_string(),
     }
 }
 

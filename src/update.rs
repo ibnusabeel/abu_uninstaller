@@ -809,8 +809,8 @@ mod tests {
     #[test]
     fn validates_asset_filenames_strictly() {
         assert_eq!(
-            valid_asset_name("AbuUninstaller-Setup-2.2.0.exe"),
-            Some("AbuUninstaller-Setup-2.2.0.exe")
+            valid_asset_name("AbuUninstaller-Setup-2.2.1.exe"),
+            Some("AbuUninstaller-Setup-2.2.1.exe")
         );
         assert!(valid_asset_name("../evil.exe").is_none());
         assert!(valid_asset_name("https://evil/x.exe").is_none());

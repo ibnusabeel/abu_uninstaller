@@ -2,6 +2,11 @@
 
 ประวัติการเปลี่ยนแปลงทั้งหมดของ ABU Uninstaller
 
+## 2.2.1 — 2026-12-05
+- เพิ่ม motion layer แบบ GSAP และ three.js ใน UI ของแอป พร้อม ambient 3D scene, shred animation และ fallback เมื่อ WebGL ใช้งานไม่ได้
+- เพิ่มปุ่มเปิด/ปิด motion และรองรับ prefers-reduced-motion
+- ปรับ installer UI ให้มี ambient transition ที่เคลื่อนไหวอย่างนุ่มนวล
+
 ## 2.2.0 — 2026-12-04
 - เพิ่มแถบลากปรับขนาดความกว้าง Sidebar (`.rail-resizer`) ใช้ได้ทุกแท็บ พร้อมจดจำค่าความกว้างใน `localStorage` และดับเบิลคลิกเพื่อรีเซ็ต
 - เพิ่มระบบแจ้งเตือน Popup อัปเดตอัตโนมัติเมื่อเปิดแอปและพบเวอร์ชันใหม่ พร้อมแสดง Changelog
